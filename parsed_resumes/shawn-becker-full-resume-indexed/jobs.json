@@ -91,7 +91,8 @@
       "genai",
       "Spexture Portfolio Project",
       "HTML",
-      "CSS"
+      "CSS",
+      "rest-api"
     ],
     "jobID": "4",
     "projectGithubRepoUrl": "https://github.com/sbecker11/resume-flyer",
@@ -135,7 +136,8 @@
       "aws-aurora-postgresql",
       "Spexture Portfolio Project",
       "HTML",
-      "CSS"
+      "CSS",
+      "rest-api"
     ],
     "jobID": "5",
     "projectGithubRepoUrl": "https://github.com/sbecker11/sushi-rag-app"
@@ -158,7 +160,8 @@
       "opencv",
       "ai-ml",
       "genai",
-      "Spexture Portfolio Project"
+      "Spexture Portfolio Project",
+      "rest-api"
     ],
     "jobID": "6"
   },
@@ -186,7 +189,8 @@
       "JavaScript",
       "HTML",
       "CSS",
-      "Bash"
+      "Bash",
+      "rest-api"
     ],
     "jobID": "7",
     "projectGithubRepoUrl": "https://github.com/sbecker11/workspace-spexture",
@@ -225,7 +229,8 @@
       "ai-ml",
       "devops",
       "aws-aurora-postgresql",
-      "Spexture Portfolio Project"
+      "Spexture Portfolio Project",
+      "rest-api"
     ],
     "jobID": "8",
     "projectGithubRepoUrl": "https://github.com/sbecker11/ecommerce-semantic-search"
@@ -261,7 +266,8 @@
       "genai",
       "Bash",
       "rag",
-      "Spexture Portfolio Project"
+      "Spexture Portfolio Project",
+      "rest-api"
     ],
     "jobID": "9",
     "projectGithubRepoUrl": "https://github.com/sbecker11/linkage-engine",
@@ -298,7 +304,8 @@
       "PSI drift monitoring",
       "mlops",
       "rag",
-      "Spexture Portfolio Project"
+      "Spexture Portfolio Project",
+      "rest-api"
     ],
     "jobID": "10",
     "projectGithubRepoUrl": "https://github.com/sbecker11/healthcare-agentic-snowflake-rag",
@@ -333,7 +340,8 @@
       "Spexture Portfolio Project",
       "JavaScript",
       "HTML",
-      "CSS"
+      "CSS",
+      "rest-api"
     ],
     "jobID": "11",
     "projectGithubRepoUrl": "https://github.com/sbecker11/recruiting-automation"
@@ -386,7 +394,8 @@
       "agile",
       "devops",
       "Spexture Client Engagement",
-      "Bash"
+      "Bash",
+      "rest-api"
     ],
     "jobID": "14"
   },
@@ -413,7 +422,8 @@
       "agile",
       "devops",
       "tls",
-      "Spexture Client Engagement"
+      "Spexture Client Engagement",
+      "rest-api"
     ],
     "jobID": "15"
   },
@@ -443,7 +453,8 @@
       "tableau",
       "Spexture Client Engagement",
       "AWS CloudWatch",
-      "Bash"
+      "Bash",
+      "rest-api"
     ],
     "jobID": "16"
   },
@@ -469,7 +480,8 @@
       "jira",
       "agile",
       "ai-ml",
-      "Spexture Client Engagement"
+      "Spexture Client Engagement",
+      "rest-api"
     ],
     "jobID": "17"
   },
@@ -489,7 +501,8 @@
     "skillIDs": [
       "aws-aurora-postgresql",
       "Spexture Client Engagement",
-      "Bash"
+      "Bash",
+      "rest-api"
     ],
     "jobID": "18"
   },
@@ -516,7 +529,8 @@
       "Spexture Client Engagement",
       "JavaScript",
       "HTML",
-      "CSS"
+      "CSS",
+      "rest-api"
     ],
     "jobID": "19"
   },
@@ -549,7 +563,8 @@
       "jira",
       "data-pipelines",
       "AWS CloudWatch",
-      "Bash"
+      "Bash",
+      "rest-api"
     ],
     "jobID": "20"
   },
@@ -570,7 +585,8 @@
       "java",
       "jsp",
       "spring",
-      "aws-aurora-postgresql"
+      "aws-aurora-postgresql",
+      "rest-api"
     ],
     "jobID": "21"
   },
@@ -594,7 +610,8 @@
       "nlp",
       "ai-ml",
       "k-means",
-      "Bash"
+      "Bash",
+      "rest-api"
     ],
     "jobID": "22"
   },
@@ -615,7 +632,9 @@
       "java",
       "jsp",
       "dynamodb",
-      "aws-aurora-postgresql"
+      "aws-aurora-postgresql",
+      "windows-nt",
+      "rest-api"
     ],
     "jobID": "24"
   },
@@ -634,7 +653,8 @@
     "outlineIndex": "5.4",
     "skillIDs": [
       "C++",
-      "Bash"
+      "Bash",
+      "rest-api"
     ],
     "jobID": "25"
   },
@@ -654,7 +674,9 @@
     "skillIDs": [
       "java",
       "jsp",
-      "filemaker"
+      "filemaker",
+      "windows-nt",
+      "rest-api"
     ],
     "jobID": "26"
   },
@@ -675,7 +697,9 @@
       "sql-anywhere",
       "nservicebus",
       "ms-mobile-5",
-      "Bash"
+      "Bash",
+      "windows-nt",
+      "rest-api"
     ],
     "jobID": "27"
   },
@@ -694,7 +718,8 @@
     "outlineIndex": "5.1",
     "skillIDs": [
       "windows-nt",
-      "db-design-tools"
+      "db-design-tools",
+      "rest-api"
     ],
     "jobID": "28"
   },
@@ -716,7 +741,8 @@
       "jsp",
       "oracle",
       "AWS CloudWatch",
-      "Bash"
+      "Bash",
+      "rest-api"
     ],
     "jobID": "29"
   }

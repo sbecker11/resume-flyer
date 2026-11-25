@@ -10,7 +10,8 @@
       "Computer Vision",
       "Computer Graphics",
       "Lens Distortion Estimation",
-      "Gradient Descent"
+      "Gradient Descent",
+      "windows-nt"
     ]
   },
   "1": {
@@ -23,7 +24,8 @@
     "skillIDs": [
       "Computer Graphics",
       "Computer Vision",
-      "Bash"
+      "Bash",
+      "windows-nt"
     ]
   },
   "2": {
@@ -36,7 +38,8 @@
     "skillIDs": [
       "Bash",
       "AutoCAD",
-      "CATIA"
+      "CATIA",
+      "windows-nt"
     ]
   }
 }

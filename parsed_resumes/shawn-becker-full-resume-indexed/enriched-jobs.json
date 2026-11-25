@@ -138,7 +138,8 @@
       "genai",
       "Spexture Portfolio Project",
       "HTML",
-      "CSS"
+      "CSS",
+      "rest-api"
     ],
     "references": [
       "<a href=\"https://vuejs.org/\">[Vue]</a>",
@@ -159,7 +160,8 @@
       "genai": "genai",
       "Spexture Portfolio Project": "Spexture Portfolio Project",
       "HTML": "HTML",
-      "CSS": "CSS"
+      "CSS": "CSS",
+      "rest-api": "rest-api"
     },
     "outlineIndex": "1.1.3",
     "outlineKind": "job",
@@ -207,7 +209,8 @@
       "aws-aurora-postgresql",
       "Spexture Portfolio Project",
       "HTML",
-      "CSS"
+      "CSS",
+      "rest-api"
     ],
     "references": [
       "<a href=\"https://gofastmcp.com/getting-started/welcome\">[fastmcp]</a>",
@@ -242,7 +245,8 @@
       "Bash": "Bash",
       "Spexture Portfolio Project": "Spexture Portfolio Project",
       "HTML": "HTML",
-      "CSS": "CSS"
+      "CSS": "CSS",
+      "rest-api": "rest-api"
     },
     "outlineIndex": "1.1.4",
     "outlineKind": "job",
@@ -269,7 +273,8 @@
       "opencv",
       "ai-ml",
       "genai",
-      "Spexture Portfolio Project"
+      "Spexture Portfolio Project",
+      "rest-api"
     ],
     "references": [
       "<a href=\"https://openai.com/index/dall-e-3/\">[dall-e-3]</a>",
@@ -280,7 +285,8 @@
       "opencv": "opencv",
       "ai-ml": "ai-ml",
       "genai": "genai",
-      "Spexture Portfolio Project": "Spexture Portfolio Project"
+      "Spexture Portfolio Project": "Spexture Portfolio Project",
+      "rest-api": "rest-api"
     },
     "outlineIndex": "1.1.5",
     "outlineKind": "job",
@@ -312,7 +318,8 @@
       "JavaScript",
       "HTML",
       "CSS",
-      "Bash"
+      "Bash",
+      "rest-api"
     ],
     "references": [
       "<a href=\"https://react.dev/\">[react]</a>",
@@ -333,7 +340,8 @@
       "JavaScript": "JavaScript",
       "HTML": "HTML",
       "CSS": "CSS",
-      "Bash": "Bash"
+      "Bash": "Bash",
+      "rest-api": "rest-api"
     },
     "outlineIndex": "1.1.6",
     "outlineKind": "job",
@@ -376,7 +384,8 @@
       "ai-ml",
       "devops",
       "aws-aurora-postgresql",
-      "Spexture Portfolio Project"
+      "Spexture Portfolio Project",
+      "rest-api"
     ],
     "references": [
       "<a href=\"https://spring.io/projects/spring-boot\">[spring-boot]</a>",
@@ -406,7 +415,8 @@
       "ai-ml": "ai-ml",
       "devops": "devops",
       "aws-aurora-postgresql": "aws-aurora-postgresql",
-      "Spexture Portfolio Project": "Spexture Portfolio Project"
+      "Spexture Portfolio Project": "Spexture Portfolio Project",
+      "rest-api": "rest-api"
     },
     "outlineIndex": "1.1.7",
     "outlineKind": "job",
@@ -446,7 +456,8 @@
       "genai",
       "Bash",
       "rag",
-      "Spexture Portfolio Project"
+      "Spexture Portfolio Project",
+      "rest-api"
     ],
     "references": [
       "<a href=\"https://www.java.com/\">[java]</a>",
@@ -475,7 +486,8 @@
       "devops": "devops",
       "genai": "genai",
       "Bash": "Bash",
-      "Spexture Portfolio Project": "Spexture Portfolio Project"
+      "Spexture Portfolio Project": "Spexture Portfolio Project",
+      "rest-api": "rest-api"
     },
     "outlineIndex": "1.1.8",
     "outlineKind": "job",
@@ -516,7 +528,8 @@
       "PSI drift monitoring",
       "mlops",
       "rag",
-      "Spexture Portfolio Project"
+      "Spexture Portfolio Project",
+      "rest-api"
     ],
     "references": [
       "<a href=\"https://docs.langchain.com/oss/python/langgraph/overview\">[langgraph]</a>",
@@ -542,7 +555,8 @@
       "agile": "agile",
       "genai": "genai",
       "mlops": "mlops",
-      "Spexture Portfolio Project": "Spexture Portfolio Project"
+      "Spexture Portfolio Project": "Spexture Portfolio Project",
+      "rest-api": "rest-api"
     },
     "outlineIndex": "1.1.9",
     "outlineKind": "job",
@@ -581,7 +595,8 @@
       "Spexture Portfolio Project",
       "JavaScript",
       "HTML",
-      "CSS"
+      "CSS",
+      "rest-api"
     ],
     "references": [
       "<a href=\"https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html\">[launchd]</a>",
@@ -603,7 +618,8 @@
       "Spexture Portfolio Project": "Spexture Portfolio Project",
       "JavaScript": "JavaScript",
       "HTML": "HTML",
-      "CSS": "CSS"
+      "CSS": "CSS",
+      "rest-api": "rest-api"
     },
     "outlineIndex": "1.1.10",
     "outlineKind": "job",
@@ -677,7 +693,8 @@
       "agile",
       "devops",
       "Spexture Client Engagement",
-      "Bash"
+      "Bash",
+      "rest-api"
     ],
     "references": [
       "<a href=\"https://www.getdbt.com/\">[dbt]</a>",
@@ -704,7 +721,8 @@
       "agile": "agile",
       "devops": "devops",
       "Spexture Client Engagement": "Spexture Client Engagement",
-      "Bash": "Bash"
+      "Bash": "Bash",
+      "rest-api": "rest-api"
     },
     "outlineIndex": "1.2.2",
     "outlineKind": "job",
@@ -735,7 +753,8 @@
       "agile",
       "devops",
       "tls",
-      "Spexture Client Engagement"
+      "Spexture Client Engagement",
+      "rest-api"
     ],
     "references": [
       "<a href=\"https://www.cyberark.com/products/privileged-access-manager/\">[cyberark-pam]</a>",
@@ -757,7 +776,8 @@
       "ci-cd": "ci-cd",
       "agile": "agile",
       "devops": "devops",
-      "Spexture Client Engagement": "Spexture Client Engagement"
+      "Spexture Client Engagement": "Spexture Client Engagement",
+      "rest-api": "rest-api"
     },
     "outlineIndex": "1.2.3",
     "outlineKind": "job",
@@ -791,7 +811,8 @@
       "tableau",
       "Spexture Client Engagement",
       "AWS CloudWatch",
-      "Bash"
+      "Bash",
+      "rest-api"
     ],
     "references": [
       "<a href=\"https://segment.com/\">[segment-cdp]</a>",
@@ -818,7 +839,8 @@
       "tableau": "tableau",
       "Spexture Client Engagement": "Spexture Client Engagement",
       "AWS CloudWatch": "AWS CloudWatch",
-      "Bash": "Bash"
+      "Bash": "Bash",
+      "rest-api": "rest-api"
     },
     "outlineIndex": "1.2.4",
     "outlineKind": "job",
@@ -848,7 +870,8 @@
       "jira",
       "agile",
       "ai-ml",
-      "Spexture Client Engagement"
+      "Spexture Client Engagement",
+      "rest-api"
     ],
     "references": [
       "<a href=\"https://pytorch.org/foundation/\">[pytorch]</a>",
@@ -868,7 +891,8 @@
       "jira": "jira",
       "agile": "agile",
       "ai-ml": "ai-ml",
-      "Spexture Client Engagement": "Spexture Client Engagement"
+      "Spexture Client Engagement": "Spexture Client Engagement",
+      "rest-api": "rest-api"
     },
     "outlineIndex": "1.2.5",
     "outlineKind": "job",
@@ -892,7 +916,8 @@
     "skillIDs": [
       "aws-aurora-postgresql",
       "Spexture Client Engagement",
-      "Bash"
+      "Bash",
+      "rest-api"
     ],
     "references": [
       "<a href=\"https://aws.amazon.com/rds/aurora/\">[aws-aurora-postgresql]</a>"
@@ -900,7 +925,8 @@
     "job-skills": {
       "aws-aurora-postgresql": "aws-aurora-postgresql",
       "Spexture Client Engagement": "Spexture Client Engagement",
-      "Bash": "Bash"
+      "Bash": "Bash",
+      "rest-api": "rest-api"
     },
     "outlineIndex": "1.2.6",
     "outlineKind": "job",
@@ -931,7 +957,8 @@
       "Spexture Client Engagement",
       "JavaScript",
       "HTML",
-      "CSS"
+      "CSS",
+      "rest-api"
     ],
     "references": [
       "<a href=\"https://vuejs.org/\">[Vue]</a>",
@@ -951,7 +978,8 @@
       "Spexture Client Engagement": "Spexture Client Engagement",
       "JavaScript": "JavaScript",
       "HTML": "HTML",
-      "CSS": "CSS"
+      "CSS": "CSS",
+      "rest-api": "rest-api"
     },
     "outlineIndex": "1.2.7",
     "outlineKind": "job",
@@ -988,7 +1016,8 @@
       "jira",
       "data-pipelines",
       "AWS CloudWatch",
-      "Bash"
+      "Bash",
+      "rest-api"
     ],
     "references": [
       "<a href=\"https://spark.apache.org/docs/latest/api/python/\">[pyspark]</a>",
@@ -1021,7 +1050,8 @@
       "jira": "jira",
       "data-pipelines": "data-pipelines",
       "AWS CloudWatch": "AWS CloudWatch",
-      "Bash": "Bash"
+      "Bash": "Bash",
+      "rest-api": "rest-api"
     },
     "outlineIndex": "2",
     "outlineKind": "job",
@@ -1046,7 +1076,8 @@
       "java",
       "jsp",
       "spring",
-      "aws-aurora-postgresql"
+      "aws-aurora-postgresql",
+      "rest-api"
     ],
     "references": [
       "<a href=\"https://www.java.com/\">[java]</a>",
@@ -1058,7 +1089,8 @@
       "java": "java",
       "jsp": "jsp",
       "spring": "spring",
-      "aws-aurora-postgresql": "aws-aurora-postgresql"
+      "aws-aurora-postgresql": "aws-aurora-postgresql",
+      "rest-api": "rest-api"
     },
     "outlineIndex": "3",
     "outlineKind": "job",
@@ -1086,7 +1118,8 @@
       "nlp",
       "ai-ml",
       "k-means",
-      "Bash"
+      "Bash",
+      "rest-api"
     ],
     "references": [
       "<a href=\"https://www.java.com/\">[java]</a>",
@@ -1102,7 +1135,8 @@
       "data-pipelines": "data-pipelines",
       "ai-ml": "ai-ml",
       "k-means": "k-means",
-      "Bash": "Bash"
+      "Bash": "Bash",
+      "rest-api": "rest-api"
     },
     "outlineIndex": "4",
     "outlineKind": "job",
@@ -1127,7 +1161,9 @@
       "java",
       "jsp",
       "dynamodb",
-      "aws-aurora-postgresql"
+      "aws-aurora-postgresql",
+      "windows-nt",
+      "rest-api"
     ],
     "references": [
       "<a href=\"https://www.java.com/\">[java]</a>",
@@ -1138,7 +1174,9 @@
       "java": "java",
       "jsp": "jsp",
       "aws-aurora-postgresql": "aws-aurora-postgresql",
-      "dynamodb": "dynamodb"
+      "dynamodb": "dynamodb",
+      "windows-nt": "windows-nt",
+      "rest-api": "rest-api"
     },
     "outlineIndex": "5.6",
     "outlineKind": "job",
@@ -1161,14 +1199,16 @@
     "educationKey": null,
     "skillIDs": [
       "C++",
-      "Bash"
+      "Bash",
+      "rest-api"
     ],
     "references": [
       "<a href=\"https://isocpp.org/\">[C++]</a>"
     ],
     "job-skills": {
       "C++": "C++",
-      "Bash": "Bash"
+      "Bash": "Bash",
+      "rest-api": "rest-api"
     },
     "outlineIndex": "5.4",
     "outlineKind": "job",
@@ -1192,7 +1232,9 @@
     "skillIDs": [
       "java",
       "jsp",
-      "filemaker"
+      "filemaker",
+      "windows-nt",
+      "rest-api"
     ],
     "references": [
       "<a href=\"https://www.java.com/\">[java]</a>",
@@ -1202,7 +1244,9 @@
     "job-skills": {
       "java": "java",
       "jsp": "jsp",
-      "filemaker": "filemaker"
+      "filemaker": "filemaker",
+      "windows-nt": "windows-nt",
+      "rest-api": "rest-api"
     },
     "outlineIndex": "5.3",
     "outlineKind": "job",
@@ -1227,7 +1271,9 @@
       "sql-anywhere",
       "nservicebus",
       "ms-mobile-5",
-      "Bash"
+      "Bash",
+      "windows-nt",
+      "rest-api"
     ],
     "references": [
       "<a href=\"https://www.sap.com/products/technology-platform/sql-anywhere.html\">[sql-anywhere]</a>",
@@ -1238,7 +1284,9 @@
       "sql-anywhere": "sql-anywhere",
       "nservicebus": "nservicebus",
       "ms-mobile-5": "ms-mobile-5",
-      "Bash": "Bash"
+      "Bash": "Bash",
+      "windows-nt": "windows-nt",
+      "rest-api": "rest-api"
     },
     "outlineIndex": "5.2",
     "outlineKind": "job",
@@ -1261,7 +1309,8 @@
     "educationKey": null,
     "skillIDs": [
       "windows-nt",
-      "db-design-tools"
+      "db-design-tools",
+      "rest-api"
     ],
     "references": [
       "<a href=\"https://en.wikipedia.org/wiki/Windows_NT\">[windows-nt]</a>",
@@ -1269,7 +1318,8 @@
     ],
     "job-skills": {
       "windows-nt": "windows-nt",
-      "db-design-tools": "db-design-tools"
+      "db-design-tools": "db-design-tools",
+      "rest-api": "rest-api"
     },
     "outlineIndex": "5.1",
     "outlineKind": "job",
@@ -1295,7 +1345,8 @@
       "jsp",
       "oracle",
       "AWS CloudWatch",
-      "Bash"
+      "Bash",
+      "rest-api"
     ],
     "references": [
       "<a href=\"https://www.java.com/\">[java]</a>",
@@ -1307,7 +1358,8 @@
       "jsp": "jsp",
       "oracle": "oracle",
       "AWS CloudWatch": "AWS CloudWatch",
-      "Bash": "Bash"
+      "Bash": "Bash",
+      "rest-api": "rest-api"
     },
     "outlineIndex": "6",
     "outlineKind": "job",
@@ -1333,14 +1385,16 @@
       "Computer Vision",
       "Computer Graphics",
       "Lens Distortion Estimation",
-      "Gradient Descent"
+      "Gradient Descent",
+      "windows-nt"
     ],
     "references": [],
     "job-skills": {
       "Computer Vision": "Computer Vision",
       "Computer Graphics": "Computer Graphics",
       "Lens Distortion Estimation": "Lens Distortion Estimation",
-      "Gradient Descent": "Gradient Descent"
+      "Gradient Descent": "Gradient Descent",
+      "windows-nt": "windows-nt"
     },
     "outlineIndex": "",
     "outlineKind": "job"
@@ -1358,13 +1412,15 @@
     "skillIDs": [
       "Computer Graphics",
       "Computer Vision",
-      "Bash"
+      "Bash",
+      "windows-nt"
     ],
     "references": [],
     "job-skills": {
       "Computer Graphics": "Computer Graphics",
       "Computer Vision": "Computer Vision",
-      "Bash": "Bash"
+      "Bash": "Bash",
+      "windows-nt": "windows-nt"
     },
     "outlineIndex": "",
     "outlineKind": "job"
@@ -1382,13 +1438,15 @@
     "skillIDs": [
       "Bash",
       "AutoCAD",
-      "CATIA"
+      "CATIA",
+      "windows-nt"
     ],
     "references": [],
     "job-skills": {
       "Bash": "Bash",
       "AutoCAD": "AutoCAD",
-      "CATIA": "CATIA"
+      "CATIA": "CATIA",
+      "windows-nt": "windows-nt"
     },
     "outlineIndex": "",
     "outlineKind": "job"
