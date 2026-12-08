@@ -26,6 +26,13 @@ import { mergeSkillEntryInto } from './modules/server/skillMerge.mjs';
 import { writeResumeJson } from './modules/server/resumeJsonFile.mjs';
 import { ResumeConsistencyError, commitResume, loadResume } from './modules/server/resumeStore.mjs';
 import {
+    MasterLockedError,
+    assertMasterLockAllows,
+    assertNotMasterLocked,
+    masterLockState,
+    readMasterLockSettings,
+} from './modules/server/masterLock.mjs';
+import {
     mirrorCategoriesIntoSkills,
     replaceSkillKeyInCategories,
     replaceSkillNameInDescriptions,
@@ -77,6 +84,21 @@ const PARSED_RESUMES_DIR = process.env.PARSED_RESUMES_DIR
 
 /** Absolute folder of jobs.json / skills.json for a resume id. Not persisted in meta.json. */
 const withDerivedMetaPaths = (id, meta) => withDerivedMetaPathsIn(PARSED_RESUMES_DIR, id, meta);
+
+/** Settings shared with scripts/sync-from-master.mjs; `lockEditing` and `editHint` drive the master lock. */
+const MASTER_SYNC_CONFIG_PATH = process.env.MASTER_SYNC_CONFIG
+    ? path.resolve(PROJECT_ROOT, process.env.MASTER_SYNC_CONFIG)
+    : path.resolve(PROJECT_ROOT, 'config', 'master-sync.json');
+
+/**
+ * commitResume for an edit made in the app. A résumé kept in step with the master résumé
+ * refuses changes to what the sync owns (see modules/server/masterLock.mjs).
+ */
+async function commitUserEdit(id, data, options) {
+    const settings = await readMasterLockSettings(MASTER_SYNC_CONFIG_PATH);
+    await assertMasterLockAllows({ parsedDir: PARSED_RESUMES_DIR, id, data, settings });
+    return commitResume(PARSED_RESUMES_DIR, id, data, options);
+}
 
 const SYNC_LOGS_DIR = path.resolve(PROJECT_ROOT, 'sync-logs');
 const SYNC_LOGS_INDEX_FILE = path.resolve(SYNC_LOGS_DIR, 'index.json');
@@ -340,6 +362,10 @@ function sendRouteError(res, err, label, options = {}) {
         console.log(`[${label}] Refused (422): ${err.message}`);
         return res.status(422).json({ error: err.message, findings: err.findings });
     }
+    if (err instanceof MasterLockedError) {
+        console.log(`[${label}] Refused (423): ${err.message}`);
+        return res.status(423).json({ error: err.message, code: err.code, changes: err.changes });
+    }
     if (notFoundMessage && err?.code === 'ENOENT') {
         console.log(`[${label}] Not found (404): ${err.message}`);
         return res.status(404).json({ error: notFoundMessage });
@@ -535,7 +561,7 @@ app.patch('/api/resumes/:id/jobs/:jobIndex/skills', async (req, res) => {
         if (!data.jobs[idx]) return res.status(404).json({ error: `Job index ${jobIndex} not found.` });
         createMissingSkills(data.skills, newSkills);
         data.jobs[idx].skillIDs = skillIDs;
-        const { data: saved } = await commitResume(PARSED_RESUMES_DIR, id, data);
+        const { data: saved } = await commitUserEdit(id, data);
         res.json({ ok: true, skillIDs: saved.jobs[idx].skillIDs });
     } catch (err) {
         sendRouteError(res, err, 'PATCH jobs skills', { notFoundMessage: RESUME_NOT_FOUND });
@@ -558,7 +584,7 @@ app.patch('/api/resumes/:id/education/:educationKey/skills', async (req, res) =>
         }
         createMissingSkills(data.skills, newSkills);
         eduEntry.skillIDs = skillIDs.map(String);
-        const { data: saved } = await commitResume(PARSED_RESUMES_DIR, id, data);
+        const { data: saved } = await commitUserEdit(id, data);
         res.json({ ok: true, skillIDs: saved.education[educationKey].skillIDs });
     } catch (err) {
         sendRouteError(res, err, 'PATCH education skills', { notFoundMessage: 'education.json or related file not found.' });
@@ -648,7 +674,7 @@ app.patch('/api/resumes/:id/skills/rename', async (req, res) => {
             toKey: newKey,
         });
         console.log(`[PATCH skills/rename] replaced [${oldSkillName}] → [${newSkillName}] in ${descFixes} descriptions`);
-        await commitResume(PARSED_RESUMES_DIR, id, data);
+        await commitUserEdit(id, data);
         await carrySharedSkillUrlEntry(resolvedOldKey, newKey);
         res.json({ ok: true, key: newKey, descriptionFixes: descFixes });
     } catch (err) {
@@ -692,7 +718,7 @@ app.patch('/api/resumes/:id/skills/merge', async (req, res) => {
             toKey: resolvedToKey,
         });
         console.log(`[PATCH skills/merge] replaced [${fromSkillName}] → [${toSkillName}] in ${descFixes} descriptions`);
-        await commitResume(PARSED_RESUMES_DIR, id, data);
+        await commitUserEdit(id, data);
         await carrySharedSkillUrlEntry(resolvedFromKey, resolvedToKey);
         res.json({ ok: true, mergedInto: toKey, descriptionFixes: descFixes });
     } catch (err) {
@@ -714,7 +740,7 @@ app.patch('/api/resumes/:id/skills/remove', async (req, res) => {
         if (!removed.ok) {
             return res.status(404).json({ error: removed.error });
         }
-        await commitResume(PARSED_RESUMES_DIR, id, data);
+        await commitUserEdit(id, data);
         console.log(`[PATCH skills/remove] removed "${removed.name}" (${removed.key}); ${removed.descriptionFixes} descriptions updated`);
         res.json({ ok: true, key: removed.key, name: removed.name, descriptionFixes: removed.descriptionFixes });
     } catch (err) {
@@ -751,7 +777,7 @@ app.patch('/api/resumes/:id/skills/url', async (req, res) => {
             skills[resolvedKey] = { name: resolvedKey };
         }
         skills[resolvedKey].url = urlTrimmed;
-        await commitResume(PARSED_RESUMES_DIR, id, data);
+        await commitUserEdit(id, data);
         res.json({ ok: true, key: resolvedKey, url: urlTrimmed });
     } catch (err) {
         sendRouteError(res, err, 'PATCH skills/url', { notFoundMessage: 'skills.json not found.' });
@@ -816,7 +842,7 @@ app.patch('/api/resumes/:id/jobs/:jobIndex', async (req, res) => {
         const idx = Array.isArray(data.jobs) ? parseInt(jobIndex, 10) : String(jobIndex);
         if (data.jobs[idx] == null) return res.status(404).json({ error: `Job index ${jobIndex} not found.` });
         Object.assign(data.jobs[idx], updates);
-        const { data: saved } = await commitResume(PARSED_RESUMES_DIR, id, data);
+        const { data: saved } = await commitUserEdit(id, data);
         res.json({ ok: true, job: saved.jobs[idx] });
     } catch (err) {
         sendRouteError(res, err, 'PATCH job', { notFoundMessage: 'Resume or jobs.json not found.' });
@@ -849,7 +875,7 @@ app.post('/api/resumes/:id/jobs', async (req, res) => {
         };
         arr.splice(insertAt, 0, newJob);
         data.jobs = arr;
-        await commitResume(PARSED_RESUMES_DIR, id, data);
+        await commitUserEdit(id, data);
         res.json({ ok: true, insertIndex: insertAt });
     } catch (err) {
         sendRouteError(res, err, 'POST jobs', { notFoundMessage: 'Resume or jobs.json not found.' });
@@ -874,7 +900,7 @@ app.delete('/api/resumes/:id/jobs/:jobIndex', async (req, res) => {
         }
         arr.splice(idx, 1);
         data.jobs = arr;
-        await commitResume(PARSED_RESUMES_DIR, id, data);
+        await commitUserEdit(id, data);
         res.json({ ok: true });
     } catch (err) {
         sendRouteError(res, err, 'DELETE jobs', { notFoundMessage: 'Resume or jobs.json not found.' });
@@ -928,8 +954,9 @@ app.get('/api/resumes/:id/meta', async (req, res) => {
     if (!id || id === 'default') return res.status(400).json({ error: 'Invalid or default resume id.' });
     const metaPath = path.join(PARSED_RESUMES_DIR, id, 'meta.json');
     try {
-        const content = await fs.readFile(metaPath, 'utf-8');
-        res.json(withDerivedMetaPaths(id, JSON.parse(content)));
+        const meta = JSON.parse(await fs.readFile(metaPath, 'utf-8'));
+        const masterLock = masterLockState(meta, await readMasterLockSettings(MASTER_SYNC_CONFIG_PATH));
+        res.json({ ...withDerivedMetaPaths(id, meta), masterLock });
     } catch (e) {
         if (e.code === 'ENOENT') return res.status(404).json({ error: 'meta.json not found for this resume.' });
         throw e;
@@ -1022,7 +1049,7 @@ app.patch('/api/resumes/:id/education', async (req, res) => {
     try {
         const data = await loadResume(PARSED_RESUMES_DIR, id);
         data.education = payload;
-        const { data: saved } = await commitResume(PARSED_RESUMES_DIR, id, data);
+        const { data: saved } = await commitUserEdit(id, data);
         res.json(saved.education);
     } catch (err) {
         sendRouteError(res, err, 'PATCH education', { notFoundMessage: RESUME_NOT_FOUND });
@@ -1040,7 +1067,7 @@ app.patch('/api/resumes/:id/categories', async (req, res) => {
         const data = await loadResume(PARSED_RESUMES_DIR, id);
         data.categories = categories;
         mirrorCategoriesIntoSkills(data.skills, categories);
-        const { data: saved } = await commitResume(PARSED_RESUMES_DIR, id, data);
+        const { data: saved } = await commitUserEdit(id, data);
         res.json({ categories: saved.categories });
     } catch (err) {
         sendRouteError(res, err, 'PATCH categories', { notFoundMessage: RESUME_NOT_FOUND });
@@ -1102,6 +1129,12 @@ app.post('/api/resumes/:id/reparse', async (req, res) => {
         } catch {
             /* meta may be missing; we'll derive from the document file */
         }
+        assertNotMasterLocked({
+            meta: existingMeta,
+            id,
+            settings: await readMasterLockSettings(MASTER_SYNC_CONFIG_PATH),
+            action: 're-parsing would replace the synced jobs and skills',
+        });
 
         // Find the original resume document file in this folder.
         const entries = await fs.readdir(dir, { withFileTypes: true });
@@ -1282,6 +1315,23 @@ app.post('/api/resumes/:id/reparse-stream', async (req, res) => {
     const { id } = req.params;
     if (!id || id === 'default') {
         res.status(400).json({ error: 'Invalid resume id.' });
+        return;
+    }
+    try {
+        let meta = {};
+        try {
+            meta = JSON.parse(await fs.readFile(path.join(PARSED_RESUMES_DIR, id, 'meta.json'), 'utf-8')) || {};
+        } catch (e) {
+            if (e.code !== 'ENOENT') throw e;
+        }
+        assertNotMasterLocked({
+            meta,
+            id,
+            settings: await readMasterLockSettings(MASTER_SYNC_CONFIG_PATH),
+            action: 're-parsing would replace the synced jobs and skills',
+        });
+    } catch (err) {
+        sendRouteError(res, err, 'POST reparse-stream', { remedy: 'Responding before the stream opens; nothing was re-parsed' });
         return;
     }
 

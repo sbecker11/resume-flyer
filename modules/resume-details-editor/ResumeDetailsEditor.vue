@@ -18,6 +18,11 @@
         <div v-if="!canPersistToServer" class="rde-static-mode-banner" role="status">
           Static mode: edits are allowed, but saves are session-local only (not persisted to backend).
         </div>
+        <div v-if="masterLock" class="rde-static-mode-banner rde-master-lock-banner" role="status">
+          This résumé is generated from the master résumé. Employer, title, dates and descriptions are read-only here,
+          and jobs cannot be added, deleted or re-parsed. Skill links, skill URLs, categories and project links stay editable.
+          <template v-if="masterLock.hint"><br />{{ masterLock.hint }}</template>
+        </div>
 
         <div class="rde-tabs" role="tablist" aria-label="Resume details sections">
           <button
@@ -63,6 +68,7 @@
             :resume-id="resumeId"
             :reload-nonce="reloadNonce"
             :selected-job-index="sharedJobIndex"
+            :master-locked="Boolean(masterLock)"
             @update:selected-job-index="sharedJobIndex = $event"
             @saved="onJobsSaved"
             @open-skills-for-job="openSkillsForJob"
@@ -815,6 +821,9 @@ const canReparse = computed(() => {
   return Boolean(props.resumeId && props.resumeId !== 'default');
 });
 
+/** Set by the server (GET meta) for a résumé that scripts/sync-from-master.mjs keeps in step with a master résumé. */
+const masterLock = computed(() => (meta.value?.masterLock?.locked ? meta.value.masterLock : null));
+
 const saveButtonDisabled = computed(() => saving.value);
 const saveButtonTitle = computed(() => {
   if (!canPersistToServer) return 'Save changes for this session only (no backend write in static mode).';
@@ -823,10 +832,11 @@ const saveButtonTitle = computed(() => {
 });
 
 const reparseButtonDisabled = computed(
-  () => saving.value || reparsing.value || restoring.value || !canPersistToServer || !canReparse.value
+  () => saving.value || reparsing.value || restoring.value || !canPersistToServer || !canReparse.value || Boolean(masterLock.value)
 );
 const reparseButtonTitle = computed(() => {
   if (!canPersistToServer) return 'Reparse requires a server with the resume API.';
+  if (masterLock.value) return 'This résumé is generated from the master résumé; re-parsing would replace the synced jobs and skills.';
   if (saving.value) return 'Wait until save finishes.';
   if (reparsing.value) return 'Reparsing in progress…';
   if (restoring.value) return 'Wait until restore finishes.';

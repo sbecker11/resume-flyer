@@ -1,8 +1,10 @@
 {
-  "about": "Settings for scripts/sync-from-master.mjs. The master résumé and the evidence catalog are read, never written. genericTags: master tags that are plain words, not skills; they get no card and a card of the same name is removed. confirmedLinks: links the résumé's owner has stated; kept (added when missing) and not judged against the catalog. removeLinks: links to drop.",
+  "about": "Settings for scripts/sync-from-master.mjs. The master résumé and the evidence catalog are read, never written. genericTags: master tags that are plain words, not skills; they get no card and a card of the same name is removed. confirmedLinks: links the résumé's owner has stated; kept (added when missing) and not judged against the catalog. removeLinks: links to drop. employerAliases: master name → the name the job has (or used to have) in resume-flyer; the job is matched under either name and takes the master's name. lockEditing (default true): while true, the app refuses in-app edits to what this sync owns on a synced résumé — each job's employer, role, dates and description, adding or deleting jobs, and re-parsing. editHint: the sentence the app shows saying where to make those changes instead.",
   "resumeId": "shawn-becker-full-resume-indexed",
   "masterPath": "~/workspace-spexture/SHAWN_BECKER_full_resume_indexed.docx",
   "catalogPath": "~/workspace-spexture/skills-experience-matrix/data/evidence_catalog.json",
+  "lockEditing": true,
+  "editHint": "Edit jobs_skills_map.yaml in workspace-spexture, run '.venv/bin/python -m resume_builder.gen_master_docx' there, then 'npm run sync:master -- --write' here.",
   "commitDatedSections": [
     "Spexture Portfolio Projects"
   ],
@@ -68,6 +70,11 @@
     "WindowsNT": "windows-nt",
     "DB design": "db-design-tools",
     "Gmail": "GMail API",
-    "data pipeline": "data-pipelines"
+    "data pipeline": "data-pipelines",
+    "Vuetify 1.5": "vuetify",
+    "RESTful": "rest-api"
+  },
+  "employerAliases": {
+    "AMI Entertainment": "AMI"
   }
 }

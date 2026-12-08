@@ -36,7 +36,7 @@
               class="rde-input"
               placeholder="Employer name"
               autocomplete="organization"
-              :disabled="!canEdit"
+              :disabled="!canEditMasterFields"
               @blur="onJobFieldBlur"
             />
           </div>
@@ -50,7 +50,7 @@
               class="rde-input"
               placeholder="Job title"
               autocomplete="organization-title"
-              :disabled="!canEdit"
+              :disabled="!canEditMasterFields"
               @blur="onJobFieldBlur"
             />
           </div>
@@ -67,7 +67,7 @@
                   maxlength="4"
                   pattern="\\d{0,4}"
                   placeholder="YYYY"
-                  :disabled="!canEdit"
+                  :disabled="!canEditMasterFields"
                   @input="onFourDigitInput('startYYYY')"
                   @blur="onJobFieldBlur"
                 />
@@ -80,7 +80,7 @@
                   maxlength="2"
                   pattern="\\d{0,2}"
                   placeholder="MM"
-                  :disabled="!canEdit"
+                  :disabled="!canEditMasterFields"
                   @input="onTwoDigitInput('startMM')"
                   @blur="onJobFieldBlur"
                 />
@@ -93,7 +93,7 @@
                   maxlength="2"
                   pattern="\\d{0,2}"
                   placeholder="DD"
-                  :disabled="!canEdit"
+                  :disabled="!canEditMasterFields"
                   @input="onTwoDigitInput('startDD')"
                   @blur="onJobFieldBlur"
                 />
@@ -111,7 +111,7 @@
                   maxlength="4"
                   pattern="\\d{0,4}"
                   placeholder="YYYY"
-                  :disabled="!canEdit"
+                  :disabled="!canEditMasterFields"
                   @input="onFourDigitInput('endYYYY')"
                 />
                 <input
@@ -123,7 +123,7 @@
                   maxlength="2"
                   pattern="\\d{0,2}"
                   placeholder="MM"
-                  :disabled="!canEdit"
+                  :disabled="!canEditMasterFields"
                   @input="onTwoDigitInput('endMM')"
                 />
                 <input
@@ -135,7 +135,7 @@
                   maxlength="2"
                   pattern="\\d{0,2}"
                   placeholder="DD"
-                  :disabled="!canEdit"
+                  :disabled="!canEditMasterFields"
                   @input="onTwoDigitInput('endDD')"
                 />
               </div>
@@ -151,7 +151,7 @@
               class="rde-textarea rde-description"
               placeholder="Job description…"
               rows="8"
-              :disabled="!canEdit"
+              :disabled="!canEditMasterFields"
               @blur="onJobFieldBlur"
             />
           </div>
@@ -210,7 +210,8 @@
           <button
             type="button"
             class="rde-btn add-job"
-            :disabled="!canPersistToServer || saving || !props.resumeId || props.resumeId === 'default'"
+            :disabled="props.masterLocked || !canPersistToServer || saving || !props.resumeId || props.resumeId === 'default'"
+            :title="props.masterLocked ? MASTER_LOCKED_JOBS_TITLE : undefined"
             @click="onAddJob"
           >
             Add Job
@@ -218,7 +219,8 @@
           <button
             type="button"
             class="rde-btn delete-job"
-            :disabled="!canPersistToServer || saving || selectedJob == null || selectedIsEducation || !props.resumeId || props.resumeId === 'default'"
+            :disabled="props.masterLocked || !canPersistToServer || saving || selectedJob == null || selectedIsEducation || !props.resumeId || props.resumeId === 'default'"
+            :title="props.masterLocked ? MASTER_LOCKED_JOBS_TITLE : undefined"
             @click="openDeleteJobConfirm"
           >
             Delete Job
@@ -301,7 +303,11 @@ const props = defineProps({
   reloadNonce: { type: Number, default: 0 },
   /** Shared 0-based job index (synced with Job skills tab). */
   selectedJobIndex: { type: Number, default: null },
+  /** True when the résumé is kept in step with a master résumé: employer, title, dates and description are read-only. */
+  masterLocked: { type: Boolean, default: false },
 });
+
+const MASTER_LOCKED_JOBS_TITLE = 'Jobs come from the master résumé; add or remove them there.';
 
 const emit = defineEmits(['saved', 'open-skills-for-job', 'open-education-for-job', 'update:selectedJobIndex', 'content-ready']);
 
@@ -482,6 +488,8 @@ const selectedJob = computed(() => {
 
 const selectedIsEducation = computed(() => isEducationDerivedJob(selectedJob.value));
 const canEdit = computed(() => !selectedIsEducation.value);
+/** Employer, title, dates and description: owned by the master résumé when the résumé is locked. */
+const canEditMasterFields = computed(() => canEdit.value && !props.masterLocked);
 
 function currentWorkDropdownPosition() {
   const idx = jobIndexAsNumber();
@@ -510,6 +518,9 @@ function parseYearMonthDay(str) {
   }
   const ym = d.match(/^(\d{4})-(\d{1,2})(?!-\d)/);
   if (ym) return { year: ym[1], month: String(parseInt(ym[2], 10)), day: '' };
+  // The master-résumé sync stores dates as MM/YYYY.
+  const my = d.match(/^(\d{1,2})\/(\d{4})$/);
+  if (my) return { year: my[2], month: String(parseInt(my[1], 10)), day: '' };
   const y = d.match(/^(\d{4})/);
   if (y) return { year: y[1], month: '', day: '' };
   return { year: '', month: '', day: '' };
@@ -614,14 +625,18 @@ async function saveCurrentJob() {
   if (idx == null || !props.resumeId || props.resumeId === 'default') return true;
   if (isEducationDerivedJob(jobs.value[idx])) return true;
   const { start, end } = toStartEnd(local.value);
-  const updated = {
-    ...jobs.value[idx],
+  // A locked résumé keeps the master's employer, title, dates and description as stored.
+  const masterFields = props.masterLocked ? {} : {
     employer: local.value.employer,
     role: local.value.title,
     title: local.value.title,
     start,
     end,
     Description: local.value.Description,
+  };
+  const updated = {
+    ...jobs.value[idx],
+    ...masterFields,
     projectGithubRepoUrl: local.value.projectGithubRepoUrl,
     projectGithubPagesUrl: local.value.projectGithubPagesUrl,
     linkedinProjectUrl: local.value.linkedinProjectUrl,
@@ -635,11 +650,11 @@ async function saveCurrentJob() {
   saving.value = true;
   try {
     const patch = {};
-    if (local.value.employer) patch.employer = local.value.employer;
-    if (local.value.title) patch.role = local.value.title;
-    if (start) patch.start = start;
-    if (end) patch.end = end;
-    if (local.value.Description) patch.Description = local.value.Description;
+    if (masterFields.employer) patch.employer = masterFields.employer;
+    if (masterFields.role) patch.role = masterFields.role;
+    if (masterFields.start) patch.start = masterFields.start;
+    if (masterFields.end) patch.end = masterFields.end;
+    if (masterFields.Description) patch.Description = masterFields.Description;
     if (local.value.projectGithubRepoUrl) patch.projectGithubRepoUrl = local.value.projectGithubRepoUrl;
     if (local.value.projectGithubPagesUrl) patch.projectGithubPagesUrl = local.value.projectGithubPagesUrl;
     if (local.value.linkedinProjectUrl) patch.linkedinProjectUrl = local.value.linkedinProjectUrl;

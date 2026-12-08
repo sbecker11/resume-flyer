@@ -9,7 +9,7 @@ import fs from 'fs/promises';
 import os from 'os';
 import path from 'path';
 import request from 'supertest';
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { checkResumeDataConsistency, hasBlockingFindings } from '../data/resumeDataConsistency.mjs';
 
 vi.mock('../utils/anthropicEnv.mjs', () => ({
@@ -204,6 +204,8 @@ beforeAll(async () => {
     process.env.PARSED_RESUMES_DIR = parsedDir;
     process.env.APP_STATE_FILE = path.join(tmpRoot, 'app_state.json');
     process.env.SKILL_URLS_FILE = path.join(tmpRoot, 'shared-skill-urls.json');
+    // Absent unless a test writes it, so the repo's own config/master-sync.json never reaches these tests.
+    process.env.MASTER_SYNC_CONFIG = path.join(tmpRoot, 'master-sync.json');
     vi.spyOn(console, 'log').mockImplementation(() => {});
     ({ app } = await import('../../server.mjs'));
     anthropicEnv = await import('../utils/anthropicEnv.mjs');
@@ -789,5 +791,120 @@ describe('GET /api/skills/:slug/info', () => {
         expect(res.body.error).toBe('upstream down');
         expect(errorReporting.reportError).toHaveBeenCalledWith(expect.any(Error), '[skill-info]', expect.stringContaining('Responding 502'));
         errSpy.mockRestore();
+    });
+});
+
+describe('master lock (résumé kept in step with the master by scripts/sync-from-master.mjs)', () => {
+    const HINT = 'Edit jobs_skills_map.yaml, then run npm run sync:master.';
+    const SYNCED_AT = '2026-12-08T17:49:13.769Z';
+
+    async function markSynced(config = { editHint: HINT }) {
+        const dir = path.join(parsedDir, RESUME_ID);
+        const jobs = fixtureJobs();
+        jobs[2] = { ...jobs[2], start: '02/2022', end: '01/2023', outlineIndex: '3' };
+        await fs.writeFile(path.join(dir, 'jobs.json'), JSON.stringify(jobs, null, 2));
+        await fs.writeFile(path.join(dir, 'meta.json'), JSON.stringify({ displayName: 'Fixture', masterSync: { syncedAt: SYNCED_AT } }, null, 2));
+        await fs.writeFile(process.env.MASTER_SYNC_CONFIG, JSON.stringify(config));
+    }
+
+    afterEach(async () => {
+        await fs.rm(process.env.MASTER_SYNC_CONFIG, { force: true });
+    });
+
+    it('reports the lock in the meta response, and only for a synced résumé', async () => {
+        const plain = await request(app).get(`/api/resumes/${RESUME_ID}/meta`);
+        expect(plain.body.masterLock).toMatchObject({ locked: false, syncedAt: null });
+        await markSynced();
+        const synced = await request(app).get(`/api/resumes/${RESUME_ID}/meta`);
+        expect(synced.body.masterLock).toEqual({
+            locked: true, hint: HINT, syncedAt: SYNCED_AT,
+            fields: ['employer', 'role', 'start', 'end', 'Description', 'outlineIndex'],
+        });
+    });
+
+    it('refuses (423, nothing written) a change to a job field the master owns', async () => {
+        await markSynced();
+        const before = await readText('jobs.json');
+        for (const body of [{ role: 'Principal' }, { employer: 'Gamma Inc' }, { start: '2022-03' }, { Description: '• More [Python] tooling.' }]) {
+            const res = await request(app).patch(`/api/resumes/${RESUME_ID}/jobs/2`).send(body);
+            expect(res.status, JSON.stringify(body)).toBe(423);
+            expect(res.body.code).toBe('MASTER_LOCKED');
+            expect(res.body.error).toContain(HINT);
+        }
+        const res = await request(app).patch(`/api/resumes/${RESUME_ID}/jobs/2`).send({ role: 'Principal', end: '2024-01' });
+        expect(res.body.changes).toEqual(['Gamma: role, end date']);
+        expect(await readText('jobs.json')).toBe(before);
+    });
+
+    it('still saves project links, and keeps the master\'s date format when the editor re-sends unchanged fields', async () => {
+        await markSynced();
+        // What JobsTab sends on blur: every non-empty field, dates re-written as YYYY-MM.
+        const res = await request(app).patch(`/api/resumes/${RESUME_ID}/jobs/2`).send({
+            employer: 'Gamma', role: 'Staff', start: '2022-02', end: '2023-01', Description: '• [Python] tooling.',
+            linkedinProjectUrl: 'https://www.linkedin.com/in/example/details/projects/',
+        });
+        expect(res.status).toBe(200);
+        const jobs = await readJson('jobs.json');
+        expect(jobs[2]).toMatchObject({ start: '02/2022', end: '01/2023', linkedinProjectUrl: 'https://www.linkedin.com/in/example/details/projects/' });
+        await waitForBake();
+        await expectConsistent();
+    });
+
+    it('refuses adding and deleting jobs', async () => {
+        await markSynced();
+        const before = await readText('jobs.json');
+        const added = await request(app).post(`/api/resumes/${RESUME_ID}/jobs`).send({ afterIndex: 0 });
+        expect(added.status).toBe(423);
+        expect(added.body.changes).toEqual(['jobs cannot be added or removed (3 → 4)']);
+        expect((await request(app).delete(`/api/resumes/${RESUME_ID}/jobs/1`)).status).toBe(423);
+        expect(await readText('jobs.json')).toBe(before);
+    });
+
+    it('refuses renaming, merging or removing a skill a description names, and allows it for one no description names', async () => {
+        await markSynced();
+        const before = await readText('jobs.json');
+        const renamed = await request(app).patch(`/api/resumes/${RESUME_ID}/skills/rename`).send({ oldKey: 'python', newName: 'Python 3' });
+        expect(renamed.status).toBe(423);
+        expect(renamed.body.changes).toEqual(['Gamma: description']);
+        expect((await request(app).patch(`/api/resumes/${RESUME_ID}/skills/merge`).send({ fromKey: 'aws', toKey: 'python' })).status).toBe(423);
+        expect((await request(app).patch(`/api/resumes/${RESUME_ID}/skills/remove`).send({ key: 'aws' })).status).toBe(423);
+        expect(await readText('jobs.json')).toBe(before);
+        expect(Object.keys(await readJson('skills.json'))).toContain('python');
+
+        expect((await request(app).patch(`/api/resumes/${RESUME_ID}/skills/rename`).send({ oldKey: 'Vue', newName: 'Vue.js' })).status).toBe(200);
+        expect((await request(app).patch(`/api/resumes/${RESUME_ID}/skills/remove`).send({ key: 'express-js' })).status).toBe(200);
+    });
+
+    it('still saves skill links, skill URLs and categories', async () => {
+        await markSynced();
+        const linked = await request(app).patch(`/api/resumes/${RESUME_ID}/jobs/2/skills`).send({ skillIDs: ['python', 'aws'] });
+        expect(linked.status).toBe(200);
+        const url = await request(app).patch(`/api/resumes/${RESUME_ID}/skills/url`).send({ key: 'aws', url: 'https://aws.amazon.com/' });
+        expect(url.status).toBe(200);
+        const categories = await request(app).patch(`/api/resumes/${RESUME_ID}/categories`).send({ categories: { cloud: { name: 'Cloud', skillIDs: ['aws'] } } });
+        expect(categories.status).toBe(200);
+        expect((await readJson('jobs.json'))[2].skillIDs).toEqual(['python', 'aws']);
+        await waitForBake();
+        await expectConsistent();
+    });
+
+    it('refuses a re-parse before anything is stashed or streamed', async () => {
+        await markSynced();
+        const before = await readText('jobs.json');
+        const plain = await request(app).post(`/api/resumes/${RESUME_ID}/reparse`);
+        expect(plain.status).toBe(423);
+        expect(plain.body.changes).toEqual(['re-parsing would replace the synced jobs and skills']);
+        const stream = await request(app).post(`/api/resumes/${RESUME_ID}/reparse-stream`);
+        expect(stream.status).toBe(423);
+        expect(stream.headers['content-type']).toContain('application/json');
+        expect(await readText('jobs.json')).toBe(before);
+    });
+
+    it('is off when config/master-sync.json sets lockEditing to false', async () => {
+        await markSynced({ lockEditing: false, editHint: HINT });
+        expect((await request(app).get(`/api/resumes/${RESUME_ID}/meta`)).body.masterLock.locked).toBe(false);
+        const res = await request(app).patch(`/api/resumes/${RESUME_ID}/jobs/2`).send({ role: 'Principal' });
+        expect(res.status).toBe(200);
+        expect((await readJson('jobs.json'))[2].role).toBe('Principal');
     });
 });

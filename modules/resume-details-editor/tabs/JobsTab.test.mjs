@@ -233,4 +233,44 @@ describe('JobsTab.vue', () => {
         expect(reportError).toHaveBeenCalledWith(expect.any(Error), '[JobsTab] Delete job failed', '');
         expect(alert).toHaveBeenCalledWith('Failed to delete job: locked');
     });
+
+    it('master-locked: employer, title, dates and description are read-only, and only project links are saved', async () => {
+        const w = await mountLoaded({ masterLocked: true });
+        for (const id of ['employer', 'title', 'start-yy', 'start-mm', 'start-dd', 'end-yy', 'end-mm', 'end-dd', 'description']) {
+            expect(w.get(`#rde-jobs-${id}`).attributes('disabled'), id).toBeDefined();
+        }
+        const pages = w.get('#rde-jobs-project-github-pages-url');
+        expect(pages.attributes('disabled')).toBeUndefined();
+        expect(w.get('.rde-btn.add-job').attributes('disabled')).toBeDefined();
+        expect(w.get('.rde-btn.delete-job').attributes('disabled')).toBeDefined();
+        expect(w.get('.rde-btn.add-job').attributes('title')).toContain('master résumé');
+
+        await pages.setValue('https://acme.github.io/widget-2');
+        await pages.trigger('blur');
+        await flushPromises();
+        expect(api.updateJob).toHaveBeenCalledTimes(1);
+        const [, index, patch] = api.updateJob.mock.calls[0];
+        expect(index).toBe(0);
+        expect(Object.keys(patch).sort()).toEqual(['linkedinProjectUrl', 'projectGithubPagesUrl', 'projectGithubRepoUrl']);
+        expect(patch.projectGithubPagesUrl).toBe('https://acme.github.io/widget-2');
+        w.unmount();
+    });
+
+    it('shows dates stored as MM/YYYY (the master sync\'s format)', async () => {
+        api.getResumeData.mockImplementation(async () => ({ jobs: [{ employer: 'Acme', role: 'Engineer', start: '02/2017', end: '11/2019', Description: '' }] }));
+        const w = await mountLoaded({ masterLocked: true });
+        expect(w.get('#rde-jobs-start-yy').element.value).toBe('2017');
+        expect(w.get('#rde-jobs-start-mm').element.value).toBe('2');
+        expect(w.get('#rde-jobs-end-yy').element.value).toBe('2019');
+        expect(w.get('#rde-jobs-end-mm').element.value).toBe('11');
+        w.unmount();
+    });
+
+    it('unlocked: the same fields stay editable', async () => {
+        const w = await mountLoaded();
+        expect(w.get('#rde-jobs-employer').attributes('disabled')).toBeUndefined();
+        expect(w.get('#rde-jobs-description').attributes('disabled')).toBeUndefined();
+        expect(w.get('.rde-btn.add-job').attributes('disabled')).toBeUndefined();
+        w.unmount();
+    });
 });
