@@ -272,7 +272,8 @@ export function planSync({ current, master, catalog, config = {}, skillUrls = {}
       for (const row of ownRows(entry)) usedRows.add(row.id);
       continue;
     }
-    const found = unclaimed.get(lower(employerAliases[entry.name] ?? entry.name));
+    // An alias is the name the job has, or had before a rename, in resume-flyer.
+    const found = unclaimed.get(lower(entry.name)) ?? unclaimed.get(lower(employerAliases[entry.name] ?? ''));
     if (found) unclaimed.delete(lower(found.job.employer));
     const before = found?.job ?? null;
     const job = before ? { ...before } : { employer: entry.name, role: '', start: '', end: '', Description: '', skillIDs: [] };

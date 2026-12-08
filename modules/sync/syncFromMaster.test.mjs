@@ -179,6 +179,34 @@ describe('planSync', () => {
   });
 });
 
+describe('planSync employer aliases', () => {
+  const renamed = parseMasterResume([
+    'Experience',
+    '[1] Sierra Vista Group (12/2002 – 12/2011)',
+    'Co-founder',
+    'Lead.',
+    '[1.1] • AMI Entertainment (06/2004 – 06/2005) — Data Architect: [skill:Java] systems.',
+    'Education',
+  ]);
+  const config = { employerAliases: { 'AMI Entertainment': 'AMI' } };
+  const job = (employer) => ({ employer, role: 'CTO', start: '06/2004', end: '06/2005', Description: '', skillIDs: ['java'], 'css name': 'teal' });
+  const data = (employer) => ({ jobs: [job(employer)], skills: { java: skill('Java') }, education: {}, categories: {}, enrichedJobs: [], meta: {} });
+  const amiJobs = (result) => result.data.jobs.filter((j) => j.employer.startsWith('AMI'));
+
+  it('renames the job that still carries the old name, keeping its other fields', () => {
+    const result = planSync({ master: renamed, catalog: CATALOG, current: data('AMI'), config });
+    expect(amiJobs(result)).toHaveLength(1);
+    expect(amiJobs(result)[0]).toMatchObject({ employer: 'AMI Entertainment', 'css name': 'teal' });
+    expect(result.report.flyerOnlyJobs).toEqual([]);
+  });
+
+  it('still finds the job on the next run, after the rename', () => {
+    const result = planSync({ master: renamed, catalog: CATALOG, current: data('AMI Entertainment'), config });
+    expect(amiJobs(result)).toHaveLength(1);
+    expect(amiJobs(result)[0]['css name']).toBe('teal');
+  });
+});
+
 describe('planSync generic tags and confirmed links', () => {
   const master = parseMasterResume([
     'Experience',
