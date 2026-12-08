@@ -722,6 +722,7 @@ function syncBizCardHoverStyleVarsFromAttributes(card) {
     const pairs = [
         ['--data-background-color-hovered', 'data-background-color-hovered'],
         ['--data-foreground-color-hovered', 'data-foreground-color-hovered'],
+        ['--data-link-color-hovered', 'data-foreground-color-hovered'],
         ['--data-hovered-padding', 'data-hovered-padding'],
         ['--data-hovered-inner-border-width', 'data-hovered-inner-border-width'],
         ['--data-hovered-inner-border-color', 'data-hovered-inner-border-color'],
@@ -1095,9 +1096,14 @@ export async function applyPaletteToElement(element) {
 }
 
 /**
- * Re-compute icon variant and text color using the visually effective background color,
- * which is the palette color dimmed by the card's Z-depth brightness filter.
- * Must be called after applyPaletteToElement() and after style.filter is set on the element.
+ * Re-sync the text, link and icon contrast vars of a scene card with its palette colours.
+ * Call after applyPaletteToElement() and whenever the card's Z-depth filter changes.
+ *
+ * The contrast choice comes from the palette colour itself, not from the colour as dimmed by the
+ * card's Z-depth `filter: brightness(..)`. That filter dims the text and icons together with the
+ * background, so black text on a light card is still the readable choice when the card is dimmed;
+ * choosing white there paints dim grey text on a dim background. It also keeps a card's text the
+ * same colour when it is hovered (filter: none) and when the hover ends.
  */
 export function updateContrastForBrightness(element) {
     const rawBg = element.getAttribute('data-background-color')
@@ -1109,45 +1115,13 @@ export function updateContrastForBrightness(element) {
         || element.classList.contains('skill-resume-div')
         || element.classList.contains('appended-skill-resume-div')
     if (Number.isNaN(sceneZ) && !isSkillShell) return
+    if (!hexToRgb(rawBg)) return
 
-    const rgb = hexToRgb(rawBg)
-    if (!rgb) return
-
-    // Clone/hover paint at full brightness (CSS filter:none); don't read stale Z filter from style.filter.
-    const isClone = element.classList.contains('clone')
-    const isHovered = element.classList.contains('hovered') && !isClone
-    let brightness = 1.0
-    if (!isClone && !isHovered && !Number.isNaN(sceneZ)) {
-        const filterStr = element.style.filter || ''
-        const brightnessMatch = filterStr.match(/brightness\((\d+(?:\.\d+)?)%\)/)
-        brightness = brightnessMatch ? parseFloat(brightnessMatch[1]) / 100 : 1.0
-    }
-
-    const effectiveRgb = {
-        r: Math.min(255, Math.round(rgb.r * brightness)),
-        g: Math.min(255, Math.round(rgb.g * brightness)),
-        b: Math.min(255, Math.round(rgb.b * brightness)),
-    }
-    const effectiveHex = rgbToHex(effectiveRgb.r, effectiveRgb.g, effectiveRgb.b)
-    const hoveredBg = element.getAttribute('data-background-color-hovered') || rawBg
-    const selectedBg = element.getAttribute('data-background-color-selected') || rawBg
-    const hoveredRgb = hexToRgb(hoveredBg) || rgb
-    const selectedRgb = hexToRgb(selectedBg) || rgb
-
-    const effectiveHoveredHex = rgbToHex(
-        Math.min(255, Math.round(hoveredRgb.r * brightness)),
-        Math.min(255, Math.round(hoveredRgb.g * brightness)),
-        Math.min(255, Math.round(hoveredRgb.b * brightness))
-    )
-    const effectiveSelectedHex = rgbToHex(
-        Math.min(255, Math.round(selectedRgb.r * brightness)),
-        Math.min(255, Math.round(selectedRgb.g * brightness)),
-        Math.min(255, Math.round(selectedRgb.b * brightness))
-    )
-
-    const normalStyle = resolveTextAndIconStyle(effectiveHex)
-    const hoveredStyle = resolveTextAndIconStyle(effectiveHoveredHex)
-    const selectedStyle = resolveTextAndIconStyle(effectiveSelectedHex)
+    const hoveredBg = element.getAttribute('data-background-color-hovered')
+    const selectedBg = element.getAttribute('data-background-color-selected')
+    const normalStyle = resolveTextAndIconStyle(rawBg)
+    const hoveredStyle = resolveTextAndIconStyle(hexToRgb(hoveredBg) ? hoveredBg : rawBg)
+    const selectedStyle = resolveTextAndIconStyle(hexToRgb(selectedBg) ? selectedBg : rawBg)
 
     // Keep text/icon decisions in lock-step for all interaction states.
     element.setAttribute('data-icon-set-variant', normalStyle.iconSet.variant)

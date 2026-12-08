@@ -250,13 +250,25 @@ describe('useColorPalette', () => {
         expect(other.clearAllCache).toHaveBeenCalled();
     });
 
-    it('updateContrastForBrightness re-derives text/icon contrast from the depth-dimmed background', () => {
+    it('updateContrastForBrightness keeps the palette colour\'s text/link/icon contrast on a depth-dimmed card', () => {
         const el = card('biz-card-div', 0, { 'data-sceneZ': '10' });
         mod.applyPaletteToElementSync(el, appState.value);
         expect(el.getAttribute('data-icon-set-variant')).toBe('black'); // #fafafa is light
         el.style.filter = 'brightness(10%)';
+        // Stale values, as an earlier pass or a hover could leave them.
+        for (const name of ['--data-foreground-color', '--data-link-color', '--data-foreground-color-hovered', '--data-link-color-hovered', '--data-link-color-selected']) {
+            el.style.setProperty(name, '#ffffff');
+        }
         mod.updateContrastForBrightness(el);
-        expect(el.getAttribute('data-icon-set-variant')).toBe('white'); // dimmed to near-black
+        // The filter dims the text with the background, so a light card keeps black text, links and icons.
+        expect(el.getAttribute('data-icon-set-variant')).toBe('black');
+        expect(el.getAttribute('data-icon-set-hovered-variant')).toBe(el.getAttribute('data-foreground-color-hovered') === '#000000' ? 'black' : 'white');
+        expect(el.style.getPropertyValue('--data-foreground-color')).toBe('#000000');
+        expect(el.style.getPropertyValue('--data-link-color')).toBe('#000000');
+        for (const state of ['', '-hovered', '-selected']) {
+            expect(el.style.getPropertyValue(`--data-link-color${state}`)).toBe(el.getAttribute(`data-foreground-color${state}`));
+            expect(el.style.getPropertyValue(`--data-foreground-color${state}`)).toBe(el.getAttribute(`data-foreground-color${state}`));
+        }
         expect(el.style.color).toBe(''); // biz cards keep CSS-var colouring
 
         const skill = card('skill-card-div', 0);

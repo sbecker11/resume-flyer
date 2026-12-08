@@ -1673,6 +1673,8 @@ export function useCardsController() {
         }
         if (hoveredFgColor) {
             card.style.setProperty('--data-foreground-color-hovered', hoveredFgColor);
+            // Skill links follow the text colour (same rule as applyPaletteToElementSync).
+            card.style.setProperty('--data-link-color-hovered', hoveredFgColor);
         }
         if (hoveredPadding) {
             card.style.setProperty('--data-hovered-padding', hoveredPadding);
@@ -1715,6 +1717,8 @@ export function useCardsController() {
         }
         if (normalFgColor) {
             card.style.setProperty('--data-foreground-color', normalFgColor);
+            // Skill links follow the text colour (same rule as applyPaletteToElementSync).
+            card.style.setProperty('--data-link-color', normalFgColor);
         }
         if (normalPadding) {
             card.style.setProperty('--data-normal-padding', normalPadding);
