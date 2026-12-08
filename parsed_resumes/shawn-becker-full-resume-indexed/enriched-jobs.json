@@ -4,14 +4,16 @@
     "title": "",
     "role": "Portfolio Project: resume-parser",
     "start": "07/2024",
-    "end": "03/2026",
-    "durationMonths": 21,
-    "Description": "• Agentic [DOCX]/[PDF] → [JSON] résumé parser with manual approval gates.",
+    "end": "10/2026",
+    "durationMonths": 28,
+    "Description": "• [Agentic] [DOCX]/[PDF] → [JSON] résumé parser with [approval gate]s",
     "educationKey": null,
     "skillIDs": [
+      "Agentic",
       "docx",
       "pdf",
       "json",
+      "approval gate",
       "Anthropic API",
       "python",
       "ai-agents",
@@ -22,17 +24,22 @@
       "Spexture Portfolio Project",
       "JavaScript",
       "HTML",
-      "CSS"
+      "CSS",
+      "JUnit"
     ],
     "references": [
+      "<a href=\"#\">[Agentic]</a>",
       "<a href=\"https://www.ecma-international.org/publications-and-standards/standards/ecma-376/\">[docx]</a>",
       "<a href=\"https://www.iso.org/standard/75839.html\">[pdf]</a>",
-      "<a href=\"https://www.json.org/\">[json]</a>"
+      "<a href=\"https://www.json.org/\">[json]</a>",
+      "<a href=\"#\">[approval gate]</a>"
     ],
     "job-skills": {
+      "Agentic": "Agentic",
       "docx": "docx",
       "pdf": "pdf",
       "json": "json",
+      "approval gate": "approval gate",
       "Anthropic API": "Anthropic API",
       "python": "python",
       "ai-agents": "ai-agents",
@@ -43,7 +50,8 @@
       "Spexture Portfolio Project": "Spexture Portfolio Project",
       "JavaScript": "JavaScript",
       "HTML": "HTML",
-      "CSS": "CSS"
+      "CSS": "CSS",
+      "JUnit": "JUnit"
     },
     "outlineIndex": "1.1.1",
     "outlineKind": "job",
@@ -54,19 +62,24 @@
     "css color": null,
     "text color": "#FFFFFF",
     "jobID": "2",
-    "projectGithubRepoUrl": "https://github.com/sbecker11/resume-parser"
+    "projectGithubRepoUrl": "https://github.com/sbecker11/resume-parser",
+    "matrixMonths": 5,
+    "matrixEvidenceIds": [
+      "proj-resume-parser"
+    ]
   },
   {
     "employer": "color-palette-maker",
     "title": "",
     "role": "Portfolio Project: color-palette-maker",
     "start": "04/2025",
-    "end": "05/2026",
-    "durationMonths": 14,
-    "Description": "• [React] app generating color palettes via [K-means] clustering with [CIEDE2000] perceptual color distance.",
+    "end": "10/2026",
+    "durationMonths": 19,
+    "Description": "• [React] app generating [color palette]s via [K-means] with [CIEDE2000]",
     "educationKey": null,
     "skillIDs": [
       "react",
+      "color palette",
       "k-means",
       "ciede2000",
       "AWS S3",
@@ -84,11 +97,13 @@
     ],
     "references": [
       "<a href=\"https://react.dev/\">[react]</a>",
+      "<a href=\"#\">[color palette]</a>",
       "<a href=\"https://en.wikipedia.org/wiki/K-means_clustering\">[k-means]</a>",
       "<a href=\"https://en.wikipedia.org/wiki/Color_difference#CIEDE2000\">[ciede2000]</a>"
     ],
     "job-skills": {
       "react": "react",
+      "color palette": "color palette",
       "k-means": "k-means",
       "ciede2000": "ciede2000",
       "AWS S3": "AWS S3",
@@ -114,22 +129,28 @@
     "text color": "#FFFFFF",
     "jobID": "3",
     "projectGithubRepoUrl": "https://github.com/sbecker11/color-palette-maker",
-    "projectGithubPagesUrl": "https://sbecker11.github.io/color-palette-maker/"
+    "projectGithubPagesUrl": "https://sbecker11.github.io/color-palette-maker/",
+    "matrixMonths": 8,
+    "matrixEvidenceIds": [
+      "proj-color-palette-maker"
+    ]
   },
   {
     "employer": "resume-flyer",
     "title": "",
     "role": "Portfolio Project: resume-flyer",
-    "start": "07/2025",
-    "end": "08/2026",
-    "durationMonths": 14,
-    "Description": "• [Vue] + [TypeScript] + [Vite] SPA with an [Express.js] backend that parses an uploaded résumé via the resume-parser package into an interactive jobs × skills 3D card explorer.",
+    "start": "05/2023",
+    "end": "11/2026",
+    "durationMonths": 43,
+    "Description": "• [Vue 3] + [TypeScript] + [Vite] [SPA] with an [Express.js] backend that parses an uploaded résumé (via the resume-parser package) into an interactive jobs × skills 3D card explorer",
     "educationKey": null,
     "skillIDs": [
-      "Vue",
+      "Vue 3",
       "typescript",
       "vite",
+      "SPA",
       "express-js",
+      "Vue",
       "node-js",
       "JavaScript",
       "Anthropic API",
@@ -142,16 +163,19 @@
       "rest-api"
     ],
     "references": [
-      "<a href=\"https://vuejs.org/\">[Vue]</a>",
+      "<a href=\"#\">[Vue 3]</a>",
       "<a href=\"https://www.typescriptlang.org/\">[typescript]</a>",
       "<a href=\"https://vite.dev/\">[vite]</a>",
+      "<a href=\"#\">[SPA]</a>",
       "<a href=\"https://expressjs.com/\">[express-js]</a>"
     ],
     "job-skills": {
-      "Vue": "Vue",
+      "Vue 3": "Vue 3",
       "typescript": "typescript",
       "vite": "vite",
+      "SPA": "SPA",
       "express-js": "express-js",
+      "Vue": "Vue",
       "node-js": "node-js",
       "JavaScript": "JavaScript",
       "Anthropic API": "Anthropic API",
@@ -174,25 +198,33 @@
     "jobID": "4",
     "projectGithubRepoUrl": "https://github.com/sbecker11/resume-flyer",
     "projectGithubPagesUrl": "https://sbecker11.github.io/resume-flyer/",
-    "linkedinProjectUrl": "https://www.linkedin.com/posts/shawnbecker_resume-flyer-a-dynamic-25d-data-visualization-activity-7218416775791542272-3v5M"
+    "linkedinProjectUrl": "https://www.linkedin.com/posts/shawnbecker_resume-flyer-a-dynamic-25d-data-visualization-activity-7218416775791542272-3v5M",
+    "matrixMonths": 25,
+    "matrixEvidenceIds": [
+      "proj-resume-flyer"
+    ]
   },
   {
     "employer": "sushi-rag-mcp-server",
     "title": "",
     "role": "Portfolio Project: sushi-rag-mcp-server",
     "start": "10/2025",
-    "end": "03/2026",
-    "durationMonths": 6,
-    "Description": "• [FastMCP] + [LangChain] [LCEL] [RAG] server with [Chroma DB], [AWS Aurora PostgreSQL], and a [React] frontend exposing 3 MCP tools.",
+    "end": "10/2026",
+    "durationMonths": 13,
+    "Description": "• [FastMCP] + [LangChain] [LCEL] [RAG] [mcp-server] with [Chroma DB], [PostgreSQL], and a [React] frontend exposing 3 [MCP] tools",
     "educationKey": null,
     "skillIDs": [
       "fastmcp",
       "langchain",
       "lcel",
+      "rag",
+      "mcp-server",
+      "Chroma DB",
+      "PostgreSQL",
       "react",
+      "MCP",
       "Amazon ECS",
       "Amazon RDS",
-      "Chroma DB",
       "Docker Compose",
       "express-js",
       "JavaScript",
@@ -205,7 +237,6 @@
       "genai",
       "llm-apis-openai",
       "Bash",
-      "rag",
       "aws-aurora-postgresql",
       "Spexture Portfolio Project",
       "HTML",
@@ -217,18 +248,22 @@
       "<a href=\"https://www.langchain.com/\">[langchain]</a>",
       "<a href=\"https://www.langchain.com/blog/langchain-expression-language\">[lcel]</a>",
       "<a href=\"https://en.wikipedia.org/wiki/Retrieval-augmented_generation\">[rag]</a>",
+      "<a href=\"#\">[mcp-server]</a>",
       "<a href=\"#\">[Chroma DB]</a>",
-      "<a href=\"https://aws.amazon.com/rds/aurora/\">[aws-aurora-postgresql]</a>",
-      "<a href=\"https://react.dev/\">[react]</a>"
+      "<a href=\"#\">[PostgreSQL]</a>",
+      "<a href=\"https://react.dev/\">[react]</a>",
+      "<a href=\"#\">[MCP]</a>"
     ],
     "job-skills": {
       "fastmcp": "fastmcp",
       "langchain": "langchain",
       "lcel": "lcel",
       "rag": "rag",
+      "mcp-server": "mcp-server",
       "Chroma DB": "Chroma DB",
-      "aws-aurora-postgresql": "aws-aurora-postgresql",
+      "PostgreSQL": "PostgreSQL",
       "react": "react",
+      "MCP": "MCP",
       "Amazon ECS": "Amazon ECS",
       "Amazon RDS": "Amazon RDS",
       "Docker Compose": "Docker Compose",
@@ -243,6 +278,7 @@
       "genai": "genai",
       "llm-apis-openai": "llm-apis-openai",
       "Bash": "Bash",
+      "aws-aurora-postgresql": "aws-aurora-postgresql",
       "Spexture Portfolio Project": "Spexture Portfolio Project",
       "HTML": "HTML",
       "CSS": "CSS",
@@ -257,7 +293,11 @@
     "css color": null,
     "text color": "#FFFFFF",
     "jobID": "5",
-    "projectGithubRepoUrl": "https://github.com/sbecker11/sushi-rag-app"
+    "projectGithubRepoUrl": "https://github.com/sbecker11/sushi-rag-app",
+    "matrixMonths": 4,
+    "matrixEvidenceIds": [
+      "proj-sushi-rag-app-sushi-rag-mcp-server"
+    ]
   },
   {
     "employer": "campaign asset automation",
@@ -266,11 +306,12 @@
     "start": "11/2025",
     "end": "11/2025",
     "durationMonths": 1,
-    "Description": "• [DALL·E 3] + [OpenCV] campaign asset automation with brand-compliance validation.",
+    "Description": "• [DALL·E 3] + [OpenCV] campaign asset automation with [brand compliance]",
     "educationKey": null,
     "skillIDs": [
       "dall-e-3",
       "opencv",
+      "brand compliance",
       "ai-ml",
       "genai",
       "Spexture Portfolio Project",
@@ -278,11 +319,13 @@
     ],
     "references": [
       "<a href=\"https://openai.com/index/dall-e-3/\">[dall-e-3]</a>",
-      "<a href=\"https://opencv.org/\">[opencv]</a>"
+      "<a href=\"https://opencv.org/\">[opencv]</a>",
+      "<a href=\"#\">[brand compliance]</a>"
     ],
     "job-skills": {
       "dall-e-3": "dall-e-3",
       "opencv": "opencv",
+      "brand compliance": "brand compliance",
       "ai-ml": "ai-ml",
       "genai": "genai",
       "Spexture Portfolio Project": "Spexture Portfolio Project",
@@ -296,23 +339,31 @@
     "css RGB": "#800080",
     "css color": null,
     "text color": "#FFFFFF",
-    "jobID": "6"
+    "jobID": "6",
+    "projectGithubRepoUrl": "https://github.com/sbecker11/campaign-automation",
+    "matrixMonths": 1,
+    "matrixEvidenceIds": [
+      "proj-campaign-asset-automation"
+    ]
   },
   {
     "employer": "spexture-com",
     "title": "",
     "role": "Portfolio Project: spexture-com",
-    "start": "12/2025",
+    "start": "01/2024",
     "end": "07/2026",
-    "durationMonths": 8,
-    "Description": "• [React] + [Express.js] personal site with [JWT]/[bcrypt] auth, [RBAC], and [AWS Aurora PostgreSQL]; foundation layer complete, job-tracking feature layer still planned.",
+    "durationMonths": 31,
+    "Description": "• [React 18] + [Express.js] personal site with [JWT]/[bcrypt] auth, [RBAC], [PostgreSQL], and [Docker]",
     "educationKey": null,
     "skillIDs": [
+      "React 18",
       "express-js",
-      "react",
       "jwt",
       "bcrypt",
       "rbac",
+      "PostgreSQL",
+      "docker",
+      "react",
       "aws-aurora-postgresql",
       "Spexture Portfolio Project",
       "JavaScript",
@@ -322,19 +373,23 @@
       "rest-api"
     ],
     "references": [
-      "<a href=\"https://react.dev/\">[react]</a>",
+      "<a href=\"#\">[React 18]</a>",
       "<a href=\"https://expressjs.com/\">[express-js]</a>",
       "<a href=\"https://www.jwt.io/\">[jwt]</a>",
       "<a href=\"https://github.com/kelektiv/node.bcrypt.js\">[bcrypt]</a>",
       "<a href=\"https://en.wikipedia.org/wiki/Role-based_access_control\">[rbac]</a>",
-      "<a href=\"https://aws.amazon.com/rds/aurora/\">[aws-aurora-postgresql]</a>"
+      "<a href=\"#\">[PostgreSQL]</a>",
+      "<a href=\"https://www.docker.com/\">[docker]</a>"
     ],
     "job-skills": {
-      "react": "react",
+      "React 18": "React 18",
       "express-js": "express-js",
       "jwt": "jwt",
       "bcrypt": "bcrypt",
       "rbac": "rbac",
+      "PostgreSQL": "PostgreSQL",
+      "docker": "docker",
+      "react": "react",
       "aws-aurora-postgresql": "aws-aurora-postgresql",
       "Spexture Portfolio Project": "Spexture Portfolio Project",
       "JavaScript": "JavaScript",
@@ -353,24 +408,29 @@
     "text color": "#FFFFFF",
     "jobID": "7",
     "projectGithubRepoUrl": "https://github.com/sbecker11/workspace-spexture",
-    "projectGithubPagesUrl": "https://www.spexture.com"
+    "projectGithubPagesUrl": "https://www.spexture.com",
+    "matrixMonths": 5,
+    "matrixEvidenceIds": [
+      "proj-spexture-com-react-super-app"
+    ]
   },
   {
     "employer": "ecommerce-semantic-search",
     "title": "",
     "role": "Portfolio Project: ecommerce-semantic-search",
     "start": "02/2026",
-    "end": "07/2026",
-    "durationMonths": 6,
-    "Description": "• [Spring Boot] + [pgvector] + [HuggingFace] [MiniLM] semantic search deployed on [ECS Fargate].",
+    "end": "10/2026",
+    "durationMonths": 9,
+    "Description": "• [Spring Boot] + [pgvector] + [MiniLM] [semantic search] deployed on [ECS Fargate]",
     "educationKey": null,
     "skillIDs": [
-      "pgvector",
-      "Docker Compose",
       "spring-boot",
-      "huggingface",
+      "pgvector",
       "minilm",
+      "semantic search",
       "ecs-fargate",
+      "Docker Compose",
+      "huggingface",
       "Amazon ECS",
       "Amazon RDS",
       "AWS CloudFormation",
@@ -390,18 +450,19 @@
     "references": [
       "<a href=\"https://spring.io/projects/spring-boot\">[spring-boot]</a>",
       "<a href=\"https://github.com/pgvector/pgvector\">[pgvector]</a>",
-      "<a href=\"https://huggingface.co/\">[huggingface]</a>",
       "<a href=\"https://huggingface.co/microsoft/MiniLM-L12-H384-uncased\">[minilm]</a>",
+      "<a href=\"#\">[semantic search]</a>",
       "<a href=\"https://aws.amazon.com/fargate/\">[ecs-fargate]</a>"
     ],
     "job-skills": {
       "spring-boot": "spring-boot",
       "pgvector": "pgvector",
-      "huggingface": "huggingface",
       "minilm": "minilm",
+      "semantic search": "semantic search",
       "ecs-fargate": "ecs-fargate",
       "spring": "spring",
       "Docker Compose": "Docker Compose",
+      "huggingface": "huggingface",
       "Amazon ECS": "Amazon ECS",
       "Amazon RDS": "Amazon RDS",
       "AWS CloudFormation": "AWS CloudFormation",
@@ -427,60 +488,86 @@
     "css color": null,
     "text color": "#FFFFFF",
     "jobID": "8",
-    "projectGithubRepoUrl": "https://github.com/sbecker11/ecommerce-semantic-search"
+    "projectGithubRepoUrl": "https://github.com/sbecker11/ecommerce-semantic-search",
+    "matrixMonths": 5,
+    "matrixEvidenceIds": [
+      "proj-ecommerce-semantic-search"
+    ]
   },
   {
     "employer": "linkage-engine",
     "title": "",
     "role": "Portfolio Project: linkage-engine",
     "start": "03/2026",
-    "end": "07/2026",
-    "durationMonths": 5,
-    "Description": "• [Java] / [Spring Boot] / [Spring AI] entity-resolution [RAG] service on [AWS Aurora PostgreSQL] + [Amazon Bedrock]; 149 tests, 94.5% instruction coverage.",
+    "end": "10/2026",
+    "durationMonths": 8,
+    "Description": "• [Java 21] / [Spring Boot] / [Spring AI] [entity resolution] [RAG] service using [pgvector] on [AWS Aurora PostgreSQL] + [Amazon Bedrock] [Converse], [Titan], deployed on [ECS Fargate] with [Virtual Thread]s; 149 tests, 94.5% [test coverage]",
     "educationKey": null,
     "skillIDs": [
+      "Java 21",
       "spring-boot",
       "spring-ai",
+      "entity resolution",
+      "rag",
+      "pgvector",
+      "aws-aurora-postgresql",
       "Amazon Bedrock",
+      "Converse",
+      "Titan",
+      "ecs-fargate",
+      "Virtual Thread",
+      "test coverage",
       "Amazon ECS",
       "AWS CloudWatch",
       "AWS CostExplorer",
       "docker",
       "flyway",
       "java",
-      "pgvector",
-      "aws-aurora-postgresql",
       "Terraform",
       "ai-ml",
       "devops",
       "genai",
       "Bash",
-      "rag",
       "Spexture Portfolio Project",
       "rest-api"
     ],
     "references": [
-      "<a href=\"https://www.java.com/\">[java]</a>",
+      "<a href=\"#\">[Java 21]</a>",
       "<a href=\"https://spring.io/projects/spring-boot\">[spring-boot]</a>",
       "<a href=\"https://spring.io/projects/spring-ai\">[spring-ai]</a>",
+      "<a href=\"#\">[entity resolution]</a>",
       "<a href=\"https://en.wikipedia.org/wiki/Retrieval-augmented_generation\">[rag]</a>",
+      "<a href=\"https://github.com/pgvector/pgvector\">[pgvector]</a>",
       "<a href=\"https://aws.amazon.com/rds/aurora/\">[aws-aurora-postgresql]</a>",
-      "<a href=\"https://aws.amazon.com/bedrock/\">[Amazon Bedrock]</a>"
+      "<a href=\"https://aws.amazon.com/bedrock/\">[Amazon Bedrock]</a>",
+      "<a href=\"#\">[Converse]</a>",
+      "<a href=\"#\">[Titan]</a>",
+      "<a href=\"https://aws.amazon.com/fargate/\">[ecs-fargate]</a>",
+      "<a href=\"#\">[Virtual Thread]</a>",
+      "<a href=\"#\">[test coverage]</a>"
     ],
     "job-skills": {
-      "java": "java",
+      "Java 21": "Java 21",
       "spring-boot": "spring-boot",
       "spring-ai": "spring-ai",
+      "entity resolution": "entity resolution",
       "rag": "rag",
+      "pgvector": "pgvector",
       "aws-aurora-postgresql": "aws-aurora-postgresql",
       "Amazon Bedrock": "Amazon Bedrock",
+      "Converse": "Converse",
+      "Titan": "Titan",
+      "ecs-fargate": "ecs-fargate",
+      "Virtual Thread": "Virtual Thread",
+      "test coverage": "test coverage",
+      "PostgreSQL": "PostgreSQL",
       "spring": "spring",
+      "java": "java",
       "Amazon ECS": "Amazon ECS",
       "AWS CloudWatch": "AWS CloudWatch",
       "AWS CostExplorer": "AWS CostExplorer",
       "docker": "docker",
       "flyway": "flyway",
-      "pgvector": "pgvector",
       "Terraform": "Terraform",
       "ai-ml": "ai-ml",
       "devops": "devops",
@@ -500,32 +587,38 @@
     "jobID": "9",
     "projectGithubRepoUrl": "https://github.com/sbecker11/linkage-engine",
     "projectGithubPagesUrl": "https://sbecker11.github.io/linkage-engine/",
-    "linkedinProjectUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7522122514689626112/"
+    "linkedinProjectUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7522122514689626112/",
+    "matrixMonths": 5,
+    "matrixEvidenceIds": [
+      "proj-linkage-engine"
+    ]
   },
   {
     "employer": "healthcare-agentic-snowflake-rag",
     "title": "",
     "role": "Portfolio Project: healthcare-agentic-snowflake-rag",
     "start": "06/2026",
-    "end": "07/2026",
-    "durationMonths": 2,
-    "Description": "• [LangGraph] corrective-[RAG] on [Snowflake Cortex Search] with [MLflow], [Optuna] TPE HPO, and PSI drift monitoring.",
+    "end": "10/2026",
+    "durationMonths": 5,
+    "Description": "• [LangGraph] [corrective RAG] on [Snowflake Cortex Search] with [MLflow], [Optuna] [TPE HPO], and [PSI drift monitoring]",
     "educationKey": null,
     "skillIDs": [
       "langgraph",
+      "corrective RAG",
+      "snowflake",
+      "snowflake-cortex-search",
+      "mlflow",
       "optuna",
+      "TPE HPO",
+      "PSI drift monitoring",
       "Anthropic API",
       "langchain",
-      "mlflow",
       "python",
       "scikit-learn",
-      "snowflake",
       "SQLite",
-      "snowflake-cortex-search",
       "ai-ml",
       "agile",
       "genai",
-      "PSI drift monitoring",
       "mlops",
       "rag",
       "Spexture Portfolio Project",
@@ -533,19 +626,23 @@
     ],
     "references": [
       "<a href=\"https://docs.langchain.com/oss/python/langgraph/overview\">[langgraph]</a>",
-      "<a href=\"https://en.wikipedia.org/wiki/Retrieval-augmented_generation\">[rag]</a>",
+      "<a href=\"#\">[corrective RAG]</a>",
       "<a href=\"https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview\">[snowflake-cortex-search]</a>",
       "<a href=\"https://mlflow.org/\">[mlflow]</a>",
-      "<a href=\"https://optuna.org/\">[optuna]</a>"
+      "<a href=\"https://optuna.org/\">[optuna]</a>",
+      "<a href=\"#\">[TPE HPO]</a>",
+      "<a href=\"#\">[PSI drift monitoring]</a>"
     ],
     "job-skills": {
       "langgraph": "langgraph",
-      "rag": "rag",
+      "corrective RAG": "corrective RAG",
       "snowflake-cortex-search": "snowflake-cortex-search",
       "mlflow": "mlflow",
       "optuna": "optuna",
+      "TPE HPO": "TPE HPO",
       "PSI drift monitoring": "PSI drift monitoring",
       "snowflake": "snowflake",
+      "rag": "rag",
       "Anthropic API": "Anthropic API",
       "langchain": "langchain",
       "python": "python",
@@ -568,22 +665,31 @@
     "text color": "#FFFFFF",
     "jobID": "10",
     "projectGithubRepoUrl": "https://github.com/sbecker11/healthcare-agentic-snowflake-rag",
-    "linkedinProjectUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7473964786880270336/"
+    "linkedinProjectUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7473964786880270336/",
+    "matrixMonths": 3,
+    "matrixEvidenceIds": [
+      "proj-healthcare-agentic-snowflake-rag"
+    ]
   },
   {
     "employer": "recruiting-automation",
     "title": "",
     "role": "Portfolio Project: recruiting-automation",
-    "start": "07/2026",
+    "start": "11/2025",
     "end": "CURRENT_DATE",
-    "durationMonths": 5,
-    "Description": "• [launchd]-scheduled pipeline orchestrating comms-migration inbox classification and job-tracker triage, [LLM] JD evaluation, and tailored résumé/cover-letter package generation.",
+    "durationMonths": 14,
+    "Description": "• [launchd]-scheduled [data platform] orchestrating comms-migration [inbox classification] and job-tracker [GMail API] triage, [LLM] [JD evaluation], and tailored [résumé generation], [cover-letter generation]",
     "educationKey": null,
     "skillIDs": [
       "launchd",
-      "Anthropic API",
+      "data platform",
+      "inbox classification",
       "GMail API",
       "llm",
+      "JD evaluation",
+      "résumé generation",
+      "cover-letter generation",
+      "Anthropic API",
       "Bash",
       "python",
       "react",
@@ -600,13 +706,24 @@
     ],
     "references": [
       "<a href=\"https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html\">[launchd]</a>",
-      "<a href=\"https://en.wikipedia.org/wiki/Large_language_model\">[llm]</a>"
+      "<a href=\"#\">[data platform]</a>",
+      "<a href=\"#\">[inbox classification]</a>",
+      "<a href=\"#\">[GMail API]</a>",
+      "<a href=\"https://en.wikipedia.org/wiki/Large_language_model\">[llm]</a>",
+      "<a href=\"#\">[JD evaluation]</a>",
+      "<a href=\"#\">[résumé generation]</a>",
+      "<a href=\"#\">[cover-letter generation]</a>"
     ],
     "job-skills": {
       "launchd": "launchd",
-      "llm": "llm",
-      "Anthropic API": "Anthropic API",
+      "data platform": "data platform",
+      "inbox classification": "inbox classification",
       "GMail API": "GMail API",
+      "llm": "llm",
+      "JD evaluation": "JD evaluation",
+      "résumé generation": "résumé generation",
+      "cover-letter generation": "cover-letter generation",
+      "Anthropic API": "Anthropic API",
       "Bash": "Bash",
       "python": "python",
       "react": "react",
@@ -630,7 +747,12 @@
     "css color": null,
     "text color": "#FFFFFF",
     "jobID": "11",
-    "projectGithubRepoUrl": "https://github.com/sbecker11/recruiting-automation"
+    "projectGithubRepoUrl": "https://github.com/sbecker11/recruiting-automation",
+    "matrixMonths": 8,
+    "matrixEvidenceIds": [
+      "proj-job-tracker",
+      "proj-comms-migration"
+    ]
   },
   {
     "employer": "Adobe",
@@ -639,25 +761,33 @@
     "start": "03/2025",
     "end": "07/2025",
     "durationMonths": 5,
-    "Description": "• Developed [Python]-based admin tools with [REST API] endpoints for Adobe's SEO platform; contributed to backend/cloud deployment, in [Jira]-tracked [Agile] sprints.",
+    "Description": "• Developed [Python]-based admin with [REST API] endpoints for Adobe’s [SEO]; contributed to backend, [cloud deployment], in [Jira]-tracked [Agile sprint]s.",
     "educationKey": null,
     "skillIDs": [
       "python",
       "rest-api",
+      "SEO",
+      "cloud deployment",
       "jira",
+      "Agile sprint",
       "agile",
       "Spexture Client Engagement"
     ],
     "references": [
       "<a href=\"https://www.python.org/\">[python]</a>",
       "<a href=\"https://restfulapi.net/\">[rest-api]</a>",
+      "<a href=\"#\">[SEO]</a>",
+      "<a href=\"#\">[cloud deployment]</a>",
       "<a href=\"https://www.atlassian.com/software/jira\">[jira]</a>",
-      "<a href=\"https://www.atlassian.com/agile\">[agile]</a>"
+      "<a href=\"#\">[Agile sprint]</a>"
     ],
     "job-skills": {
       "python": "python",
       "rest-api": "rest-api",
+      "SEO": "SEO",
+      "cloud deployment": "cloud deployment",
       "jira": "jira",
+      "Agile sprint": "Agile sprint",
       "agile": "agile",
       "Spexture Client Engagement": "Spexture Client Engagement"
     },
@@ -669,7 +799,11 @@
     "css RGB": "#0069AC",
     "css color": null,
     "text color": "#FFFFFF",
-    "jobID": "13"
+    "jobID": "13",
+    "matrixMonths": 5,
+    "matrixEvidenceIds": [
+      "eng-adobe-spexture"
+    ]
   },
   {
     "employer": "Fannie Mae",
@@ -678,18 +812,23 @@
     "start": "02/2024",
     "end": "07/2024",
     "durationMonths": 6,
-    "Description": "• Built [dbt] models and [AWS Glue]/[Glue Crawler] pipelines with explicit metadata lineage and schema-evolution tracking for regulated mortgage-finance data, deployed through [CodeCommit]/[CodeBuild]/[CodePipeline]/[CodeDeploy] with [AWS CloudWatch] monitoring, in [Jira]-tracked [Agile] sprints.",
+    "Description": "• Built [dbt] models and [AWS Glue]/[Glue Crawler] [data platform] with explicit [metadata lineage] and [schema evolution] tracking for regulated [mortgage finance], deployed through [CodeCommit]/[CodeBuild]/[CodePipeline]/[CodeDeploy] with [AWS CloudWatch] monitoring, in [Jira]-tracked [Agile sprint]s.",
     "educationKey": null,
     "skillIDs": [
       "dbt",
-      "AWS CloudWatch",
       "aws-glue",
       "glue-crawler",
+      "data platform",
+      "metadata lineage",
+      "schema evolution",
+      "mortgage finance",
       "codecommit",
       "codebuild",
       "codepipeline",
       "codedeploy",
+      "AWS CloudWatch",
       "jira",
+      "Agile sprint",
       "agile",
       "devops",
       "Spexture Client Engagement",
@@ -700,24 +839,33 @@
       "<a href=\"https://www.getdbt.com/\">[dbt]</a>",
       "<a href=\"https://aws.amazon.com/glue/\">[aws-glue]</a>",
       "<a href=\"https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html\">[glue-crawler]</a>",
+      "<a href=\"#\">[data platform]</a>",
+      "<a href=\"#\">[metadata lineage]</a>",
+      "<a href=\"#\">[schema evolution]</a>",
+      "<a href=\"#\">[mortgage finance]</a>",
       "<a href=\"https://aws.amazon.com/codecommit/\">[codecommit]</a>",
       "<a href=\"https://aws.amazon.com/codebuild/\">[codebuild]</a>",
       "<a href=\"https://aws.amazon.com/codepipeline/\">[codepipeline]</a>",
       "<a href=\"https://aws.amazon.com/codedeploy/\">[codedeploy]</a>",
       "<a href=\"#\">[AWS CloudWatch]</a>",
       "<a href=\"https://www.atlassian.com/software/jira\">[jira]</a>",
-      "<a href=\"https://www.atlassian.com/agile\">[agile]</a>"
+      "<a href=\"#\">[Agile sprint]</a>"
     ],
     "job-skills": {
       "dbt": "dbt",
       "aws-glue": "aws-glue",
       "glue-crawler": "glue-crawler",
+      "data platform": "data platform",
+      "metadata lineage": "metadata lineage",
+      "schema evolution": "schema evolution",
+      "mortgage finance": "mortgage finance",
       "codecommit": "codecommit",
       "codebuild": "codebuild",
       "codepipeline": "codepipeline",
       "codedeploy": "codedeploy",
       "AWS CloudWatch": "AWS CloudWatch",
       "jira": "jira",
+      "Agile sprint": "Agile sprint",
       "agile": "agile",
       "devops": "devops",
       "Spexture Client Engagement": "Spexture Client Engagement",
@@ -732,7 +880,11 @@
     "css RGB": "#006688",
     "css color": null,
     "text color": "#FFFFFF",
-    "jobID": "14"
+    "jobID": "14",
+    "matrixMonths": 6,
+    "matrixEvidenceIds": [
+      "eng-fannie-mae-spexture"
+    ]
   },
   {
     "employer": "Cigna",
@@ -741,15 +893,20 @@
     "start": "05/2023",
     "end": "12/2023",
     "durationMonths": 8,
-    "Description": "• Automated [CyberArk PAM] mutual-[TLS] credential workflows and built [Kafka] event-streaming pipelines with [Airflow] orchestration; used [Xray] [Jira] test management in [CI/CD], in [Jira]-tracked [Agile] sprints.",
+    "Description": "• Automated [CyberArk PAM] [mTLS] credentials and built [Kafka] [event streaming] [data platform] with [Airflow] orchestration; used [Xray] ([Jira] [test management]) in [CI/CD], in [Jira]-tracked [Agile sprint]s.",
     "educationKey": null,
     "skillIDs": [
       "cyberark-pam",
+      "mTLS",
       "kafka",
+      "event streaming",
+      "data platform",
       "airflow",
       "xray",
       "jira",
+      "test management",
       "ci-cd",
+      "Agile sprint",
       "agile",
       "devops",
       "tls",
@@ -758,24 +915,32 @@
     ],
     "references": [
       "<a href=\"https://www.cyberark.com/products/privileged-access-manager/\">[cyberark-pam]</a>",
-      "<a href=\"https://en.wikipedia.org/wiki/Transport_Layer_Security\">[tls]</a>",
+      "<a href=\"#\">[mTLS]</a>",
       "<a href=\"https://kafka.apache.org/\">[kafka]</a>",
+      "<a href=\"#\">[event streaming]</a>",
+      "<a href=\"#\">[data platform]</a>",
       "<a href=\"https://airflow.apache.org/\">[airflow]</a>",
       "<a href=\"https://aws.amazon.com/xray/\">[xray]</a>",
       "<a href=\"https://www.atlassian.com/software/jira\">[jira]</a>",
+      "<a href=\"#\">[test management]</a>",
       "<a href=\"https://en.wikipedia.org/wiki/CI/CD\">[ci-cd]</a>",
-      "<a href=\"https://www.atlassian.com/agile\">[agile]</a>"
+      "<a href=\"#\">[Agile sprint]</a>"
     ],
     "job-skills": {
       "cyberark-pam": "cyberark-pam",
-      "tls": "tls",
+      "mTLS": "mTLS",
       "kafka": "kafka",
+      "event streaming": "event streaming",
+      "data platform": "data platform",
       "airflow": "airflow",
       "xray": "xray",
       "jira": "jira",
+      "test management": "test management",
       "ci-cd": "ci-cd",
+      "Agile sprint": "Agile sprint",
       "agile": "agile",
       "devops": "devops",
+      "tls": "tls",
       "Spexture Client Engagement": "Spexture Client Engagement",
       "rest-api": "rest-api"
     },
@@ -787,7 +952,11 @@
     "css RGB": "#0000ff",
     "css color": null,
     "text color": "#FFFFFF",
-    "jobID": "15"
+    "jobID": "15",
+    "matrixMonths": 8,
+    "matrixEvidenceIds": [
+      "eng-cigna-spexture"
+    ]
   },
   {
     "employer": "Warner Bros. Games",
@@ -796,11 +965,11 @@
     "start": "09/2022",
     "end": "03/2023",
     "durationMonths": 7,
-    "Description": "• Engineered a [Segment CDP] pipeline unifying [Salesforce], [Shopify], [Google Ads], and [YouTube] data into [GCP]/[BigQuery] via [FastAPI], with [Airflow] orchestration and [Tableau] BI on top.",
+    "Description": "• Engineered a [Segment CDP] [data platform] unifying [Salesforce], [Shopify], [Google Ads], and [YouTube] data into [GCP]/[BigQuery] via [FastAPI], with [Airflow] orchestration and [Tableau] BI on top, in [Jira]-tracked [Agile sprint]s.",
     "educationKey": null,
     "skillIDs": [
-      "airflow",
       "segment-cdp",
+      "data platform",
       "salesforce",
       "shopify",
       "google-ads",
@@ -808,7 +977,10 @@
       "gcp",
       "bigquery",
       "fastapi",
+      "airflow",
       "tableau",
+      "jira",
+      "Agile sprint",
       "Spexture Client Engagement",
       "AWS CloudWatch",
       "Bash",
@@ -816,6 +988,7 @@
     ],
     "references": [
       "<a href=\"https://segment.com/\">[segment-cdp]</a>",
+      "<a href=\"#\">[data platform]</a>",
       "<a href=\"https://www.salesforce.com/\">[salesforce]</a>",
       "<a href=\"https://www.shopify.com/\">[shopify]</a>",
       "<a href=\"https://ads.google.com/\">[google-ads]</a>",
@@ -824,10 +997,13 @@
       "<a href=\"https://cloud.google.com/bigquery\">[bigquery]</a>",
       "<a href=\"https://fastapi.tiangolo.com/\">[fastapi]</a>",
       "<a href=\"https://airflow.apache.org/\">[airflow]</a>",
-      "<a href=\"https://en.wikipedia.org/wiki/Tableau_Software\">[tableau]</a>"
+      "<a href=\"https://en.wikipedia.org/wiki/Tableau_Software\">[tableau]</a>",
+      "<a href=\"https://www.atlassian.com/software/jira\">[jira]</a>",
+      "<a href=\"#\">[Agile sprint]</a>"
     ],
     "job-skills": {
       "segment-cdp": "segment-cdp",
+      "data platform": "data platform",
       "salesforce": "salesforce",
       "shopify": "shopify",
       "google-ads": "google-ads",
@@ -837,6 +1013,10 @@
       "fastapi": "fastapi",
       "airflow": "airflow",
       "tableau": "tableau",
+      "jira": "jira",
+      "Agile sprint": "Agile sprint",
+      "agile": "agile",
+      "BI": "BI",
       "Spexture Client Engagement": "Spexture Client Engagement",
       "AWS CloudWatch": "AWS CloudWatch",
       "Bash": "Bash",
@@ -850,7 +1030,11 @@
     "css RGB": "#4400cd",
     "css color": null,
     "text color": "#FFFFFF",
-    "jobID": "16"
+    "jobID": "16",
+    "matrixMonths": 7,
+    "matrixEvidenceIds": [
+      "eng-warner-bros-games-spexture"
+    ]
   },
   {
     "employer": "Angel Studios",
@@ -859,7 +1043,7 @@
     "start": "11/2021",
     "end": "09/2022",
     "durationMonths": 11,
-    "Description": "• Delivered [PyTorch] [CNN] models on [SageMaker] alongside a [Looker] + [Snowflake] BI layer, in [Jira]-tracked [Agile] sprints.",
+    "Description": "• Delivered [PyTorch] [CNN] models on [SageMaker] alongside a [Looker] + [Snowflake] [BI], in [Jira]-tracked [Agile sprint]s.",
     "educationKey": null,
     "skillIDs": [
       "pytorch",
@@ -867,7 +1051,9 @@
       "sagemaker",
       "looker",
       "snowflake",
+      "BI",
       "jira",
+      "Agile sprint",
       "agile",
       "ai-ml",
       "Spexture Client Engagement",
@@ -879,8 +1065,9 @@
       "<a href=\"https://aws.amazon.com/sagemaker/\">[sagemaker]</a>",
       "<a href=\"https://cloud.google.com/looker\">[looker]</a>",
       "<a href=\"https://www.snowflake.com/\">[snowflake]</a>",
+      "<a href=\"#\">[BI]</a>",
       "<a href=\"https://www.atlassian.com/software/jira\">[jira]</a>",
-      "<a href=\"https://www.atlassian.com/agile\">[agile]</a>"
+      "<a href=\"#\">[Agile sprint]</a>"
     ],
     "job-skills": {
       "pytorch": "pytorch",
@@ -888,7 +1075,9 @@
       "sagemaker": "sagemaker",
       "looker": "looker",
       "snowflake": "snowflake",
+      "BI": "BI",
       "jira": "jira",
+      "Agile sprint": "Agile sprint",
       "agile": "agile",
       "ai-ml": "ai-ml",
       "Spexture Client Engagement": "Spexture Client Engagement",
@@ -902,7 +1091,11 @@
     "css RGB": "#8a2be2",
     "css color": null,
     "text color": "#FFFFFF",
-    "jobID": "17"
+    "jobID": "17",
+    "matrixMonths": 11,
+    "matrixEvidenceIds": [
+      "eng-angel-studios-spexture"
+    ]
   },
   {
     "employer": "Greenseed LLC",
@@ -911,18 +1104,45 @@
     "start": "01/2020",
     "end": "11/2021",
     "durationMonths": 23,
-    "Description": "• Designed a dimensional data warehouse in [AWS Aurora PostgreSQL] using Type-2 slowly-changing dimensions to track real-estate FSBO property histories, building reusable data models for downstream reporting.",
+    "Description": "• Designed a [data warehouse] in [PostgreSQL] using [Type-2 SCD] to track real-estate [FSBO] [property history], building [data model]s for reporting, in [Jira]-tracked [Agile sprint]s; also ~1 year [PHP] building a front-end application servicing localized for-sale-by-owner reports for independent real-estate agents.",
     "educationKey": null,
     "skillIDs": [
+      "data warehouse",
+      "PostgreSQL",
+      "Type-2 SCD",
+      "FSBO",
+      "property history",
+      "data model",
+      "jira",
+      "Agile sprint",
+      "PHP",
       "aws-aurora-postgresql",
       "Spexture Client Engagement",
       "Bash",
       "rest-api"
     ],
     "references": [
-      "<a href=\"https://aws.amazon.com/rds/aurora/\">[aws-aurora-postgresql]</a>"
+      "<a href=\"#\">[data warehouse]</a>",
+      "<a href=\"#\">[PostgreSQL]</a>",
+      "<a href=\"#\">[Type-2 SCD]</a>",
+      "<a href=\"#\">[FSBO]</a>",
+      "<a href=\"#\">[property history]</a>",
+      "<a href=\"#\">[data model]</a>",
+      "<a href=\"https://www.atlassian.com/software/jira\">[jira]</a>",
+      "<a href=\"#\">[Agile sprint]</a>",
+      "<a href=\"#\">[PHP]</a>"
     ],
     "job-skills": {
+      "data warehouse": "data warehouse",
+      "PostgreSQL": "PostgreSQL",
+      "Type-2 SCD": "Type-2 SCD",
+      "FSBO": "FSBO",
+      "property history": "property history",
+      "data model": "data model",
+      "jira": "jira",
+      "Agile sprint": "Agile sprint",
+      "PHP": "PHP",
+      "agile": "agile",
       "aws-aurora-postgresql": "aws-aurora-postgresql",
       "Spexture Client Engagement": "Spexture Client Engagement",
       "Bash": "Bash",
@@ -936,7 +1156,11 @@
     "css RGB": "#800080",
     "css color": null,
     "text color": "#FFFFFF",
-    "jobID": "18"
+    "jobID": "18",
+    "matrixMonths": 23,
+    "matrixEvidenceIds": [
+      "eng-greenseed-llc-spexture"
+    ]
   },
   {
     "employer": "NuSkin",
@@ -945,15 +1169,22 @@
     "start": "11/2019",
     "end": "11/2020",
     "durationMonths": 13,
-    "Description": "• Built registration, login, and profile pages using [Vue] and [Node.js] with [Vuetify] UI and [Vuelidate] form validation, in [Jira]-tracked [Agile] sprints.",
+    "Description": "• Built registration, login, and profile pages using [Vue 2.6], [Nuxt 2], and [Node.js] with [Vuetify] (UI) and [Vuelidate] (form validation); used [Selenium] for regression testing of UI/API functionality; in [Jira]-tracked [Agile sprint]s; used [Artifactory] as an [artifact registry], [module registry].",
     "educationKey": null,
     "skillIDs": [
-      "Vue",
-      "jira",
-      "agile",
+      "Vue 2.6",
+      "Nuxt 2",
       "node-js",
       "vuetify",
       "vuelidate",
+      "Selenium",
+      "jira",
+      "Agile sprint",
+      "Artifactory",
+      "artifact registry",
+      "module registry",
+      "Vue",
+      "agile",
       "Spexture Client Engagement",
       "JavaScript",
       "HTML",
@@ -961,20 +1192,32 @@
       "rest-api"
     ],
     "references": [
-      "<a href=\"https://vuejs.org/\">[Vue]</a>",
+      "<a href=\"#\">[Vue 2.6]</a>",
+      "<a href=\"#\">[Nuxt 2]</a>",
       "<a href=\"https://nodejs.org/\">[node-js]</a>",
       "<a href=\"https://vuetifyjs.com/\">[vuetify]</a>",
       "<a href=\"https://vuelidate-next.netlify.app/\">[vuelidate]</a>",
+      "<a href=\"#\">[Selenium]</a>",
       "<a href=\"https://www.atlassian.com/software/jira\">[jira]</a>",
-      "<a href=\"https://www.atlassian.com/agile\">[agile]</a>"
+      "<a href=\"#\">[Agile sprint]</a>",
+      "<a href=\"#\">[Artifactory]</a>",
+      "<a href=\"#\">[artifact registry]</a>",
+      "<a href=\"#\">[module registry]</a>"
     ],
     "job-skills": {
-      "Vue": "Vue",
+      "Vue 2.6": "Vue 2.6",
+      "Nuxt 2": "Nuxt 2",
       "node-js": "node-js",
       "vuetify": "vuetify",
       "vuelidate": "vuelidate",
+      "Selenium": "Selenium",
       "jira": "jira",
+      "Agile sprint": "Agile sprint",
+      "Artifactory": "Artifactory",
+      "artifact registry": "artifact registry",
+      "module registry": "module registry",
       "agile": "agile",
+      "Vue": "Vue",
       "Spexture Client Engagement": "Spexture Client Engagement",
       "JavaScript": "JavaScript",
       "HTML": "HTML",
@@ -989,7 +1232,11 @@
     "css RGB": "#800000",
     "css color": null,
     "text color": "#FFFFFF",
-    "jobID": "19"
+    "jobID": "19",
+    "matrixMonths": 13,
+    "matrixEvidenceIds": [
+      "eng-nuskin-spexture"
+    ]
   },
   {
     "employer": "SeniorLink (now Careforth)",
@@ -998,22 +1245,29 @@
     "start": "02/2017",
     "end": "11/2019",
     "durationMonths": 34,
-    "Description": "• 3 yrs [PySpark] on [AWS EMR]; [Kinesis] stream ingestion and [RabbitMQ] messaging feeding a [JSON] schema-governed event pipeline → date-partitioned [Parquet] in [AWS S3] → [Redshift] OLAP → [Tableau] self-service BI filter by date, 3 yrs [PySpark] on [AWS EMR]; [Kinesis] stream ingestion and [RabbitMQ] messaging feeding a [JSON] schema-governed event pipeline → date-partitioned [Parquet] in [AWS S3] → [Redshift] OLAP → [Tableau] self-service BI region, 3 yrs [PySpark] on [AWS EMR]; [Kinesis] stream ingestion and [RabbitMQ] messaging feeding a [JSON] schema-governed event pipeline → date-partitioned [Parquet] in [AWS S3] → [Redshift] OLAP → [Tableau] self-service BI department, 3 yrs [PySpark] on [AWS EMR]; [Kinesis] stream ingestion and [RabbitMQ] messaging feeding a [JSON] schema-governed event pipeline → date-partitioned [Parquet] in [AWS S3] → [Redshift] OLAP → [Tableau] self-service BI revenue, 3 yrs [PySpark] on [AWS EMR]; [Kinesis] stream ingestion and [RabbitMQ] messaging feeding a [JSON] schema-governed event pipeline → date-partitioned [Parquet] in [AWS S3] → [Redshift] OLAP → [Tableau] self-service BI expenses.• [Flyway] schema evolution/migrations.• First engagement with legitimate [Agile]/[Scrum] practice, [Jira]-tracked sprints.",
+    "Description": "• 3 yrs [PySpark] on [AWS EMR]; [Kinesis] [stream ingestion] feeding a [JSON] [event pipeline] → [Lambda] aggregating those shards into [date partition]s [Parquet] in [AWS S3] → [Redshift] [OLAP] → [Tableau] [BI] (filter by date, region, department, revenue, expenses); [Flyway] [schema evolution], migrations. First engagement with legitimate [Agile], [Scrum] practice, [Jira]-tracked sprints.",
     "educationKey": null,
     "skillIDs": [
       "pyspark",
       "aws-emr",
       "kinesis",
-      "rabbitmq",
+      "stream ingestion",
       "json",
+      "event pipeline",
+      "Lambda",
+      "date partition",
       "parquet",
       "AWS S3",
       "redshift",
+      "OLAP",
       "tableau",
+      "BI",
       "flyway",
+      "schema evolution",
       "agile",
       "scrum",
       "jira",
+      "rabbitmq",
       "data-pipelines",
       "AWS CloudWatch",
       "Bash",
@@ -1023,13 +1277,19 @@
       "<a href=\"https://spark.apache.org/docs/latest/api/python/\">[pyspark]</a>",
       "<a href=\"https://aws.amazon.com/emr/\">[aws-emr]</a>",
       "<a href=\"https://aws.amazon.com/kinesis/\">[kinesis]</a>",
-      "<a href=\"https://www.rabbitmq.com/\">[rabbitmq]</a>",
+      "<a href=\"#\">[stream ingestion]</a>",
       "<a href=\"https://www.json.org/\">[json]</a>",
+      "<a href=\"#\">[event pipeline]</a>",
+      "<a href=\"#\">[Lambda]</a>",
+      "<a href=\"#\">[date partition]</a>",
       "<a href=\"https://parquet.apache.org/\">[parquet]</a>",
       "<a href=\"#\">[AWS S3]</a>",
       "<a href=\"https://aws.amazon.com/redshift/\">[redshift]</a>",
+      "<a href=\"#\">[OLAP]</a>",
       "<a href=\"https://en.wikipedia.org/wiki/Tableau_Software\">[tableau]</a>",
+      "<a href=\"#\">[BI]</a>",
       "<a href=\"https://flywaydb.org/\">[flyway]</a>",
+      "<a href=\"#\">[schema evolution]</a>",
       "<a href=\"https://www.atlassian.com/agile\">[agile]</a>",
       "<a href=\"https://www.scrum.org/\">[scrum]</a>",
       "<a href=\"https://www.atlassian.com/software/jira\">[jira]</a>"
@@ -1038,16 +1298,23 @@
       "pyspark": "pyspark",
       "aws-emr": "aws-emr",
       "kinesis": "kinesis",
-      "rabbitmq": "rabbitmq",
+      "stream ingestion": "stream ingestion",
       "json": "json",
+      "event pipeline": "event pipeline",
+      "Lambda": "Lambda",
+      "date partition": "date partition",
       "parquet": "parquet",
       "AWS S3": "AWS S3",
       "redshift": "redshift",
+      "OLAP": "OLAP",
       "tableau": "tableau",
+      "BI": "BI",
       "flyway": "flyway",
+      "schema evolution": "schema evolution",
       "agile": "agile",
       "scrum": "scrum",
       "jira": "jira",
+      "rabbitmq": "rabbitmq",
       "data-pipelines": "data-pipelines",
       "AWS CloudWatch": "AWS CloudWatch",
       "Bash": "Bash",
@@ -1061,7 +1328,11 @@
     "css RGB": "#ff4500",
     "css color": null,
     "text color": "#FFFFFF",
-    "jobID": "20"
+    "jobID": "20",
+    "matrixMonths": 34,
+    "matrixEvidenceIds": [
+      "eng-seniorlink-now-careforth"
+    ]
   },
   {
     "employer": "BigR.io",
@@ -1070,12 +1341,13 @@
     "start": "09/2016",
     "end": "02/2017",
     "durationMonths": 6,
-    "Description": "• [Java], [JSP], [Spring], and [AWS Aurora PostgreSQL] development.",
+    "Description": "• [Java], [JSP], [Spring], and [PostgreSQL] development.",
     "educationKey": null,
     "skillIDs": [
       "java",
       "jsp",
       "spring",
+      "PostgreSQL",
       "aws-aurora-postgresql",
       "rest-api"
     ],
@@ -1083,12 +1355,13 @@
       "<a href=\"https://www.java.com/\">[java]</a>",
       "<a href=\"https://www.oracle.com/java/technologies/jspt.html\">[jsp]</a>",
       "<a href=\"https://spring.io/projects/spring-framework\">[spring]</a>",
-      "<a href=\"https://aws.amazon.com/rds/aurora/\">[aws-aurora-postgresql]</a>"
+      "<a href=\"#\">[PostgreSQL]</a>"
     ],
     "job-skills": {
       "java": "java",
       "jsp": "jsp",
       "spring": "spring",
+      "PostgreSQL": "PostgreSQL",
       "aws-aurora-postgresql": "aws-aurora-postgresql",
       "rest-api": "rest-api"
     },
@@ -1100,39 +1373,63 @@
     "css RGB": "#ffa500",
     "css color": null,
     "text color": "#000000",
-    "jobID": "21"
+    "jobID": "21",
+    "matrixMonths": 6,
+    "matrixEvidenceIds": [
+      "eng-bigr-io"
+    ]
   },
   {
     "employer": "ClipFile",
     "title": "",
     "role": "Co-founder — AI/NLP Senior Full-Stack Engineer",
     "start": "01/2011",
-    "end": "09/2016",
-    "durationMonths": 69,
-    "Description": "• Built a content-curation platform [Java], Built a content-curation platform [Spring], Built a content-curation platform [DynamoDB] with large-scale content/data pipelines.• Co-invented 3 [NLP] patents in vector-embedding recommendation systems.",
+    "end": "02/2017",
+    "durationMonths": 74,
+    "Description": "• Built a [content curation] ([Java], [Spring], [SimpleDB], [DynamoDB], [AWS S3]) with large-scale [content pipeline]s, [Data Pipelines]. Co-invented 3 [NLP] patents in [vector embedding]s, [recommendation system]s.",
     "educationKey": null,
     "skillIDs": [
+      "content curation",
       "java",
       "spring",
+      "SimpleDB",
       "dynamodb",
+      "AWS S3",
+      "content pipeline",
+      "data-pipelines",
       "nlp",
+      "vector embedding",
+      "recommendation system",
       "ai-ml",
       "k-means",
       "Bash",
       "rest-api"
     ],
     "references": [
+      "<a href=\"#\">[content curation]</a>",
       "<a href=\"https://www.java.com/\">[java]</a>",
       "<a href=\"https://spring.io/projects/spring-framework\">[spring]</a>",
+      "<a href=\"#\">[SimpleDB]</a>",
       "<a href=\"https://aws.amazon.com/dynamodb/\">[dynamodb]</a>",
-      "<a href=\"https://en.wikipedia.org/wiki/Natural_language_processing\">[nlp]</a>"
+      "<a href=\"#\">[AWS S3]</a>",
+      "<a href=\"#\">[content pipeline]</a>",
+      "<a href=\"https://en.wikipedia.org/wiki/Pipeline_(computing)\">[data-pipelines]</a>",
+      "<a href=\"https://en.wikipedia.org/wiki/Natural_language_processing\">[nlp]</a>",
+      "<a href=\"#\">[vector embedding]</a>",
+      "<a href=\"#\">[recommendation system]</a>"
     ],
     "job-skills": {
+      "content curation": "content curation",
       "java": "java",
       "spring": "spring",
+      "SimpleDB": "SimpleDB",
       "dynamodb": "dynamodb",
-      "nlp": "nlp",
+      "AWS S3": "AWS S3",
+      "content pipeline": "content pipeline",
       "data-pipelines": "data-pipelines",
+      "nlp": "nlp",
+      "vector embedding": "vector embedding",
+      "recommendation system": "recommendation system",
       "ai-ml": "ai-ml",
       "k-means": "k-means",
       "Bash": "Bash",
@@ -1146,7 +1443,11 @@
     "css RGB": "#008080",
     "css color": null,
     "text color": "#FFFFFF",
-    "jobID": "22"
+    "jobID": "22",
+    "matrixMonths": 74,
+    "matrixEvidenceIds": [
+      "eng-clipfile-co-founder"
+    ]
   },
   {
     "employer": "Rowe International",
@@ -1155,11 +1456,12 @@
     "start": "12/2002",
     "end": "12/2003",
     "durationMonths": 13,
-    "Description": "• [Java], [JSP], and [AWS Aurora PostgreSQL] systems.",
+    "Description": "• [Java], [JSP], and [PostgreSQL] systems.",
     "educationKey": null,
     "skillIDs": [
       "java",
       "jsp",
+      "PostgreSQL",
       "dynamodb",
       "aws-aurora-postgresql",
       "windows-nt",
@@ -1168,17 +1470,18 @@
     "references": [
       "<a href=\"https://www.java.com/\">[java]</a>",
       "<a href=\"https://www.oracle.com/java/technologies/jspt.html\">[jsp]</a>",
-      "<a href=\"https://aws.amazon.com/rds/aurora/\">[aws-aurora-postgresql]</a>"
+      "<a href=\"#\">[PostgreSQL]</a>"
     ],
     "job-skills": {
       "java": "java",
       "jsp": "jsp",
-      "aws-aurora-postgresql": "aws-aurora-postgresql",
+      "PostgreSQL": "PostgreSQL",
       "dynamodb": "dynamodb",
+      "aws-aurora-postgresql": "aws-aurora-postgresql",
       "windows-nt": "windows-nt",
       "rest-api": "rest-api"
     },
-    "outlineIndex": "5.6",
+    "outlineIndex": "5.1",
     "outlineKind": "job",
     "index": 24,
     "z-index": 1,
@@ -1186,7 +1489,10 @@
     "css RGB": "#116611",
     "css color": null,
     "text color": "#FFFFFF",
-    "jobID": "24"
+    "jobID": "24",
+    "matrixEvidenceIds": [
+      "eng-sierra-vista-group-co-founder"
+    ]
   },
   {
     "employer": "Intrusic",
@@ -1195,22 +1501,32 @@
     "start": "12/2003",
     "end": "06/2004",
     "durationMonths": 7,
-    "Description": "• Architected a real-time network security monitoring platform in [C++] for packet analysis and network intrusion detection.",
+    "Description": "• Architected a [network security monitoring] platform in [C++] for [packet analysis] and [intrusion detection].",
     "educationKey": null,
     "skillIDs": [
+      "network security monitoring",
       "C++",
+      "packet analysis",
+      "intrusion detection",
       "Bash",
       "rest-api"
     ],
     "references": [
-      "<a href=\"https://isocpp.org/\">[C++]</a>"
+      "<a href=\"#\">[network security monitoring]</a>",
+      "<a href=\"https://isocpp.org/\">[C++]</a>",
+      "<a href=\"#\">[packet analysis]</a>",
+      "<a href=\"#\">[intrusion detection]</a>"
     ],
     "job-skills": {
+      "network security monitoring": "network security monitoring",
       "C++": "C++",
+      "packet analysis": "packet analysis",
+      "intrusion detection": "intrusion detection",
+      "network security": "network security",
       "Bash": "Bash",
       "rest-api": "rest-api"
     },
-    "outlineIndex": "5.4",
+    "outlineIndex": "5.2",
     "outlineKind": "job",
     "index": 25,
     "z-index": 2,
@@ -1218,7 +1534,10 @@
     "css RGB": "#0069AC",
     "css color": null,
     "text color": "#FFFFFF",
-    "jobID": "25"
+    "jobID": "25",
+    "matrixEvidenceIds": [
+      "eng-sierra-vista-group-co-founder"
+    ]
   },
   {
     "employer": "AMI",
@@ -1256,18 +1575,22 @@
     "css RGB": "#006688",
     "css color": null,
     "text color": "#FFFFFF",
-    "jobID": "26"
+    "jobID": "26",
+    "matrixEvidenceIds": [
+      "eng-sierra-vista-group-co-founder"
+    ]
   },
   {
     "employer": "Coca-Cola Corp",
     "title": "",
-    "role": "CTO, Project Manager",
-    "start": "06/2005",
+    "role": "Technical Lead, Project Manager",
+    "start": "06/2006",
     "end": "06/2007",
-    "durationMonths": 25,
-    "Description": "• Enterprise systems using [SQL Anywhere], [NServiceBus], and [MS Mobile 5].",
+    "durationMonths": 13,
+    "Description": "• [enterprise system]s using [SQL Anywhere] and [NServiceBus].",
     "educationKey": null,
     "skillIDs": [
+      "enterprise system",
       "sql-anywhere",
       "nservicebus",
       "ms-mobile-5",
@@ -1276,11 +1599,12 @@
       "rest-api"
     ],
     "references": [
+      "<a href=\"#\">[enterprise system]</a>",
       "<a href=\"https://www.sap.com/products/technology-platform/sql-anywhere.html\">[sql-anywhere]</a>",
-      "<a href=\"https://particular.net/nservicebus\">[nservicebus]</a>",
-      "<a href=\"https://en.wikipedia.org/wiki/Windows_Mobile_5.0\">[ms-mobile-5]</a>"
+      "<a href=\"https://particular.net/nservicebus\">[nservicebus]</a>"
     ],
     "job-skills": {
+      "enterprise system": "enterprise system",
       "sql-anywhere": "sql-anywhere",
       "nservicebus": "nservicebus",
       "ms-mobile-5": "ms-mobile-5",
@@ -1288,7 +1612,7 @@
       "windows-nt": "windows-nt",
       "rest-api": "rest-api"
     },
-    "outlineIndex": "5.2",
+    "outlineIndex": "5.4",
     "outlineKind": "job",
     "index": 27,
     "z-index": 1,
@@ -1296,7 +1620,10 @@
     "css RGB": "#0000ff",
     "css color": null,
     "text color": "#FFFFFF",
-    "jobID": "27"
+    "jobID": "27",
+    "matrixEvidenceIds": [
+      "eng-sierra-vista-group-co-founder"
+    ]
   },
   {
     "employer": "MSC / One Call",
@@ -1305,23 +1632,38 @@
     "start": "06/2007",
     "end": "06/2010",
     "durationMonths": 37,
-    "Description": "• ICD/CPT Workers Compensation claims systems [Windows NT], ICD/CPT Workers Compensation claims systems [DB Design Tools].",
+    "Description": "• [ICD], [CPT] [workers-comp claim]s ([Windows NT], [DB Design Tools]), Jacksonville, FL; worked directly with [network security] and [encryption] of vital-records claims at rest and in transit.",
     "educationKey": null,
     "skillIDs": [
+      "ICD",
+      "CPT",
+      "workers-comp claim",
       "windows-nt",
       "db-design-tools",
+      "network security",
+      "encryption",
       "rest-api"
     ],
     "references": [
+      "<a href=\"#\">[ICD]</a>",
+      "<a href=\"#\">[CPT]</a>",
+      "<a href=\"#\">[workers-comp claim]</a>",
       "<a href=\"https://en.wikipedia.org/wiki/Windows_NT\">[windows-nt]</a>",
-      "<a href=\"https://en.wikipedia.org/wiki/Database_design\">[db-design-tools]</a>"
+      "<a href=\"https://en.wikipedia.org/wiki/Database_design\">[db-design-tools]</a>",
+      "<a href=\"#\">[network security]</a>",
+      "<a href=\"#\">[encryption]</a>"
     ],
     "job-skills": {
+      "ICD": "ICD",
+      "CPT": "CPT",
+      "workers-comp claim": "workers-comp claim",
       "windows-nt": "windows-nt",
       "db-design-tools": "db-design-tools",
+      "network security": "network security",
+      "encryption": "encryption",
       "rest-api": "rest-api"
     },
-    "outlineIndex": "5.1",
+    "outlineIndex": "5.5",
     "outlineKind": "job",
     "index": 28,
     "z-index": 2,
@@ -1329,7 +1671,10 @@
     "css RGB": "#4400cd",
     "css color": null,
     "text color": "#FFFFFF",
-    "jobID": "28"
+    "jobID": "28",
+    "matrixEvidenceIds": [
+      "eng-sierra-vista-group-co-founder"
+    ]
   },
   {
     "employer": "HomePortfolio",
@@ -1338,9 +1683,11 @@
     "start": "02/1997",
     "end": "12/2002",
     "durationMonths": 71,
-    "Description": "• Founded from start-up mode in Boston; successfully acquired in 2001.• Built a semantic product ontology and visual product catalog [Java], Founded from start-up mode in Boston; successfully acquired in 2001.• Built a semantic product ontology and visual product catalog [JSP], Founded from start-up mode in Boston; successfully acquired in 2001.• Built a semantic product ontology and visual product catalog [Oracle] spanning 700K+ products across 200+ categories; technical lead for 5–7 independent consultants.",
+    "Description": "• Founded from start-up mode in Boston; successfully acquired in 2001. Built a [product ontology] and [product catalog] ([Java], [JSP], [Oracle]) spanning 700K+ products across 200+ categories; served as architect and technical lead for 7 database, full-stack, and network engineers.",
     "educationKey": null,
     "skillIDs": [
+      "product ontology",
+      "product catalog",
       "java",
       "jsp",
       "oracle",
@@ -1349,11 +1696,15 @@
       "rest-api"
     ],
     "references": [
+      "<a href=\"#\">[product ontology]</a>",
+      "<a href=\"#\">[product catalog]</a>",
       "<a href=\"https://www.java.com/\">[java]</a>",
       "<a href=\"https://www.oracle.com/java/technologies/jspt.html\">[jsp]</a>",
       "<a href=\"https://www.oracle.com/database/\">[oracle]</a>"
     ],
     "job-skills": {
+      "product ontology": "product ontology",
+      "product catalog": "product catalog",
       "java": "java",
       "jsp": "jsp",
       "oracle": "oracle",
@@ -1369,7 +1720,11 @@
     "css RGB": "#8a2be2",
     "css color": null,
     "text color": "#FFFFFF",
-    "jobID": "29"
+    "jobID": "29",
+    "matrixMonths": 71,
+    "matrixEvidenceIds": [
+      "eng-homeportfolio-co-founder-and-cto"
+    ]
   },
   {
     "employer": "Massachusetts Institute of Technology (MIT)  —  1990 - 1997",
@@ -1386,7 +1741,8 @@
       "Computer Graphics",
       "Lens Distortion Estimation",
       "Gradient Descent",
-      "windows-nt"
+      "windows-nt",
+      "DSP"
     ],
     "references": [],
     "job-skills": {
@@ -1394,7 +1750,8 @@
       "Computer Graphics": "Computer Graphics",
       "Lens Distortion Estimation": "Lens Distortion Estimation",
       "Gradient Descent": "Gradient Descent",
-      "windows-nt": "windows-nt"
+      "windows-nt": "windows-nt",
+      "DSP": "DSP"
     },
     "outlineIndex": "",
     "outlineKind": "job"
@@ -1413,14 +1770,18 @@
       "Computer Graphics",
       "Computer Vision",
       "Bash",
-      "windows-nt"
+      "windows-nt",
+      "Computer Science",
+      "Medical Imaging"
     ],
     "references": [],
     "job-skills": {
       "Computer Graphics": "Computer Graphics",
       "Computer Vision": "Computer Vision",
       "Bash": "Bash",
-      "windows-nt": "windows-nt"
+      "windows-nt": "windows-nt",
+      "Computer Science": "Computer Science",
+      "Medical Imaging": "Medical Imaging"
     },
     "outlineIndex": "",
     "outlineKind": "job"
@@ -1439,14 +1800,20 @@
       "Bash",
       "AutoCAD",
       "CATIA",
-      "windows-nt"
+      "windows-nt",
+      "CAD",
+      "CAM",
+      "CAE"
     ],
     "references": [],
     "job-skills": {
       "Bash": "Bash",
       "AutoCAD": "AutoCAD",
       "CATIA": "CATIA",
-      "windows-nt": "windows-nt"
+      "windows-nt": "windows-nt",
+      "CAD": "CAD",
+      "CAM": "CAM",
+      "CAE": "CAE"
     },
     "outlineIndex": "",
     "outlineKind": "job"

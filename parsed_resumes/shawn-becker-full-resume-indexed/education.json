@@ -11,7 +11,8 @@
       "Computer Graphics",
       "Lens Distortion Estimation",
       "Gradient Descent",
-      "windows-nt"
+      "windows-nt",
+      "DSP"
     ]
   },
   "1": {
@@ -25,7 +26,9 @@
       "Computer Graphics",
       "Computer Vision",
       "Bash",
-      "windows-nt"
+      "windows-nt",
+      "Computer Science",
+      "Medical Imaging"
     ]
   },
   "2": {
@@ -39,7 +42,10 @@
       "Bash",
       "AutoCAD",
       "CATIA",
-      "windows-nt"
+      "windows-nt",
+      "CAD",
+      "CAM",
+      "CAE"
     ]
   }
 }

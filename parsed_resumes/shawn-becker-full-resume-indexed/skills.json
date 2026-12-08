@@ -323,7 +323,8 @@
       "devops"
     ],
     "jobIDs": [
-      6
+      6,
+      7
     ]
   },
   "spring-ai": {
@@ -474,7 +475,9 @@
       10,
       11,
       12,
+      13,
       14,
+      15,
       16,
       17
     ]
@@ -1149,7 +1152,8 @@
       "methodology"
     ],
     "jobIDs": [
-      17
+      17,
+      19
     ]
   },
   "docker": {
@@ -1161,6 +1165,7 @@
       "tool"
     ],
     "jobIDs": [
+      5,
       6,
       7
     ]
@@ -1366,7 +1371,8 @@
     "name": "AWS S3",
     "jobIDs": [
       1,
-      17
+      17,
+      19
     ],
     "categoryIDs": [
       "tool",
@@ -1538,5 +1544,683 @@
       28
     ],
     "url": "https://en.wikipedia.org/wiki/CATIA"
+  },
+  "JUnit": {
+    "name": "JUnit",
+    "jobIDs": [
+      0
+    ]
+  },
+  "Agentic": {
+    "name": "Agentic",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      0
+    ]
+  },
+  "approval gate": {
+    "name": "approval gate",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      0
+    ]
+  },
+  "color palette": {
+    "name": "color palette",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      1
+    ]
+  },
+  "Vue 3": {
+    "name": "Vue 3",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      2
+    ]
+  },
+  "SPA": {
+    "name": "SPA",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      2
+    ]
+  },
+  "mcp-server": {
+    "name": "mcp-server",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      3
+    ]
+  },
+  "PostgreSQL": {
+    "name": "PostgreSQL",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      3,
+      5,
+      15,
+      18,
+      20
+    ]
+  },
+  "MCP": {
+    "name": "MCP",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      3
+    ]
+  },
+  "brand compliance": {
+    "name": "brand compliance",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      4
+    ]
+  },
+  "React 18": {
+    "name": "React 18",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      5
+    ]
+  },
+  "semantic search": {
+    "name": "semantic search",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      6
+    ]
+  },
+  "Java 21": {
+    "name": "Java 21",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      7
+    ]
+  },
+  "entity resolution": {
+    "name": "entity resolution",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      7
+    ]
+  },
+  "Converse": {
+    "name": "Converse",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      7
+    ]
+  },
+  "Titan": {
+    "name": "Titan",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      7
+    ]
+  },
+  "Virtual Thread": {
+    "name": "Virtual Thread",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      7
+    ]
+  },
+  "test coverage": {
+    "name": "test coverage",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      7
+    ]
+  },
+  "corrective RAG": {
+    "name": "corrective RAG",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      8
+    ]
+  },
+  "TPE HPO": {
+    "name": "TPE HPO",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      8
+    ]
+  },
+  "data platform": {
+    "name": "data platform",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      9,
+      11,
+      12,
+      13
+    ]
+  },
+  "inbox classification": {
+    "name": "inbox classification",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      9
+    ]
+  },
+  "JD evaluation": {
+    "name": "JD evaluation",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      9
+    ]
+  },
+  "résumé generation": {
+    "name": "résumé generation",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      9
+    ]
+  },
+  "cover-letter generation": {
+    "name": "cover-letter generation",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      9
+    ]
+  },
+  "SEO": {
+    "name": "SEO",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      10
+    ]
+  },
+  "cloud deployment": {
+    "name": "cloud deployment",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      10
+    ]
+  },
+  "Agile sprint": {
+    "name": "Agile sprint",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ]
+  },
+  "metadata lineage": {
+    "name": "metadata lineage",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      11
+    ]
+  },
+  "schema evolution": {
+    "name": "schema evolution",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      11,
+      17
+    ]
+  },
+  "mortgage finance": {
+    "name": "mortgage finance",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      11
+    ]
+  },
+  "mTLS": {
+    "name": "mTLS",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      12
+    ]
+  },
+  "event streaming": {
+    "name": "event streaming",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      12
+    ]
+  },
+  "test management": {
+    "name": "test management",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      12
+    ]
+  },
+  "BI": {
+    "name": "BI",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      14,
+      17
+    ]
+  },
+  "data warehouse": {
+    "name": "data warehouse",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      15
+    ]
+  },
+  "Type-2 SCD": {
+    "name": "Type-2 SCD",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      15
+    ]
+  },
+  "FSBO": {
+    "name": "FSBO",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      15
+    ]
+  },
+  "property history": {
+    "name": "property history",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      15
+    ]
+  },
+  "data model": {
+    "name": "data model",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      15
+    ]
+  },
+  "PHP": {
+    "name": "PHP",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      15
+    ]
+  },
+  "Vue 2.6": {
+    "name": "Vue 2.6",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      16
+    ]
+  },
+  "Nuxt 2": {
+    "name": "Nuxt 2",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      16
+    ]
+  },
+  "Selenium": {
+    "name": "Selenium",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      16
+    ]
+  },
+  "Artifactory": {
+    "name": "Artifactory",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      16
+    ]
+  },
+  "artifact registry": {
+    "name": "artifact registry",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      16
+    ]
+  },
+  "module registry": {
+    "name": "module registry",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      16
+    ]
+  },
+  "stream ingestion": {
+    "name": "stream ingestion",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      17
+    ]
+  },
+  "event pipeline": {
+    "name": "event pipeline",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      17
+    ]
+  },
+  "Lambda": {
+    "name": "Lambda",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      17
+    ]
+  },
+  "date partition": {
+    "name": "date partition",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      17
+    ]
+  },
+  "OLAP": {
+    "name": "OLAP",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      17
+    ]
+  },
+  "content curation": {
+    "name": "content curation",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      19
+    ]
+  },
+  "SimpleDB": {
+    "name": "SimpleDB",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      19
+    ]
+  },
+  "content pipeline": {
+    "name": "content pipeline",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      19
+    ]
+  },
+  "vector embedding": {
+    "name": "vector embedding",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      19
+    ]
+  },
+  "recommendation system": {
+    "name": "recommendation system",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      19
+    ]
+  },
+  "network security monitoring": {
+    "name": "network security monitoring",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      21
+    ]
+  },
+  "packet analysis": {
+    "name": "packet analysis",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      21
+    ]
+  },
+  "intrusion detection": {
+    "name": "intrusion detection",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      21
+    ]
+  },
+  "enterprise system": {
+    "name": "enterprise system",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      23
+    ]
+  },
+  "ICD": {
+    "name": "ICD",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      24
+    ]
+  },
+  "CPT": {
+    "name": "CPT",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      24
+    ]
+  },
+  "workers-comp claim": {
+    "name": "workers-comp claim",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      24
+    ]
+  },
+  "network security": {
+    "name": "network security",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      24
+    ]
+  },
+  "encryption": {
+    "name": "encryption",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      24
+    ]
+  },
+  "product ontology": {
+    "name": "product ontology",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      25
+    ]
+  },
+  "product catalog": {
+    "name": "product catalog",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      25
+    ]
+  },
+  "DSP": {
+    "name": "DSP",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      26
+    ]
+  },
+  "Computer Science": {
+    "name": "Computer Science",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      27
+    ]
+  },
+  "Medical Imaging": {
+    "name": "Medical Imaging",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      27
+    ]
+  },
+  "CAD": {
+    "name": "CAD",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      28
+    ]
+  },
+  "CAM": {
+    "name": "CAM",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      28
+    ]
+  },
+  "CAE": {
+    "name": "CAE",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      28
+    ]
   }
 }

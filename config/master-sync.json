@@ -1,0 +1,73 @@
+{
+  "about": "Settings for scripts/sync-from-master.mjs. The master résumé and the evidence catalog are read, never written. genericTags: master tags that are plain words, not skills; they get no card and a card of the same name is removed. confirmedLinks: links the résumé's owner has stated; kept (added when missing) and not judged against the catalog. removeLinks: links to drop.",
+  "resumeId": "shawn-becker-full-resume-indexed",
+  "masterPath": "~/workspace-spexture/SHAWN_BECKER_full_resume_indexed.docx",
+  "catalogPath": "~/workspace-spexture/skills-experience-matrix/data/evidence_catalog.json",
+  "commitDatedSections": [
+    "Spexture Portfolio Projects"
+  ],
+  "sectionRoles": {
+    "Spexture Portfolio Projects": "Portfolio Project: {name}",
+    "Spexture Client Engagements": "Consultant"
+  },
+  "catalogRows": {
+    "recruiting-automation": [
+      "job-tracker",
+      "comms-migration"
+    ]
+  },
+  "localSkills": [
+    "Spexture Portfolio Project",
+    "Spexture Client Engagement"
+  ],
+  "removeLinks": [],
+  "confirmedLinks": [
+    {
+      "job": "HomePortfolio",
+      "skill": "AWS CloudWatch",
+      "reason": "stated by Shawn 2026-12-08"
+    }
+  ],
+  "genericTags": [
+    "model",
+    "admin",
+    "endpoint",
+    "backend",
+    "frontend",
+    "auth",
+    "credential",
+    "sprint",
+    "migration",
+    "triage",
+    "reporting",
+    "monitoring",
+    "patent",
+    "orchestration"
+  ],
+  "aliases": {
+    "AI": "ai-ml",
+    "ML": "ai-ml",
+    "Aurora PostgreSQL": "aws-aurora-postgresql",
+    "Bedrock": "Amazon Bedrock",
+    "CloudWatch": "AWS CloudWatch",
+    "EMR": "aws-emr",
+    "Glue": "aws-glue",
+    "S3": "AWS S3",
+    "Fargate": "ecs-fargate",
+    "Cortex Search": "snowflake-cortex-search",
+    "CyberArk": "cyberark-pam",
+    "PAM": "cyberark-pam",
+    "Segment": "segment-cdp",
+    "CDP": "segment-cdp",
+    "PSI": "PSI drift monitoring",
+    "drift monitoring": "PSI drift monitoring",
+    "K-means clustering": "k-means",
+    "CIEDE2000 color distance": "ciede2000",
+    "ChromaDB": "Chroma DB",
+    "REST": "rest-api",
+    "WindowsNT": "windows-nt",
+    "DB design": "db-design-tools",
+    "Gmail": "GMail API",
+    "data pipeline": "data-pipelines"
+  }
+}
