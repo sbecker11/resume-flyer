@@ -5,7 +5,7 @@
     "role": "Portfolio Project: resume-parser",
     "start": "07/2024",
     "end": "10/2026",
-    "durationMonths": 28,
+    "durationMonths": 5,
     "Description": "• [Agentic] [DOCX]/[PDF] → [JSON] résumé parser with [approval gate]s",
     "educationKey": null,
     "skillIDs": [
@@ -20,12 +20,16 @@
       "ai-ml",
       "genai",
       "Bash",
-      "react",
       "Spexture Portfolio Project",
       "JavaScript",
       "HTML",
       "CSS",
-      "JUnit"
+      "JUnit",
+      "Git",
+      "GitHub",
+      "ci-cd",
+      "test coverage",
+      "Zsh"
     ],
     "references": [
       "<a href=\"#\">[Agentic]</a>",
@@ -46,12 +50,16 @@
       "ai-ml": "ai-ml",
       "genai": "genai",
       "Bash": "Bash",
-      "react": "react",
       "Spexture Portfolio Project": "Spexture Portfolio Project",
       "JavaScript": "JavaScript",
       "HTML": "HTML",
       "CSS": "CSS",
-      "JUnit": "JUnit"
+      "JUnit": "JUnit",
+      "Git": "Git",
+      "GitHub": "GitHub",
+      "ci-cd": "ci-cd",
+      "test coverage": "test coverage",
+      "Zsh": "Zsh"
     },
     "outlineIndex": "1.1.1",
     "outlineKind": "job",
@@ -74,7 +82,7 @@
     "role": "Portfolio Project: color-palette-maker",
     "start": "04/2025",
     "end": "10/2026",
-    "durationMonths": 19,
+    "durationMonths": 8,
     "Description": "• [React] app generating [color palette]s via [K-means] with [CIEDE2000]",
     "educationKey": null,
     "skillIDs": [
@@ -93,7 +101,11 @@
       "Spexture Portfolio Project",
       "HTML",
       "CSS",
-      "Bash"
+      "Bash",
+      "Git",
+      "GitHub",
+      "ci-cd",
+      "AWS"
     ],
     "references": [
       "<a href=\"https://react.dev/\">[react]</a>",
@@ -117,7 +129,11 @@
       "Spexture Portfolio Project": "Spexture Portfolio Project",
       "HTML": "HTML",
       "CSS": "CSS",
-      "Bash": "Bash"
+      "Bash": "Bash",
+      "Git": "Git",
+      "GitHub": "GitHub",
+      "ci-cd": "ci-cd",
+      "AWS": "AWS"
     },
     "outlineIndex": "1.1.2",
     "outlineKind": "job",
@@ -141,7 +157,7 @@
     "role": "Portfolio Project: resume-flyer",
     "start": "05/2023",
     "end": "11/2026",
-    "durationMonths": 43,
+    "durationMonths": 25,
     "Description": "• [Vue 3] + [TypeScript] + [Vite] [SPA] with an [Express.js] backend that parses an uploaded résumé (via the resume-parser package) into an interactive jobs × skills 3D card explorer",
     "educationKey": null,
     "skillIDs": [
@@ -160,7 +176,11 @@
       "Spexture Portfolio Project",
       "HTML",
       "CSS",
-      "rest-api"
+      "rest-api",
+      "Git",
+      "GitHub",
+      "ci-cd",
+      "Zsh"
     ],
     "references": [
       "<a href=\"#\">[Vue 3]</a>",
@@ -185,7 +205,11 @@
       "Spexture Portfolio Project": "Spexture Portfolio Project",
       "HTML": "HTML",
       "CSS": "CSS",
-      "rest-api": "rest-api"
+      "rest-api": "rest-api",
+      "Git": "Git",
+      "GitHub": "GitHub",
+      "ci-cd": "ci-cd",
+      "Zsh": "Zsh"
     },
     "outlineIndex": "1.1.3",
     "outlineKind": "job",
@@ -210,8 +234,8 @@
     "role": "Portfolio Project: sushi-rag-mcp-server",
     "start": "10/2025",
     "end": "10/2026",
-    "durationMonths": 13,
-    "Description": "• [FastMCP] + [LangChain] [LCEL] [RAG] [mcp-server] with [Chroma DB], [PostgreSQL], and a [React] frontend exposing 3 [MCP] tools",
+    "durationMonths": 4,
+    "Description": "• [FastMCP] + [LangChain] [LCEL] [RAG] [mcp-server] with [Chroma DB], [PostgreSQL], and a [React] frontend exposing 3 [Model Context Protocol (MCP)] tools",
     "educationKey": null,
     "skillIDs": [
       "fastmcp",
@@ -222,7 +246,7 @@
       "Chroma DB",
       "PostgreSQL",
       "react",
-      "MCP",
+      "mcp",
       "Amazon ECS",
       "Amazon RDS",
       "Docker Compose",
@@ -237,11 +261,12 @@
       "genai",
       "llm-apis-openai",
       "Bash",
-      "aws-aurora-postgresql",
       "Spexture Portfolio Project",
       "HTML",
       "CSS",
-      "rest-api"
+      "rest-api",
+      "Git",
+      "GitHub"
     ],
     "references": [
       "<a href=\"https://gofastmcp.com/getting-started/welcome\">[fastmcp]</a>",
@@ -252,7 +277,7 @@
       "<a href=\"#\">[Chroma DB]</a>",
       "<a href=\"#\">[PostgreSQL]</a>",
       "<a href=\"https://react.dev/\">[react]</a>",
-      "<a href=\"#\">[MCP]</a>"
+      "<a href=\"#\">[mcp]</a>"
     ],
     "job-skills": {
       "fastmcp": "fastmcp",
@@ -263,7 +288,7 @@
       "Chroma DB": "Chroma DB",
       "PostgreSQL": "PostgreSQL",
       "react": "react",
-      "MCP": "MCP",
+      "mcp": "mcp",
       "Amazon ECS": "Amazon ECS",
       "Amazon RDS": "Amazon RDS",
       "Docker Compose": "Docker Compose",
@@ -278,11 +303,12 @@
       "genai": "genai",
       "llm-apis-openai": "llm-apis-openai",
       "Bash": "Bash",
-      "aws-aurora-postgresql": "aws-aurora-postgresql",
       "Spexture Portfolio Project": "Spexture Portfolio Project",
       "HTML": "HTML",
       "CSS": "CSS",
-      "rest-api": "rest-api"
+      "rest-api": "rest-api",
+      "Git": "Git",
+      "GitHub": "GitHub"
     },
     "outlineIndex": "1.1.4",
     "outlineKind": "job",
@@ -315,7 +341,10 @@
       "ai-ml",
       "genai",
       "Spexture Portfolio Project",
-      "rest-api"
+      "Git",
+      "GitHub",
+      "ci-cd",
+      "test coverage"
     ],
     "references": [
       "<a href=\"https://openai.com/index/dall-e-3/\">[dall-e-3]</a>",
@@ -329,7 +358,10 @@
       "ai-ml": "ai-ml",
       "genai": "genai",
       "Spexture Portfolio Project": "Spexture Portfolio Project",
-      "rest-api": "rest-api"
+      "Git": "Git",
+      "GitHub": "GitHub",
+      "ci-cd": "ci-cd",
+      "test coverage": "test coverage"
     },
     "outlineIndex": "1.1.5",
     "outlineKind": "job",
@@ -352,7 +384,7 @@
     "role": "Portfolio Project: spexture-com",
     "start": "01/2024",
     "end": "07/2026",
-    "durationMonths": 31,
+    "durationMonths": 5,
     "Description": "• [React 18] + [Express.js] personal site with [JWT]/[bcrypt] auth, [RBAC], [PostgreSQL], and [Docker]",
     "educationKey": null,
     "skillIDs": [
@@ -364,13 +396,14 @@
       "PostgreSQL",
       "docker",
       "react",
-      "aws-aurora-postgresql",
       "Spexture Portfolio Project",
       "JavaScript",
       "HTML",
       "CSS",
       "Bash",
-      "rest-api"
+      "rest-api",
+      "Git",
+      "GitHub"
     ],
     "references": [
       "<a href=\"#\">[React 18]</a>",
@@ -390,13 +423,14 @@
       "PostgreSQL": "PostgreSQL",
       "docker": "docker",
       "react": "react",
-      "aws-aurora-postgresql": "aws-aurora-postgresql",
       "Spexture Portfolio Project": "Spexture Portfolio Project",
       "JavaScript": "JavaScript",
       "HTML": "HTML",
       "CSS": "CSS",
       "Bash": "Bash",
-      "rest-api": "rest-api"
+      "rest-api": "rest-api",
+      "Git": "Git",
+      "GitHub": "GitHub"
     },
     "outlineIndex": "1.1.6",
     "outlineKind": "job",
@@ -420,7 +454,7 @@
     "role": "Portfolio Project: ecommerce-semantic-search",
     "start": "02/2026",
     "end": "10/2026",
-    "durationMonths": 9,
+    "durationMonths": 5,
     "Description": "• [Spring Boot] + [pgvector] + [MiniLM] [semantic search] deployed on [ECS Fargate]",
     "educationKey": null,
     "skillIDs": [
@@ -443,9 +477,14 @@
       "sentence-transformers",
       "ai-ml",
       "devops",
-      "aws-aurora-postgresql",
       "Spexture Portfolio Project",
-      "rest-api"
+      "rest-api",
+      "Git",
+      "GitHub",
+      "ci-cd",
+      "AWS",
+      "test coverage",
+      "PostgreSQL"
     ],
     "references": [
       "<a href=\"https://spring.io/projects/spring-boot\">[spring-boot]</a>",
@@ -475,9 +514,14 @@
       "sentence-transformers": "sentence-transformers",
       "ai-ml": "ai-ml",
       "devops": "devops",
-      "aws-aurora-postgresql": "aws-aurora-postgresql",
       "Spexture Portfolio Project": "Spexture Portfolio Project",
-      "rest-api": "rest-api"
+      "rest-api": "rest-api",
+      "Git": "Git",
+      "GitHub": "GitHub",
+      "ci-cd": "ci-cd",
+      "AWS": "AWS",
+      "test coverage": "test coverage",
+      "PostgreSQL": "PostgreSQL"
     },
     "outlineIndex": "1.1.7",
     "outlineKind": "job",
@@ -500,8 +544,8 @@
     "role": "Portfolio Project: linkage-engine",
     "start": "03/2026",
     "end": "10/2026",
-    "durationMonths": 8,
-    "Description": "• [Java 21] / [Spring Boot] / [Spring AI] [entity resolution] [RAG] service using [pgvector] on [AWS Aurora PostgreSQL] + [Amazon Bedrock] [Converse], [Titan], deployed on [ECS Fargate] with [Virtual Thread]s; [AWS S3]-triggered [Lambda] ingest pipeline (3 [Python] 3.12 functions); [Athena] over S3 NDJSON archive; [Terraform] (10 modules, S3 remote state); 149 tests, 94.5% [test coverage]",
+    "durationMonths": 5,
+    "Description": "• [Java 21] / [Spring Boot] / [Spring AI] [entity resolution] [RAG] service using [pgvector] on [Aurora PostgreSQL] + [Amazon Bedrock] [Converse], [Titan], deployed on [ECS Fargate] with [Virtual Thread]s; [AWS S3]-triggered [Lambda] ingest pipeline (3 [Python] 3.12 functions); [Athena] over S3 NDJSON archive; [Terraform] (10 modules, S3 remote state); 149 tests, 94.5% [test coverage]",
     "educationKey": null,
     "skillIDs": [
       "Java 21",
@@ -533,7 +577,11 @@
       "genai",
       "Bash",
       "Spexture Portfolio Project",
-      "rest-api"
+      "rest-api",
+      "Git",
+      "GitHub",
+      "ci-cd",
+      "AWS"
     ],
     "references": [
       "<a href=\"#\">[Java 21]</a>",
@@ -588,7 +636,10 @@
       "genai": "genai",
       "Bash": "Bash",
       "Spexture Portfolio Project": "Spexture Portfolio Project",
-      "rest-api": "rest-api"
+      "rest-api": "rest-api",
+      "Git": "Git",
+      "GitHub": "GitHub",
+      "ci-cd": "ci-cd"
     },
     "outlineIndex": "1.1.8",
     "outlineKind": "job",
@@ -613,7 +664,7 @@
     "role": "Portfolio Project: healthcare-agentic-snowflake-rag",
     "start": "06/2026",
     "end": "10/2026",
-    "durationMonths": 5,
+    "durationMonths": 3,
     "Description": "• [LangGraph] [corrective RAG] on [Snowflake Cortex Search] with [MLflow], [Optuna] [TPE HPO], and [PSI drift monitoring]",
     "educationKey": null,
     "skillIDs": [
@@ -626,7 +677,6 @@
       "TPE HPO",
       "PSI drift monitoring",
       "Anthropic API",
-      "langchain",
       "python",
       "scikit-learn",
       "SQLite",
@@ -636,7 +686,8 @@
       "mlops",
       "rag",
       "Spexture Portfolio Project",
-      "rest-api"
+      "Git",
+      "GitHub"
     ],
     "references": [
       "<a href=\"https://docs.langchain.com/oss/python/langgraph/overview\">[langgraph]</a>",
@@ -658,7 +709,6 @@
       "snowflake": "snowflake",
       "rag": "rag",
       "Anthropic API": "Anthropic API",
-      "langchain": "langchain",
       "python": "python",
       "scikit-learn": "scikit-learn",
       "SQLite": "SQLite",
@@ -667,7 +717,8 @@
       "genai": "genai",
       "mlops": "mlops",
       "Spexture Portfolio Project": "Spexture Portfolio Project",
-      "rest-api": "rest-api"
+      "Git": "Git",
+      "GitHub": "GitHub"
     },
     "outlineIndex": "1.1.9",
     "outlineKind": "job",
@@ -691,7 +742,7 @@
     "role": "Portfolio Project: recruiting-automation",
     "start": "11/2025",
     "end": "CURRENT_DATE",
-    "durationMonths": 14,
+    "durationMonths": 8,
     "Description": "• [launchd]-scheduled [data platform] orchestrating comms-migration [inbox classification] and job-tracker [GMail API] triage, [LLM] [JD evaluation], and tailored [résumé generation], [cover-letter generation]",
     "educationKey": null,
     "skillIDs": [
@@ -716,7 +767,12 @@
       "JavaScript",
       "HTML",
       "CSS",
-      "rest-api"
+      "rest-api",
+      "Git",
+      "GitHub",
+      "ci-cd",
+      "test coverage",
+      "vite"
     ],
     "references": [
       "<a href=\"https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html\">[launchd]</a>",
@@ -750,7 +806,12 @@
       "JavaScript": "JavaScript",
       "HTML": "HTML",
       "CSS": "CSS",
-      "rest-api": "rest-api"
+      "rest-api": "rest-api",
+      "Git": "Git",
+      "GitHub": "GitHub",
+      "ci-cd": "ci-cd",
+      "test coverage": "test coverage",
+      "vite": "vite"
     },
     "outlineIndex": "1.1.10",
     "outlineKind": "job",
@@ -846,8 +907,9 @@
       "agile",
       "devops",
       "Spexture Client Engagement",
-      "Bash",
-      "rest-api"
+      "Git",
+      "ci-cd",
+      "AWS"
     ],
     "references": [
       "<a href=\"https://www.getdbt.com/\">[dbt]</a>",
@@ -884,8 +946,8 @@
       "AWS": "AWS",
       "devops": "devops",
       "Spexture Client Engagement": "Spexture Client Engagement",
-      "Bash": "Bash",
-      "rest-api": "rest-api"
+      "Git": "Git",
+      "ci-cd": "ci-cd"
     },
     "outlineIndex": "1.2.2",
     "outlineKind": "job",
@@ -908,11 +970,11 @@
     "start": "05/2023",
     "end": "12/2023",
     "durationMonths": 8,
-    "Description": "• Automated [CyberArk PAM] [mTLS] credentials and built [Kafka] [event streaming] [data platform] with [Airflow] orchestration; used [Xray] ([Jira] [test management]) in [CI/CD], in [Jira]-tracked [Agile sprint]s.",
+    "Description": "• Automated [CyberArk PAM] [Mutual Transport Layer Security (mTLS)] credentials and built [Kafka] [event streaming] [data platform] with [Airflow] orchestration; used [Xray] ([Jira] [test management]) in [CI/CD], in [Jira]-tracked [Agile sprint]s.",
     "educationKey": null,
     "skillIDs": [
       "cyberark-pam",
-      "mTLS",
+      "mtls",
       "kafka",
       "event streaming",
       "data platform",
@@ -924,13 +986,11 @@
       "Agile sprint",
       "agile",
       "devops",
-      "tls",
-      "Spexture Client Engagement",
-      "rest-api"
+      "Spexture Client Engagement"
     ],
     "references": [
       "<a href=\"https://www.cyberark.com/products/privileged-access-manager/\">[cyberark-pam]</a>",
-      "<a href=\"#\">[mTLS]</a>",
+      "<a href=\"#\">[mtls]</a>",
       "<a href=\"https://kafka.apache.org/\">[kafka]</a>",
       "<a href=\"#\">[event streaming]</a>",
       "<a href=\"#\">[data platform]</a>",
@@ -943,7 +1003,7 @@
     ],
     "job-skills": {
       "cyberark-pam": "cyberark-pam",
-      "mTLS": "mTLS",
+      "mtls": "mtls",
       "kafka": "kafka",
       "event streaming": "event streaming",
       "data platform": "data platform",
@@ -955,9 +1015,7 @@
       "Agile sprint": "Agile sprint",
       "agile": "agile",
       "devops": "devops",
-      "tls": "tls",
-      "Spexture Client Engagement": "Spexture Client Engagement",
-      "rest-api": "rest-api"
+      "Spexture Client Engagement": "Spexture Client Engagement"
     },
     "outlineIndex": "1.2.3",
     "outlineKind": "job",
@@ -980,7 +1038,7 @@
     "start": "09/2022",
     "end": "03/2023",
     "durationMonths": 7,
-    "Description": "• Engineered a [Segment CDP] [data platform] unifying [Salesforce], [Shopify], [Google Ads], and [YouTube] data into [GCP]/[BigQuery] via [FastAPI], with [Airflow] orchestration and [Tableau] BI on top, in [Jira]-tracked [Agile sprint]s.",
+    "Description": "• Engineered a [Segment CDP] [data platform] unifying [Salesforce], [Shopify], [Google Ads], and [YouTube API] data into [GCP]/[BigQuery] via [FastAPI], with [Airflow] orchestration and [Tableau] BI on top, in [Jira]-tracked [Agile sprint]s.",
     "educationKey": null,
     "skillIDs": [
       "segment-cdp",
@@ -998,7 +1056,6 @@
       "Agile sprint",
       "Spexture Client Engagement",
       "AWS CloudWatch",
-      "Bash",
       "rest-api"
     ],
     "references": [
@@ -1034,7 +1091,6 @@
       "BI": "BI",
       "Spexture Client Engagement": "Spexture Client Engagement",
       "AWS CloudWatch": "AWS CloudWatch",
-      "Bash": "Bash",
       "rest-api": "rest-api"
     },
     "outlineIndex": "1.2.4",
@@ -1058,7 +1114,7 @@
     "start": "11/2021",
     "end": "09/2022",
     "durationMonths": 11,
-    "Description": "• Delivered [PyTorch] [CNN] models on [SageMaker] alongside a [Looker] + [Snowflake] [BI], in [Jira]-tracked [Agile sprint]s.",
+    "Description": "• Delivered [PyTorch] [Convolutional Neural Networks (CNN)] models on [SageMaker] alongside a [Looker] + [Snowflake] [BI], in [Jira]-tracked [Agile sprint]s.",
     "educationKey": null,
     "skillIDs": [
       "pytorch",
@@ -1072,7 +1128,9 @@
       "agile",
       "ai-ml",
       "Spexture Client Engagement",
-      "rest-api"
+      "Git",
+      "GitHub",
+      "AWS"
     ],
     "references": [
       "<a href=\"https://pytorch.org/foundation/\">[pytorch]</a>",
@@ -1096,7 +1154,9 @@
       "agile": "agile",
       "ai-ml": "ai-ml",
       "Spexture Client Engagement": "Spexture Client Engagement",
-      "rest-api": "rest-api"
+      "Git": "Git",
+      "GitHub": "GitHub",
+      "AWS": "AWS"
     },
     "outlineIndex": "1.2.5",
     "outlineKind": "job",
@@ -1131,10 +1191,7 @@
       "jira",
       "Agile sprint",
       "PHP",
-      "aws-aurora-postgresql",
-      "Spexture Client Engagement",
-      "Bash",
-      "rest-api"
+      "Spexture Client Engagement"
     ],
     "references": [
       "<a href=\"#\">[data warehouse]</a>",
@@ -1158,10 +1215,7 @@
       "Agile sprint": "Agile sprint",
       "PHP": "PHP",
       "agile": "agile",
-      "aws-aurora-postgresql": "aws-aurora-postgresql",
-      "Spexture Client Engagement": "Spexture Client Engagement",
-      "Bash": "Bash",
-      "rest-api": "rest-api"
+      "Spexture Client Engagement": "Spexture Client Engagement"
     },
     "outlineIndex": "1.2.6",
     "outlineKind": "job",
@@ -1175,7 +1229,10 @@
     "matrixMonths": 23,
     "matrixEvidenceIds": [
       "eng-greenseed-llc-spexture"
-    ]
+    ],
+    "skillMonths": {
+      "PHP": 12
+    }
   },
   {
     "employer": "NuSkin",
@@ -1207,7 +1264,8 @@
       "JavaScript",
       "HTML",
       "CSS",
-      "rest-api"
+      "Git",
+      "ci-cd"
     ],
     "references": [
       "<a href=\"#\">[Vue 2.6]</a>",
@@ -1246,7 +1304,8 @@
       "JavaScript": "JavaScript",
       "HTML": "HTML",
       "CSS": "CSS",
-      "rest-api": "rest-api"
+      "Git": "Git",
+      "ci-cd": "ci-cd"
     },
     "outlineIndex": "1.2.7",
     "outlineKind": "job",
@@ -1269,7 +1328,7 @@
     "start": "02/2017",
     "end": "11/2019",
     "durationMonths": 34,
-    "Description": "• 3 yrs [PySpark] on [AWS EMR]; [Kinesis] [stream ingestion] feeding a [JSON] [event pipeline] → [Lambda] aggregating those shards into [date partition]s [Parquet] in [AWS S3] → [Redshift] [OLAP] → [Tableau] [BI] (filter by date, region, department, revenue, expenses); [Flyway] [schema evolution], migrations. First engagement with legitimate [Agile], [Scrum] practice, [Jira]-tracked sprints.",
+    "Description": "• 3 yrs [PySpark] on [AWS EMR]; [Kinesis] [stream ingestion] feeding a [JSON] [event pipeline] → [Lambda] aggregating those shards into [date partition]s [Apache Parquet] in [AWS S3] → [Redshift] [OLAP] → [Tableau] [BI] (filter by date, region, department, revenue, expenses); [Flyway] [schema evolution], migrations. First engagement with legitimate [Agile], [Scrum] practice, [Jira]-tracked sprints.",
     "educationKey": null,
     "skillIDs": [
       "pyspark",
@@ -1294,8 +1353,11 @@
       "rabbitmq",
       "data-pipelines",
       "AWS CloudWatch",
-      "Bash",
-      "rest-api"
+      "Apache Avro",
+      "Git",
+      "ci-cd",
+      "AWS",
+      "test coverage"
     ],
     "references": [
       "<a href=\"https://spark.apache.org/docs/latest/api/python/\">[pyspark]</a>",
@@ -1342,8 +1404,10 @@
       "rabbitmq": "rabbitmq",
       "data-pipelines": "data-pipelines",
       "AWS CloudWatch": "AWS CloudWatch",
-      "Bash": "Bash",
-      "rest-api": "rest-api"
+      "Apache Avro": "Apache Avro",
+      "Git": "Git",
+      "ci-cd": "ci-cd",
+      "test coverage": "test coverage"
     },
     "outlineIndex": "2",
     "outlineKind": "job",
@@ -1377,8 +1441,7 @@
       "Lambda",
       "Amazon Transcribe",
       "jsp",
-      "PostgreSQL",
-      "aws-aurora-postgresql"
+      "PostgreSQL"
     ],
     "references": [
       "<a href=\"https://www.java.com/\">[java]</a>",
@@ -1398,8 +1461,7 @@
       "Lambda": "Lambda",
       "Amazon Transcribe": "Amazon Transcribe",
       "jsp": "jsp",
-      "PostgreSQL": "PostgreSQL",
-      "aws-aurora-postgresql": "aws-aurora-postgresql"
+      "PostgreSQL": "PostgreSQL"
     },
     "outlineIndex": "3",
     "outlineKind": "job",
@@ -1422,7 +1484,7 @@
     "start": "01/2011",
     "end": "02/2017",
     "durationMonths": 74,
-    "Description": "• Built a [content curation] ([Java], [Spring], [SimpleDB], [DynamoDB], [AWS S3]) with large-scale [content pipeline]s, [Data Pipelines]. Co-invented 3 [NLP] patents in [vector embedding]s, [recommendation system]s.",
+    "Description": "• Built a [content curation] ([Java], [Spring], [SimpleDB], [DynamoDB], [AWS S3]) with large-scale [content pipeline]s, [Data Pipelines]. Co-invented 3 [Natural Language Processing (NLP)] patents in [vector embedding]s, [recommendation system]s.",
     "educationKey": null,
     "skillIDs": [
       "content curation",
@@ -1438,8 +1500,10 @@
       "recommendation system",
       "ai-ml",
       "k-means",
-      "Bash",
-      "rest-api"
+      "rest-api",
+      "Git",
+      "GitHub",
+      "AWS"
     ],
     "references": [
       "<a href=\"#\">[content curation]</a>",
@@ -1469,8 +1533,9 @@
       "AWS": "AWS",
       "ai-ml": "ai-ml",
       "k-means": "k-means",
-      "Bash": "Bash",
-      "rest-api": "rest-api"
+      "rest-api": "rest-api",
+      "Git": "Git",
+      "GitHub": "GitHub"
     },
     "outlineIndex": "4",
     "outlineKind": "job",
@@ -1503,10 +1568,7 @@
       "java",
       "jsp",
       "PostgreSQL",
-      "dynamodb",
-      "aws-aurora-postgresql",
-      "windows-nt",
-      "rest-api"
+      "dynamodb"
     ],
     "references": [
       "<a href=\"#\">[two-way encryption]</a>",
@@ -1526,10 +1588,7 @@
       "jsp": "jsp",
       "PostgreSQL": "PostgreSQL",
       "encryption": "encryption",
-      "dynamodb": "dynamodb",
-      "aws-aurora-postgresql": "aws-aurora-postgresql",
-      "windows-nt": "windows-nt",
-      "rest-api": "rest-api"
+      "dynamodb": "dynamodb"
     },
     "outlineIndex": "5.1",
     "outlineKind": "job",
@@ -1557,9 +1616,7 @@
       "network security monitoring",
       "C++",
       "packet analysis",
-      "intrusion detection",
-      "Bash",
-      "rest-api"
+      "intrusion detection"
     ],
     "references": [
       "<a href=\"#\">[network security monitoring]</a>",
@@ -1572,9 +1629,7 @@
       "C++": "C++",
       "packet analysis": "packet analysis",
       "intrusion detection": "intrusion detection",
-      "network security": "network security",
-      "Bash": "Bash",
-      "rest-api": "rest-api"
+      "network security": "network security"
     },
     "outlineIndex": "5.2",
     "outlineKind": "job",
@@ -1603,9 +1658,7 @@
       "digital download",
       "java",
       "jsp",
-      "filemaker",
-      "windows-nt",
-      "rest-api"
+      "filemaker"
     ],
     "references": [
       "<a href=\"#\">[music royalty]</a>",
@@ -1619,9 +1672,7 @@
       "digital download": "digital download",
       "java": "java",
       "jsp": "jsp",
-      "filemaker": "filemaker",
-      "windows-nt": "windows-nt",
-      "rest-api": "rest-api"
+      "filemaker": "filemaker"
     },
     "outlineIndex": "5.3",
     "outlineKind": "job",
@@ -1649,10 +1700,7 @@
       "enterprise system",
       "sql-anywhere",
       "nservicebus",
-      "ms-mobile-5",
-      "Bash",
-      "windows-nt",
-      "rest-api"
+      "ms-mobile-5"
     ],
     "references": [
       "<a href=\"#\">[enterprise system]</a>",
@@ -1663,10 +1711,7 @@
       "enterprise system": "enterprise system",
       "sql-anywhere": "sql-anywhere",
       "nservicebus": "nservicebus",
-      "ms-mobile-5": "ms-mobile-5",
-      "Bash": "Bash",
-      "windows-nt": "windows-nt",
-      "rest-api": "rest-api"
+      "ms-mobile-5": "ms-mobile-5"
     },
     "outlineIndex": "5.4",
     "outlineKind": "job",
@@ -1697,8 +1742,7 @@
       "windows-nt",
       "db-design-tools",
       "network security",
-      "encryption",
-      "rest-api"
+      "encryption"
     ],
     "references": [
       "<a href=\"#\">[ICD]</a>",
@@ -1716,8 +1760,7 @@
       "windows-nt": "windows-nt",
       "db-design-tools": "db-design-tools",
       "network security": "network security",
-      "encryption": "encryption",
-      "rest-api": "rest-api"
+      "encryption": "encryption"
     },
     "outlineIndex": "5.5",
     "outlineKind": "job",
@@ -1747,9 +1790,7 @@
       "java",
       "jsp",
       "oracle",
-      "AWS CloudWatch",
-      "Bash",
-      "rest-api"
+      "AWS CloudWatch"
     ],
     "references": [
       "<a href=\"#\">[product ontology]</a>",
@@ -1764,9 +1805,7 @@
       "java": "java",
       "jsp": "jsp",
       "oracle": "oracle",
-      "AWS CloudWatch": "AWS CloudWatch",
-      "Bash": "Bash",
-      "rest-api": "rest-api"
+      "AWS CloudWatch": "AWS CloudWatch"
     },
     "outlineIndex": "6",
     "outlineKind": "job",
@@ -1797,7 +1836,6 @@
       "Computer Graphics",
       "Lens Distortion Estimation",
       "Gradient Descent",
-      "windows-nt",
       "DSP"
     ],
     "references": [],
@@ -1806,7 +1844,6 @@
       "Computer Graphics": "Computer Graphics",
       "Lens Distortion Estimation": "Lens Distortion Estimation",
       "Gradient Descent": "Gradient Descent",
-      "windows-nt": "windows-nt",
       "DSP": "DSP"
     },
     "outlineIndex": "",
@@ -1825,8 +1862,6 @@
     "skillIDs": [
       "Computer Graphics",
       "Computer Vision",
-      "Bash",
-      "windows-nt",
       "Computer Science",
       "Medical Imaging"
     ],
@@ -1834,8 +1869,6 @@
     "job-skills": {
       "Computer Graphics": "Computer Graphics",
       "Computer Vision": "Computer Vision",
-      "Bash": "Bash",
-      "windows-nt": "windows-nt",
       "Computer Science": "Computer Science",
       "Medical Imaging": "Medical Imaging"
     },
@@ -1853,20 +1886,16 @@
     "Description": "",
     "educationKey": "2",
     "skillIDs": [
-      "Bash",
       "AutoCAD",
       "CATIA",
-      "windows-nt",
       "CAD",
       "CAM",
       "CAE"
     ],
     "references": [],
     "job-skills": {
-      "Bash": "Bash",
       "AutoCAD": "AutoCAD",
       "CATIA": "CATIA",
-      "windows-nt": "windows-nt",
       "CAD": "CAD",
       "CAM": "CAM",
       "CAE": "CAE"

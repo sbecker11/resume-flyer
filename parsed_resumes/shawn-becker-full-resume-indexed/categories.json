@@ -118,8 +118,7 @@
       "ms-mobile-5",
       "windows-nt",
       "db-design-tools",
-      "docker",
-      "tls"
+      "docker"
     ]
   },
   "backend": {
@@ -140,8 +139,7 @@
       "rabbitmq",
       "jsp",
       "spring",
-      "nservicebus",
-      "tls"
+      "nservicebus"
     ]
   },
   "frontend": {

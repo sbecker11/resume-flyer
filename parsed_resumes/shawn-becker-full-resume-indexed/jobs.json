@@ -24,12 +24,16 @@
       "ai-ml",
       "genai",
       "Bash",
-      "react",
       "Spexture Portfolio Project",
       "JavaScript",
       "HTML",
       "CSS",
-      "JUnit"
+      "JUnit",
+      "Git",
+      "GitHub",
+      "ci-cd",
+      "test coverage",
+      "Zsh"
     ],
     "jobID": "2",
     "projectGithubRepoUrl": "https://github.com/sbecker11/resume-parser",
@@ -67,7 +71,11 @@
       "Spexture Portfolio Project",
       "HTML",
       "CSS",
-      "Bash"
+      "Bash",
+      "Git",
+      "GitHub",
+      "ci-cd",
+      "AWS"
     ],
     "jobID": "3",
     "projectGithubRepoUrl": "https://github.com/sbecker11/color-palette-maker",
@@ -106,7 +114,11 @@
       "Spexture Portfolio Project",
       "HTML",
       "CSS",
-      "rest-api"
+      "rest-api",
+      "Git",
+      "GitHub",
+      "ci-cd",
+      "Zsh"
     ],
     "jobID": "4",
     "projectGithubRepoUrl": "https://github.com/sbecker11/resume-flyer",
@@ -128,7 +140,7 @@
     "css RGB": "#8a2be2",
     "css color": null,
     "text color": "#FFFFFF",
-    "Description": "\u2022 [FastMCP] + [LangChain] [LCEL] [RAG] [mcp-server] with [Chroma DB], [PostgreSQL], and a [React] frontend exposing 3 [MCP] tools",
+    "Description": "\u2022 [FastMCP] + [LangChain] [LCEL] [RAG] [mcp-server] with [Chroma DB], [PostgreSQL], and a [React] frontend exposing 3 [Model Context Protocol (MCP)] tools",
     "outlineIndex": "1.1.4",
     "skillIDs": [
       "fastmcp",
@@ -139,7 +151,7 @@
       "Chroma DB",
       "PostgreSQL",
       "react",
-      "MCP",
+      "mcp",
       "Amazon ECS",
       "Amazon RDS",
       "Docker Compose",
@@ -154,11 +166,12 @@
       "genai",
       "llm-apis-openai",
       "Bash",
-      "aws-aurora-postgresql",
       "Spexture Portfolio Project",
       "HTML",
       "CSS",
-      "rest-api"
+      "rest-api",
+      "Git",
+      "GitHub"
     ],
     "jobID": "5",
     "projectGithubRepoUrl": "https://github.com/sbecker11/sushi-rag-app",
@@ -187,7 +200,10 @@
       "ai-ml",
       "genai",
       "Spexture Portfolio Project",
-      "rest-api"
+      "Git",
+      "GitHub",
+      "ci-cd",
+      "test coverage"
     ],
     "jobID": "6",
     "projectGithubRepoUrl": "https://github.com/sbecker11/campaign-automation",
@@ -218,13 +234,14 @@
       "PostgreSQL",
       "docker",
       "react",
-      "aws-aurora-postgresql",
       "Spexture Portfolio Project",
       "JavaScript",
       "HTML",
       "CSS",
       "Bash",
-      "rest-api"
+      "rest-api",
+      "Git",
+      "GitHub"
     ],
     "jobID": "7",
     "projectGithubRepoUrl": "https://github.com/sbecker11/workspace-spexture",
@@ -267,9 +284,14 @@
       "sentence-transformers",
       "ai-ml",
       "devops",
-      "aws-aurora-postgresql",
       "Spexture Portfolio Project",
-      "rest-api"
+      "rest-api",
+      "Git",
+      "GitHub",
+      "ci-cd",
+      "AWS",
+      "test coverage",
+      "PostgreSQL"
     ],
     "jobID": "8",
     "projectGithubRepoUrl": "https://github.com/sbecker11/ecommerce-semantic-search",
@@ -289,7 +311,7 @@
     "css RGB": "#ffa500",
     "css color": null,
     "text color": "#000000",
-    "Description": "\u2022 [Java 21] / [Spring Boot] / [Spring AI] [entity resolution] [RAG] service using [pgvector] on [AWS Aurora PostgreSQL] + [Amazon Bedrock] [Converse], [Titan], deployed on [ECS Fargate] with [Virtual Thread]s; [AWS S3]-triggered [Lambda] ingest pipeline (3 [Python] 3.12 functions); [Athena] over S3 NDJSON archive; [Terraform] (10 modules, S3 remote state); 149 tests, 94.5% [test coverage]",
+    "Description": "\u2022 [Java 21] / [Spring Boot] / [Spring AI] [entity resolution] [RAG] service using [pgvector] on [Aurora PostgreSQL] + [Amazon Bedrock] [Converse], [Titan], deployed on [ECS Fargate] with [Virtual Thread]s; [AWS S3]-triggered [Lambda] ingest pipeline (3 [Python] 3.12 functions); [Athena] over S3 NDJSON archive; [Terraform] (10 modules, S3 remote state); 149 tests, 94.5% [test coverage]",
     "outlineIndex": "1.1.8",
     "skillIDs": [
       "Java 21",
@@ -321,7 +343,11 @@
       "genai",
       "Bash",
       "Spexture Portfolio Project",
-      "rest-api"
+      "rest-api",
+      "Git",
+      "GitHub",
+      "ci-cd",
+      "AWS"
     ],
     "jobID": "9",
     "projectGithubRepoUrl": "https://github.com/sbecker11/linkage-engine",
@@ -355,7 +381,6 @@
       "TPE HPO",
       "PSI drift monitoring",
       "Anthropic API",
-      "langchain",
       "python",
       "scikit-learn",
       "SQLite",
@@ -365,7 +390,8 @@
       "mlops",
       "rag",
       "Spexture Portfolio Project",
-      "rest-api"
+      "Git",
+      "GitHub"
     ],
     "jobID": "10",
     "projectGithubRepoUrl": "https://github.com/sbecker11/healthcare-agentic-snowflake-rag",
@@ -410,7 +436,12 @@
       "JavaScript",
       "HTML",
       "CSS",
-      "rest-api"
+      "rest-api",
+      "Git",
+      "GitHub",
+      "ci-cd",
+      "test coverage",
+      "vite"
     ],
     "jobID": "11",
     "projectGithubRepoUrl": "https://github.com/sbecker11/recruiting-automation",
@@ -480,8 +511,9 @@
       "agile",
       "devops",
       "Spexture Client Engagement",
-      "Bash",
-      "rest-api"
+      "Git",
+      "ci-cd",
+      "AWS"
     ],
     "jobID": "14",
     "matrixMonths": 6,
@@ -500,11 +532,11 @@
     "css RGB": "#0000ff",
     "css color": null,
     "text color": "#FFFFFF",
-    "Description": "\u2022 Automated [CyberArk PAM] [mTLS] credentials and built [Kafka] [event streaming] [data platform] with [Airflow] orchestration; used [Xray] ([Jira] [test management]) in [CI/CD], in [Jira]-tracked [Agile sprint]s.",
+    "Description": "\u2022 Automated [CyberArk PAM] [Mutual Transport Layer Security (mTLS)] credentials and built [Kafka] [event streaming] [data platform] with [Airflow] orchestration; used [Xray] ([Jira] [test management]) in [CI/CD], in [Jira]-tracked [Agile sprint]s.",
     "outlineIndex": "1.2.3",
     "skillIDs": [
       "cyberark-pam",
-      "mTLS",
+      "mtls",
       "kafka",
       "event streaming",
       "data platform",
@@ -516,9 +548,7 @@
       "Agile sprint",
       "agile",
       "devops",
-      "tls",
-      "Spexture Client Engagement",
-      "rest-api"
+      "Spexture Client Engagement"
     ],
     "jobID": "15",
     "matrixMonths": 8,
@@ -537,7 +567,7 @@
     "css RGB": "#4400cd",
     "css color": null,
     "text color": "#FFFFFF",
-    "Description": "\u2022 Engineered a [Segment CDP] [data platform] unifying [Salesforce], [Shopify], [Google Ads], and [YouTube] data into [GCP]/[BigQuery] via [FastAPI], with [Airflow] orchestration and [Tableau] BI on top, in [Jira]-tracked [Agile sprint]s.",
+    "Description": "\u2022 Engineered a [Segment CDP] [data platform] unifying [Salesforce], [Shopify], [Google Ads], and [YouTube API] data into [GCP]/[BigQuery] via [FastAPI], with [Airflow] orchestration and [Tableau] BI on top, in [Jira]-tracked [Agile sprint]s.",
     "outlineIndex": "1.2.4",
     "skillIDs": [
       "segment-cdp",
@@ -555,7 +585,6 @@
       "Agile sprint",
       "Spexture Client Engagement",
       "AWS CloudWatch",
-      "Bash",
       "rest-api"
     ],
     "jobID": "16",
@@ -575,7 +604,7 @@
     "css RGB": "#8a2be2",
     "css color": null,
     "text color": "#FFFFFF",
-    "Description": "\u2022 Delivered [PyTorch] [CNN] models on [SageMaker] alongside a [Looker] + [Snowflake] [BI], in [Jira]-tracked [Agile sprint]s.",
+    "Description": "\u2022 Delivered [PyTorch] [Convolutional Neural Networks (CNN)] models on [SageMaker] alongside a [Looker] + [Snowflake] [BI], in [Jira]-tracked [Agile sprint]s.",
     "outlineIndex": "1.2.5",
     "skillIDs": [
       "pytorch",
@@ -589,7 +618,9 @@
       "agile",
       "ai-ml",
       "Spexture Client Engagement",
-      "rest-api"
+      "Git",
+      "GitHub",
+      "AWS"
     ],
     "jobID": "17",
     "matrixMonths": 11,
@@ -620,16 +651,16 @@
       "jira",
       "Agile sprint",
       "PHP",
-      "aws-aurora-postgresql",
-      "Spexture Client Engagement",
-      "Bash",
-      "rest-api"
+      "Spexture Client Engagement"
     ],
     "jobID": "18",
     "matrixMonths": 23,
     "matrixEvidenceIds": [
       "eng-greenseed-llc-spexture"
-    ]
+    ],
+    "skillMonths": {
+      "PHP": 12
+    }
   },
   {
     "index": 19,
@@ -665,7 +696,8 @@
       "JavaScript",
       "HTML",
       "CSS",
-      "rest-api"
+      "Git",
+      "ci-cd"
     ],
     "jobID": "19",
     "matrixMonths": 13,
@@ -684,7 +716,7 @@
     "css RGB": "#ff4500",
     "css color": null,
     "text color": "#FFFFFF",
-    "Description": "\u2022 3 yrs [PySpark] on [AWS EMR]; [Kinesis] [stream ingestion] feeding a [JSON] [event pipeline] \u2192 [Lambda] aggregating those shards into [date partition]s [Parquet] in [AWS S3] \u2192 [Redshift] [OLAP] \u2192 [Tableau] [BI] (filter by date, region, department, revenue, expenses); [Flyway] [schema evolution], migrations. First engagement with legitimate [Agile], [Scrum] practice, [Jira]-tracked sprints.",
+    "Description": "\u2022 3 yrs [PySpark] on [AWS EMR]; [Kinesis] [stream ingestion] feeding a [JSON] [event pipeline] \u2192 [Lambda] aggregating those shards into [date partition]s [Apache Parquet] in [AWS S3] \u2192 [Redshift] [OLAP] \u2192 [Tableau] [BI] (filter by date, region, department, revenue, expenses); [Flyway] [schema evolution], migrations. First engagement with legitimate [Agile], [Scrum] practice, [Jira]-tracked sprints.",
     "outlineIndex": "2",
     "skillIDs": [
       "pyspark",
@@ -709,8 +741,11 @@
       "rabbitmq",
       "data-pipelines",
       "AWS CloudWatch",
-      "Bash",
-      "rest-api"
+      "Apache Avro",
+      "Git",
+      "ci-cd",
+      "AWS",
+      "test coverage"
     ],
     "jobID": "20",
     "matrixMonths": 34,
@@ -740,8 +775,7 @@
       "Lambda",
       "Amazon Transcribe",
       "jsp",
-      "PostgreSQL",
-      "aws-aurora-postgresql"
+      "PostgreSQL"
     ],
     "jobID": "21",
     "matrixMonths": 6,
@@ -760,7 +794,7 @@
     "css RGB": "#008080",
     "css color": null,
     "text color": "#FFFFFF",
-    "Description": "\u2022 Built a [content curation] ([Java], [Spring], [SimpleDB], [DynamoDB], [AWS S3]) with large-scale [content pipeline]s, [Data Pipelines]. Co-invented 3 [NLP] patents in [vector embedding]s, [recommendation system]s.",
+    "Description": "\u2022 Built a [content curation] ([Java], [Spring], [SimpleDB], [DynamoDB], [AWS S3]) with large-scale [content pipeline]s, [Data Pipelines]. Co-invented 3 [Natural Language Processing (NLP)] patents in [vector embedding]s, [recommendation system]s.",
     "outlineIndex": "4",
     "skillIDs": [
       "content curation",
@@ -776,8 +810,10 @@
       "recommendation system",
       "ai-ml",
       "k-means",
-      "Bash",
-      "rest-api"
+      "rest-api",
+      "Git",
+      "GitHub",
+      "AWS"
     ],
     "jobID": "22",
     "matrixMonths": 74,
@@ -806,10 +842,7 @@
       "java",
       "jsp",
       "PostgreSQL",
-      "dynamodb",
-      "aws-aurora-postgresql",
-      "windows-nt",
-      "rest-api"
+      "dynamodb"
     ],
     "jobID": "24",
     "matrixEvidenceIds": [
@@ -833,9 +866,7 @@
       "network security monitoring",
       "C++",
       "packet analysis",
-      "intrusion detection",
-      "Bash",
-      "rest-api"
+      "intrusion detection"
     ],
     "jobID": "25",
     "matrixEvidenceIds": [
@@ -860,9 +891,7 @@
       "digital download",
       "java",
       "jsp",
-      "filemaker",
-      "windows-nt",
-      "rest-api"
+      "filemaker"
     ],
     "jobID": "26",
     "matrixEvidenceIds": [
@@ -886,10 +915,7 @@
       "enterprise system",
       "sql-anywhere",
       "nservicebus",
-      "ms-mobile-5",
-      "Bash",
-      "windows-nt",
-      "rest-api"
+      "ms-mobile-5"
     ],
     "jobID": "27",
     "matrixEvidenceIds": [
@@ -916,8 +942,7 @@
       "windows-nt",
       "db-design-tools",
       "network security",
-      "encryption",
-      "rest-api"
+      "encryption"
     ],
     "jobID": "28",
     "matrixEvidenceIds": [
@@ -943,9 +968,7 @@
       "java",
       "jsp",
       "oracle",
-      "AWS CloudWatch",
-      "Bash",
-      "rest-api"
+      "AWS CloudWatch"
     ],
     "jobID": "29",
     "matrixMonths": 71,
