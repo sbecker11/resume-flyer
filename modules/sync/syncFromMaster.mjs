@@ -36,6 +36,9 @@ const clone = (value) => JSON.parse(JSON.stringify(value));
 const escapeRegex = (text) => String(text).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** 'MM/YYYY' or 'YYYY-MM' → months since year 0; NaN when unparseable. */
+/** A skills.json key the store accepts as an identity without the card's name (see parsedResumeAdapter). */
+const SLUG_KEY_RE = /^[a-z0-9][a-z0-9\-._]*$/;
+
 export function monthIndex(text) {
   const value = String(text ?? '').trim();
   let match = value.match(/^(\d{1,2})\/(\d{4})$/);
@@ -112,7 +115,11 @@ function rowMonths(row) {
  *     commitDatedSections?: string[],
  *     sectionRoles?: Record<string, string>,
  *     localSkills?: string[],
- *     removeLinks?: Array<{ job: string, skill: string, reason?: string }>,
+ *     removeLinks?: Array<{ job?: string, jobs?: string[], degrees?: string[], skill: string, reason?: string }>,
+ *     addLinks?: Array<{ job?: string, jobs?: string[], skill: string, reason?: string }>,
+ *     linkMonths?: Array<{ job: string, skill: string, months: number, reason?: string }>,
+ *     skillNames?: Record<string, string>,
+ *     removeSkills?: string[],
  *     confirmedLinks?: Array<{ job: string, skill: string, reason?: string }>,
  *     genericTags?: string[],
  *   },
@@ -144,6 +151,8 @@ export function planSync({ current, master, catalog, config = {}, skillUrls = {}
     educationLinksAdded: [],
     removedLinks: [],
     removedSkills: [],
+    renamedSkills: [],
+    linkMonths: [],
     genericTagsLeftAsText: [],
     confirmedLinks: [],
     supportedLocalLinks: 0,
@@ -157,9 +166,12 @@ export function planSync({ current, master, catalog, config = {}, skillUrls = {}
 
   // ---- generic tags: no card, and an existing card of that name goes ---------------------
   const genericTags = new Set((config.genericTags ?? []).map(lower));
+  // removeSkills: cards to drop that are not master tags (a duplicate of another card, say).
+  const unwantedSkills = new Set((config.removeSkills ?? []).map(lower));
   const removedSkillKeys = new Set();
   for (const [key, skill] of Object.entries(skills)) {
-    if (genericTags.has(lower(key)) || genericTags.has(lower(skill?.name))) {
+    const names = [lower(key), lower(skill?.name)];
+    if (names.some((name) => genericTags.has(name) || unwantedSkills.has(name))) {
       removedSkillKeys.add(key);
       report.removedSkills.push(String(skill?.name ?? key));
       delete skills[key];
@@ -170,6 +182,39 @@ export function planSync({ current, master, catalog, config = {}, skillUrls = {}
     if (!report.genericTagsLeftAsText.includes(tag)) report.genericTagsLeftAsText.push(tag);
   };
   const withoutRemovedSkills = (ids) => (Array.isArray(ids) ? ids : []).filter((id) => !removedSkillKeys.has(String(id)));
+
+  // ---- skillNames: the name a card shows, by skills.json key (or current name) -----------
+  for (const [id, name] of Object.entries(config.skillNames ?? {})) {
+    const key = skills[id] != null ? id : labelToSlug(id, skills);
+    if (key == null) {
+      report.problems.push(`skillNames: "${id}": no such skill`);
+      continue;
+    }
+    const needsSlugKey = !SLUG_KEY_RE.test(key) && key !== name;
+    const nameChanges = skills[key].name !== name;
+    if (!nameChanges && !needsSlugKey) continue;
+    if (nameChanges) report.renamedSkills.push({ from: String(skills[key].name ?? key), to: name });
+    // The store reads skills.json as keyed by skill only while every key is a slug or the
+    // card's own name (parsedResumeAdapter.normalizeParserSkills). A key such as "MCP" was its
+    // own name; once the name changes it has to become a slug, and its links follow.
+    let finalKey = key;
+    if (needsSlugKey) {
+      const slug = lower(key).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      if (!slug || skills[slug] != null) {
+        if (nameChanges) report.renamedSkills.pop();
+        report.problems.push(`skillNames: "${id}": cannot rename, the key "${key}" has no free slug`);
+        continue;
+      }
+      const follow = (ids) => (Array.isArray(ids) ? ids.map((value) => (value === key ? slug : value)) : ids);
+      skills[slug] = skills[key];
+      delete skills[key];
+      for (const job of currentJobs) job.skillIDs = follow(job.skillIDs);
+      for (const entry of Object.values(education)) if (entry) entry.skillIDs = follow(entry.skillIDs);
+      for (const category of Object.values(categories)) if (category) category.skillIDs = follow(category.skillIDs);
+      finalKey = slug;
+    }
+    skills[finalKey] = { ...skills[finalKey], name };
+  }
 
   // ---- skill tags → skills.json keys ---------------------------------------------------
   const tagKeys = new Map();
@@ -261,8 +306,23 @@ export function planSync({ current, master, catalog, config = {}, skillUrls = {}
     const name = lower(job?.employer);
     if (name && !unclaimed.has(name)) unclaimed.set(name, { job, position });
   });
-  const removeLinks = (config.removeLinks ?? []).map((rule) => ({ ...rule, job: lower(rule.job) }));
-  const confirmedLinks = (config.confirmedLinks ?? []).map((rule) => ({ ...rule, job: lower(rule.job) }));
+  // A rule names one job ("job") or several ("jobs"); a job the master does not have is a typo.
+  const masterJobNames = new Set(master.entries.filter((e) => !e.isContainer && e.kind === 'entry').map((e) => lower(e.name)));
+  const unknownJobProblems = [];
+  const expandRules = (list, label) => (list ?? []).flatMap((rule) => {
+    const { jobs: several, job: one, ...rest } = rule;
+    const names = Array.isArray(several) ? several : [one];
+    return names.map((name) => {
+      if (!masterJobNames.has(lower(name))) unknownJobProblems.push(`${label}: "${rule.skill}" on "${name}": the master has no such job`);
+      return { ...rest, job: lower(name), label };
+    });
+  });
+  // A removeLinks rule with "degrees" is about education entries, not jobs.
+  const educationRemovals = (config.removeLinks ?? []).filter((rule) => Array.isArray(rule.degrees));
+  const removeLinks = expandRules((config.removeLinks ?? []).filter((rule) => !Array.isArray(rule.degrees)), 'removeLinks');
+  // addLinks are links the profile or a repository backs; confirmedLinks are the owner's word. Same handling.
+  const confirmedLinks = [...expandRules(config.confirmedLinks, 'confirmedLinks'), ...expandRules(config.addLinks, 'addLinks')];
+  const linkMonths = expandRules(config.linkMonths, 'linkMonths');
   const nextJobs = [];
   const nextPositions = [];
 
@@ -343,10 +403,16 @@ export function planSync({ current, master, catalog, config = {}, skillUrls = {}
     }
     const confirmedKeys = new Set();
     for (const rule of confirmedLinks.filter((r) => r.job === lower(entry.name))) {
-      const key = existingKey(rule.skill);
-      if (key == null) {
+      // An added link may name a skill no job is tagged with yet; it gets a card.
+      let key = existingKey(rule.skill);
+      if (key == null && rule.label !== 'addLinks') {
         report.problems.push(`confirmedLinks: "${rule.skill}" on ${entry.name}: no such skill`);
         continue;
+      }
+      if (key == null) {
+        key = String(rule.skill).trim();
+        skills[key] = { name: key, url: skillUrls[key]?.url ?? '', img: '', categoryIDs: [], jobIDs: [] };
+        report.newSkills.push(key);
       }
       confirmedKeys.add(key);
       report.confirmedLinks.push({ job: entry.name, skill: displayName(key), reason: rule.reason ?? '' });
@@ -376,6 +442,22 @@ export function planSync({ current, master, catalog, config = {}, skillUrls = {}
     }
     job.skillIDs = [...masterKeys, ...kept];
     const added = job.skillIDs.filter((key) => !beforeKeys.includes(key));
+
+    // linkMonths: a skill used for only part of the job counts those months, not the whole job.
+    const skillMonths = {};
+    for (const rule of linkMonths.filter((r) => r.job === lower(entry.name))) {
+      const key = existingKey(rule.skill);
+      if (key == null || !job.skillIDs.includes(key)) {
+        report.problems.push(`linkMonths: "${rule.skill}" is not linked to ${entry.name}`);
+      } else if (!Number.isInteger(rule.months) || rule.months <= 0) {
+        report.problems.push(`linkMonths: "${rule.skill}" on ${entry.name}: months must be a whole number above 0`);
+      } else {
+        skillMonths[key] = rule.months;
+        report.linkMonths.push({ job: entry.name, skill: displayName(key), months: rule.months, reason: rule.reason ?? '' });
+      }
+    }
+    if (Object.keys(skillMonths).length) job.skillMonths = skillMonths;
+    else delete job.skillMonths;
 
     if (!job.projectGithubRepoUrl && entry.repoUrl) set('projectGithubRepoUrl', entry.repoUrl);
 
@@ -442,6 +524,21 @@ export function planSync({ current, master, catalog, config = {}, skillUrls = {}
       entry.skillIDs = withoutRemovedSkills(entry.skillIDs);
     }
   }
+  for (const rule of educationRemovals) {
+    for (const degree of rule.degrees) {
+      const entry = Object.values(education).find((e) => String(e?.degree ?? '').startsWith(`${degree},`));
+      const key = existingKey(rule.skill);
+      if (!entry || key == null) {
+        report.problems.push(`removeLinks: "${rule.skill}" on degree "${degree}": no such ${entry ? 'skill' : 'degree'}`);
+        continue;
+      }
+      const ids = Array.isArray(entry.skillIDs) ? entry.skillIDs : [];
+      const keptIds = ids.filter((id) => (existingKey(id) ?? String(id)) !== key);
+      if (keptIds.length === ids.length) continue;
+      entry.skillIDs = keptIds;
+      report.removedLinks.push({ job: `${degree} degree`, skill: displayName(key), reason: rule.reason ?? '' });
+    }
+  }
   for (const degree of master.education) {
     const hit = Object.entries(education).find(([, entry]) => String(entry?.degree ?? '').startsWith(`${degree.degree},`));
     if (!hit) {
@@ -458,6 +555,13 @@ export function planSync({ current, master, catalog, config = {}, skillUrls = {}
     }
   }
 
+  report.problems.push(...unknownJobProblems);
+  for (const [key, skill] of Object.entries(skills)) {
+    if (!SLUG_KEY_RE.test(key) && key !== String(skill?.name ?? '').trim()) {
+      report.problems.push(`skills.json key "${key}" (named "${skill?.name}") is neither a slug nor its own name; the app would mis-read every skill key`);
+    }
+  }
+
   // ---- what the sync leaves alone -------------------------------------------------------
   const linked = new Set(tagKeys.keys());
   report.unlinkedTags = [...new Set(master.unlinkedTags)].filter((tag) => !linked.has(tag) && !isGenericTag(tag));
@@ -466,6 +570,7 @@ export function planSync({ current, master, catalog, config = {}, skillUrls = {}
   const changed = report.jobs.some((j) => j.isNew || j.changes.length || j.descriptionChanged || j.skillsAdded.length || j.skillsRemoved.length)
     || report.newSkills.length > 0
     || report.removedSkills.length > 0
+    || report.renamedSkills.length > 0
     || report.educationLinksAdded.length > 0
     || report.orderChanged
     || JSON.stringify(nextJobs) !== JSON.stringify(currentJobs);
@@ -539,6 +644,14 @@ export function formatSyncReport(report, { verbose = false } = {}) {
     section('Generic tags (plain words in the text, no card)');
     lines.push(`Left as text: ${report.genericTagsLeftAsText.join(', ') || 'none'}`);
     lines.push(`Cards removed with their links: ${report.removedSkills.join(', ') || 'none'}`);
+  }
+  if (report.renamedSkills.length) {
+    section('Skill cards renamed by a skillNames rule');
+    for (const row of report.renamedSkills) lines.push(`${row.from} → ${row.to}`);
+  }
+  if (report.linkMonths.length) {
+    section('Skills counted for part of a job (linkMonths)');
+    for (const row of report.linkMonths) lines.push(`${row.job}: ${row.skill} ${row.months} months${row.reason ? ` — ${row.reason}` : ''}`);
   }
   if (report.confirmedLinks.length) {
     section('Skill links confirmed in the config (kept, not judged against the catalog)');

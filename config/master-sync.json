@@ -1,5 +1,5 @@
 {
-  "about": "Settings for scripts/sync-from-master.mjs. The master résumé and the evidence catalog are read, never written. genericTags: master tags that are plain words, not skills; they get no card and a card of the same name is removed. confirmedLinks: links the résumé's owner has stated; kept (added when missing) and not judged against the catalog. removeLinks: links to drop. employerAliases: master name → the name the job has (or used to have) in resume-flyer; the job is matched under either name and takes the master's name. lockEditing (default true): while true, the app refuses in-app edits to what this sync owns on a synced résumé — each job's employer, role, dates and description, adding or deleting jobs, and re-parsing. editHint: the sentence the app shows saying where to make those changes instead.",
+  "about": "Settings for scripts/sync-from-master.mjs. The master résumé and the evidence catalog are read, never written. genericTags: master tags that are plain words, not skills; they get no card and a card of the same name is removed. confirmedLinks: links the résumé's owner has stated; kept (added when missing) and not judged against the catalog. removeLinks: links to drop. employerAliases: master name → the name the job has (or used to have) in resume-flyer; the job is matched under either name and takes the master's name. lockEditing (default true): while true, the app refuses in-app edits to what this sync owns on a synced résumé — each job's employer, role, dates and description, adding or deleting jobs, and re-parsing. editHint: the sentence the app shows saying where to make those changes instead. skillNames: the name a card shows, by skills.json key. removeSkills: cards to drop that are not master tags. addLinks: links the profile (CLAUDE.md) or a repository backs but the master text does not tag; a skill with no card gets one. removeLinks and addLinks take one job (\"job\") or several (\"jobs\"). linkMonths: months a skill counts on a job when it was used for only part of it. A removeLinks rule with \"degrees\" (the start of the degree line, e.g. \"PhD\") removes the link from those education entries.",
   "resumeId": "shawn-becker-full-resume-indexed",
   "masterPath": "~/workspace-spexture/SHAWN_BECKER_full_resume_indexed.docx",
   "catalogPath": "~/workspace-spexture/skills-experience-matrix/data/evidence_catalog.json",
@@ -22,7 +22,90 @@
     "Spexture Portfolio Project",
     "Spexture Client Engagement"
   ],
-  "removeLinks": [],
+  "removeLinks": [
+    {
+      "skill": "REST API",
+      "jobs": [
+        "campaign asset automation",
+        "healthcare-agentic-snowflake-rag",
+        "Fannie Mae",
+        "Cigna",
+        "Angel Studios",
+        "Greenseed LLC",
+        "NuSkin",
+        "SeniorLink (now Careforth)",
+        "Rowe International",
+        "Intrusic",
+        "AMI Entertainment",
+        "Coca-Cola Corp",
+        "MSC / One Call",
+        "HomePortfolio"
+      ],
+      "reason": "neither the profile nor the catalog records a REST API or an API framework for this job"
+    },
+    {
+      "skill": "Bash",
+      "jobs": [
+        "Fannie Mae",
+        "Warner Bros. Games",
+        "Greenseed LLC",
+        "SeniorLink (now Careforth)",
+        "ClipFile",
+        "Intrusic",
+        "Coca-Cola Corp",
+        "HomePortfolio"
+      ],
+      "reason": "no shell scripting is recorded for this job; kept where the repository holds bash scripts"
+    },
+    {
+      "skill": "Windows NT",
+      "jobs": [
+        "Rowe International",
+        "AMI Entertainment",
+        "Coca-Cola Corp"
+      ],
+      "reason": "the master tags Windows NT for MSC / One Call only"
+    },
+    {
+      "skill": "Aurora PostgreSQL",
+      "jobs": [
+        "sushi-rag-mcp-server",
+        "spexture-com",
+        "ecommerce-semantic-search",
+        "Greenseed LLC",
+        "BigR.io",
+        "Rowe International"
+      ],
+      "reason": "Aurora is used in linkage-engine only; these jobs used PostgreSQL"
+    },
+    {
+      "skill": "LangChain",
+      "job": "healthcare-agentic-snowflake-rag",
+      "reason": "the repository imports LangGraph, not LangChain"
+    },
+    {
+      "skill": "React",
+      "job": "resume-parser",
+      "reason": "a Python project; the repository has no React files"
+    },
+    {
+      "skill": "Windows NT",
+      "degrees": [
+        "PhD",
+        "MS",
+        "BS"
+      ],
+      "reason": "the master's education lines do not tag it; Windows NT was released in 1993, after the BS and MS"
+    },
+    {
+      "skill": "Bash",
+      "degrees": [
+        "MS",
+        "BS"
+      ],
+      "reason": "the master's education lines do not tag it"
+    }
+  ],
   "confirmedLinks": [
     {
       "job": "HomePortfolio",
@@ -76,5 +159,129 @@
   },
   "employerAliases": {
     "AMI Entertainment": "AMI"
-  }
+  },
+  "skillNames": {
+    "cnn": "Convolutional Neural Networks (CNN)",
+    "MCP": "Model Context Protocol (MCP)",
+    "mTLS": "Mutual Transport Layer Security (mTLS)",
+    "nlp": "Natural Language Processing (NLP)",
+    "parquet": "Apache Parquet",
+    "youtube": "YouTube API",
+    "aws-aurora-postgresql": "Aurora PostgreSQL"
+  },
+  "removeSkills": [
+    "TLS"
+  ],
+  "addLinks": [
+    {
+      "skill": "Apache Avro",
+      "job": "SeniorLink (now Careforth)",
+      "reason": "profile §9: Avro records on the Kinesis stream, aggregated into Avro files"
+    },
+    {
+      "skill": "Git",
+      "jobs": [
+        "resume-parser",
+        "color-palette-maker",
+        "resume-flyer",
+        "sushi-rag-mcp-server",
+        "campaign asset automation",
+        "spexture-com",
+        "ecommerce-semantic-search",
+        "linkage-engine",
+        "healthcare-agentic-snowflake-rag",
+        "recruiting-automation",
+        "ClipFile",
+        "Angel Studios",
+        "SeniorLink (now Careforth)",
+        "Fannie Mae",
+        "NuSkin"
+      ],
+      "reason": "git repositories: GitHub (own projects, ClipFile, Angel Studios), Bitbucket (SeniorLink), CodeCommit (Fannie Mae), GitLab (NuSkin)"
+    },
+    {
+      "skill": "GitHub",
+      "jobs": [
+        "resume-parser",
+        "color-palette-maker",
+        "resume-flyer",
+        "sushi-rag-mcp-server",
+        "campaign asset automation",
+        "spexture-com",
+        "ecommerce-semantic-search",
+        "linkage-engine",
+        "healthcare-agentic-snowflake-rag",
+        "recruiting-automation",
+        "ClipFile",
+        "Angel Studios"
+      ],
+      "reason": "catalog: own projects on GitHub; ClipFile used GitHub; Angel Studios had five GitHub repositories"
+    },
+    {
+      "skill": "CI/CD",
+      "jobs": [
+        "Fannie Mae",
+        "SeniorLink (now Careforth)",
+        "NuSkin",
+        "linkage-engine",
+        "ecommerce-semantic-search",
+        "color-palette-maker",
+        "resume-flyer",
+        "recruiting-automation",
+        "resume-parser",
+        "campaign asset automation"
+      ],
+      "reason": "profile and catalog: CodeBuild/CodePipeline/CodeDeploy (Fannie Mae), Jenkins pipelines (SeniorLink), GitLab CI (NuSkin), GitHub Actions (own projects)"
+    },
+    {
+      "skill": "AWS",
+      "jobs": [
+        "linkage-engine",
+        "ecommerce-semantic-search",
+        "color-palette-maker",
+        "Fannie Mae",
+        "SeniorLink (now Careforth)",
+        "ClipFile",
+        "Angel Studios"
+      ],
+      "reason": "profile and catalog name AWS services used on this job"
+    },
+    {
+      "skill": "test coverage",
+      "jobs": [
+        "SeniorLink (now Careforth)",
+        "ecommerce-semantic-search",
+        "recruiting-automation",
+        "resume-parser",
+        "campaign asset automation"
+      ],
+      "reason": "profile and catalog: coverage tooling (nose with coverage, JaCoCo, pytest-cov, a coverage gate in CI)"
+    },
+    {
+      "skill": "Zsh",
+      "jobs": [
+        "resume-parser",
+        "resume-flyer"
+      ],
+      "reason": "the repository holds zsh scripts"
+    },
+    {
+      "skill": "PostgreSQL",
+      "job": "ecommerce-semantic-search",
+      "reason": "catalog: PostgreSQL with pgvector"
+    },
+    {
+      "skill": "Vite",
+      "job": "recruiting-automation",
+      "reason": "job-tracker's review UI is built with React and Vite (package.json)"
+    }
+  ],
+  "linkMonths": [
+    {
+      "job": "Greenseed LLC",
+      "skill": "PHP",
+      "months": 12,
+      "reason": "profile §9: about one year of PHP within the engagement"
+    }
+  ]
 }

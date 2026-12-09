@@ -302,3 +302,91 @@ describe('helpers', () => {
     expect(evidenceMentions('', 'java', { name: 'Java' })).toBe(false);
   });
 });
+
+describe('planSync card names, added links and part-of-job months', () => {
+  const master = parseMasterResume([
+    'Experience',
+    '[1] Acme (01/2020 – 12/2020)',
+    'Engineer',
+    'Trained a [skill:CNN] and wrote [skill:PHP] reports.',
+    '[2] Older Co (01/1999 – 12/2002)',
+    'Engineer',
+    'Built [skill:Java] services.',
+    'Education',
+  ]);
+  const current = () => ({
+    jobs: [
+      { employer: 'Acme', role: 'Engineer', start: '01/2020', end: '12/2020', Description: '', skillIDs: ['cnn', 'tls', 'Bash'] },
+      { employer: 'Older Co', role: 'Engineer', start: '01/1999', end: '12/2002', Description: '', skillIDs: ['java', 'Bash'] },
+    ],
+    skills: { cnn: skill('CNN'), tls: skill('TLS'), Bash: skill('Bash'), java: skill('Java') },
+    education: {}, categories: {}, enrichedJobs: [], meta: {},
+  });
+  const config = {
+    skillNames: { cnn: 'Convolutional Neural Networks (CNN)' },
+    removeSkills: ['TLS'],
+    removeLinks: [{ skill: 'Bash', jobs: ['Older Co'], reason: 'not recorded' }],
+    addLinks: [{ skill: 'Git', jobs: ['Acme', 'Older Co'], reason: 'repositories' }],
+    linkMonths: [{ job: 'Acme', skill: 'PHP', months: 6, reason: 'half the job' }],
+  };
+  const run = (data = current(), settings = config) => planSync({ master, catalog: { engagements: [], projects: [] }, current: data, config: settings });
+  const jobNamed = (result, name) => result.data.jobs.find((j) => j.employer === name);
+
+  it('renames a card and writes the new name in the description, and finds it again next run', () => {
+    const first = run();
+    expect(first.data.skills.cnn.name).toBe('Convolutional Neural Networks (CNN)');
+    expect(jobNamed(first, 'Acme').Description).toContain('[Convolutional Neural Networks (CNN)]');
+    const second = run({ ...current(), ...first.data });
+    expect(Object.keys(second.data.skills).filter((key) => /cnn/i.test(key))).toEqual(['cnn']);
+    expect(second.report.renamedSkills).toEqual([]);
+  });
+
+  it('gives a renamed card a slug key when its key was its old name, and moves its links', () => {
+    const data = current();
+    data.skills.MCP = skill('MCP');
+    data.jobs[0].skillIDs.push('MCP');
+    data.categories = { ai: { name: 'AI', skillIDs: ['MCP', 'cnn'] } };
+    const result = run(data, { skillNames: { MCP: 'Model Context Protocol (MCP)' } });
+    expect(result.data.skills.MCP).toBeUndefined();
+    expect(result.data.skills.mcp.name).toBe('Model Context Protocol (MCP)');
+    expect(jobNamed(result, 'Acme').skillIDs).toContain('mcp');
+    expect(result.data.categories.ai.skillIDs).toEqual(['mcp', 'cnn']);
+    expect(result.report.problems).toEqual([]);
+  });
+
+  it('drops an unwanted card with its links, and a link a rule removes', () => {
+    const result = run();
+    expect(result.data.skills.tls).toBeUndefined();
+    expect(jobNamed(result, 'Acme').skillIDs).not.toContain('tls');
+    expect(jobNamed(result, 'Acme').skillIDs).toContain('Bash');
+    expect(jobNamed(result, 'Older Co').skillIDs).not.toContain('Bash');
+  });
+
+  it('removes a link from the education entries a rule names', () => {
+    const data = current();
+    data.education = { 0: { degree: 'PhD, Media Arts', skillIDs: ['Bash', 'java'] }, 1: { degree: 'MS, Computer Science', skillIDs: ['Bash'] } };
+    const result = run(data, { removeLinks: [{ skill: 'Bash', degrees: ['PhD', 'BA'] }] });
+    expect(result.data.education[0].skillIDs).toEqual(['java']);
+    expect(result.data.education[1].skillIDs).toEqual(['Bash']);
+    expect(result.report.problems.join('\n')).toMatch(/on degree "BA": no such degree/);
+  });
+
+  it('adds a backed link to each named job, creating the card once', () => {
+    const result = run();
+    expect(result.data.skills.Git).toMatchObject({ name: 'Git' });
+    expect(jobNamed(result, 'Acme').skillIDs).toContain('Git');
+    expect(jobNamed(result, 'Older Co').skillIDs).toContain('Git');
+    expect(result.report.newSkills.filter((name) => name === 'Git')).toHaveLength(1);
+    expect(result.report.problems).toEqual([]);
+  });
+
+  it('records months for a skill used for part of a job, only where the skill is linked', () => {
+    const result = run();
+    expect(jobNamed(result, 'Acme').skillMonths).toEqual({ PHP: 6 });
+    expect(jobNamed(result, 'Older Co').skillMonths).toBeUndefined();
+    const bad = run(current(), { linkMonths: [{ job: 'Older Co', skill: 'PHP', months: 6 }, { job: 'Nowhere', skill: 'Java', months: 3 }] });
+    expect(jobNamed(bad, 'Older Co').skillMonths).toBeUndefined();
+    expect(bad.report.problems.join('\n')).toMatch(/"PHP" is not linked to Older Co/);
+    expect(bad.report.problems.join('\n')).toMatch(/"Nowhere": the master has no such job/);
+  });
+});
