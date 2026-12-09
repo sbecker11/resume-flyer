@@ -171,12 +171,12 @@
           <div class="rde-confirm-card">
             <h2 id="rde-restore-title" class="rde-confirm-title">Restore a previous backup</h2>
             <p class="rde-confirm-copy">
-              Each successful reparse saves the previous resume data. Restoring a backup puts those files back and saves the current data as a new backup first.
+              The previous resume data is saved each time a reparse or a master sync succeeds. Restoring a backup puts those files back and saves the current data as a new backup first.
             </p>
             <p v-if="historyLoading" class="rde-confirm-copy">Loading backups…</p>
             <p v-if="historyError" class="rde-confirm-copy rde-confirm-error">{{ historyError }}</p>
             <p v-if="!historyLoading && !historyError && historyEntries.length === 0" class="rde-confirm-copy">
-              No backups yet. A backup is created each time reparse succeeds.
+              No backups yet. A backup is created each time a reparse or a master sync succeeds.
             </p>
             <ul v-if="!historyLoading && historyEntries.length" class="rde-history-list">
               <li v-for="entry in historyEntries" :key="entry.id" class="rde-history-row">
@@ -227,6 +227,7 @@ import {
 } from '@/modules/api/resumeManagerApi.mjs';
 import { reportError } from '@/modules/utils/errorReporting.mjs';
 import * as savedPayload from './savedPayload.mjs';
+import { backupReasonLabel } from './backupLabels.mjs';
 
 const MIN_WIDTH = 320;
 const MIN_HEIGHT = 240;
@@ -1055,11 +1056,6 @@ function formatBackupWhen(createdAt) {
   const d = new Date(createdAt);
   if (Number.isNaN(d.getTime())) return String(createdAt || '');
   return d.toLocaleString();
-}
-
-function backupReasonLabel(reason) {
-  if (reason === 'before-restore') return 'Saved before a restore';
-  return 'Saved before a reparse';
 }
 
 async function reloadDetailsFromServer() {
