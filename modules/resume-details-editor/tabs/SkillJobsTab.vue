@@ -161,7 +161,8 @@ import {
 } from '../jobSkillsSelection.mjs';
 import { hasServer } from '@/modules/core/hasServer.mjs';
 import { updateJobSkills, updateEducationJobSkills, deleteSkill } from '@/modules/api/resumeManagerApi.mjs';
-import { jobTenureMonthsInclusive } from '@/modules/utils/dateUtils.mjs';
+import { jobCreditedMonths } from '@/modules/utils/jobMonths.mjs';
+import { skillExperienceBySkill } from '@/modules/utils/skillCardIdentity.mjs';
 import { removedSkill, clearAllJobSkillLinks, jobSkills as jobSkillsPayload } from '../savedPayload.mjs';
 import { jobColumnHeaderText, rotatedJobHeaderRowMinPx, skillRowDisplayLabel } from '../skillJobsMatrixLabels.mjs';
 import {
@@ -277,15 +278,6 @@ function jobsArray(data) {
 
 const jobsList = computed(() => jobs.value);
 
-/** Jobs whose matrix cell for this skill is selected. */
-function linkedJobCountForSkill(skillId, jobsArr, map) {
-  let count = 0;
-  for (const job of jobsArr) {
-    if (getSelectedSkillIdsForJob(job, map).has(skillId)) count += 1;
-  }
-  return count;
-}
-
 /** Selected skills that are rows in this grid. */
 function linkedSkillCountForJob(job, map) {
   let count = 0;
@@ -299,25 +291,15 @@ function jobColumnIsUnused(job) {
   return linkedSkillCountForJob(job, skillsMap.value) === 0;
 }
 
-/** Sum of job durationMonths for jobs where this skill is linked (same cells as matrix selection). */
-function linkedJobsDurationMonthsTotal(skillId, jobsArr, map) {
-  let sum = 0;
-  for (const job of jobsArr) {
-    if (!getSelectedSkillIdsForJob(job, map).has(skillId)) continue;
-    const n = job?.durationMonths;
-    if (typeof n === 'number' && Number.isFinite(n) && n > 0) sum += n;
-  }
-  return sum;
-}
-
 const skillRowsForMatrix = computed(() => {
   const map = skillsMap.value || {};
   const jlist = jobsList.value;
   const entries = Object.entries(map);
+  // Each row's number is the sum of the skill's months over the jobs it is linked to.
+  const experience = skillExperienceBySkill(jlist, map);
   const rows = entries.map(([id, s]) => {
     const fullName = (s && s.name) || id;
-    const jobCount = linkedJobCountForSkill(id, jlist, map);
-    const monthsTotal = linkedJobsDurationMonthsTotal(id, jlist, map);
+    const { jobCount, monthsTotal } = experience.get(id);
     const displayLabel = skillRowDisplayLabel(fullName, jobCount, monthsTotal);
     return { id, fullName, displayLabel, monthsTotal, jobCount };
   });
@@ -487,7 +469,7 @@ function patchJobRowLocal(jobIndex, skillIDs, descriptionIfWork) {
     if (descriptionIfWork !== undefined) plain.Description = descriptionIfWork;
     const patched = ResumeJob.fromPlainObject(plain);
     // Constructor strips durationMonths (not persisted); recompute so skill-row month sums stay correct.
-    patched.durationMonths = jobTenureMonthsInclusive(patched.start, patched.end);
+    patched.durationMonths = jobCreditedMonths(patched);
     return patched;
   });
   jobs.value = list;

@@ -522,7 +522,7 @@ const selectedSkillCard = computed(() => {
   const idsStr = el?.getAttribute('data-referencing-biz-card-ids');
   if (!idsStr) return { skillName, referencingJobNumbers: [], totalYearsExperience: 0 };
   const { referencingJobNumbers, jobs } = referencingJobsFromBizCardIds(idsStr);
-  const totalYearsExperience = resumeSkillYearsMatchingScene(el, jobs);
+  const totalYearsExperience = resumeSkillYearsMatchingScene(el, jobs, skillName);
   return { skillName, referencingJobNumbers, totalYearsExperience };
 });
 /** Red X: remove the skill card from the resume listing container (hide it); does not clear scene selection. */
@@ -774,7 +774,7 @@ function getSkillCardDataFromId(skillCardId) {
   const idsStr = el.getAttribute('data-referencing-biz-card-ids');
   if (!idsStr) return { skillName, referencingJobNumbers: [], totalYearsExperience: resumeSkillYearsMatchingScene(el, []) };
   const { referencingJobNumbers, jobs } = referencingJobsFromBizCardIds(idsStr);
-  const totalYearsExperience = resumeSkillYearsMatchingScene(el, jobs);
+  const totalYearsExperience = resumeSkillYearsMatchingScene(el, jobs, skillName);
   return { skillName, referencingJobNumbers, totalYearsExperience };
 }
 

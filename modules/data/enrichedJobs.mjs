@@ -4,7 +4,8 @@
  *
  * - references: array of "<a href=\"url\">[SkillName]</a>" for parseDescriptionToBullets
  * - job-skills: object of skill slugs mentioned in Description that exist in skills
- * - durationMonths: inclusive calendar-month span start→end (blank end = today); not persisted
+ * - durationMonths: months the job counts for (see utils/jobMonths.mjs): the calendar span
+ *   start→end (blank end = today), or a project's months with commits; not persisted
  */
 
 import { ResumeJob } from './ResumeJob.mjs';
@@ -12,7 +13,7 @@ import { applyOutlineFromHeading } from './applyOutlineFromHeading.mjs';
 import { expandJobsOnePerContentIndex } from './expandJobsOnePerContentIndex.mjs';
 import { parseOutlineIndex } from '../utils/outlineIndex.mjs';
 import { skillsObjectToResumeSkills } from './ResumeSkill.mjs';
-import { jobTenureMonthsInclusive } from '../utils/dateUtils.mjs';
+import { jobCreditedMonths } from '../utils/jobMonths.mjs';
 import { labelToSlug, canonicalSkillKey } from '../utils/skillLabel.mjs';
 
 const BRACKET_REGEX = /\[([^\]]+)\]/g;
@@ -155,7 +156,7 @@ export function enrichJobsWithSkills(rawJobs, skills) {
     }
     rj.references = refs;
     rj['job-skills'] = jobSkills;
-    rj.durationMonths = jobTenureMonthsInclusive(rj.start, rj.end);
+    rj.durationMonths = jobCreditedMonths(rj);
     return rj;
   });
 }

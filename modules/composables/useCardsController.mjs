@@ -1116,7 +1116,7 @@ export function useCardsController() {
         const referencingJobs = (Array.isArray(referencingJobIndices) && Array.isArray(jobsData))
             ? referencingJobIndices.map((idx) => jobsData[idx])
             : []
-        const totalYears = totalYearsFromDurationMonths(referencingJobs)
+        const totalYears = totalYearsFromDurationMonths(referencingJobs, skillName)
         if (totalYears > 0) skillCard.setAttribute('data-total-years-experience', String(totalYears))
 
         const width = MEAN_CARD_WIDTH + 2 * CARD_BORDER_WIDTH

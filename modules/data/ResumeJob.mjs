@@ -17,7 +17,7 @@ export class ResumeJob {
   end = '';
 
   /**
-   * Derived in enrichJobsWithSkills: inclusive calendar months from start→end (not in jobs.json).
+   * Derived in enrichJobsWithSkills (utils/jobMonths.mjs): the months this job counts for (not in jobs.json).
    * @type {number|null}
    */
   durationMonths = null;
@@ -128,6 +128,9 @@ export class ResumeJob {
     };
     if (this.outlineIndex) o.outlineIndex = this.outlineIndex;
     if (this.outlineKind === 'section') o.outlineKind = 'section';
+    // Written by the master sync; kept so a copy of the job counts the same months.
+    if (this.matrixMonths != null) o.matrixMonths = this.matrixMonths;
+    if (this.skillMonths != null) o.skillMonths = { ...this.skillMonths };
     return o;
   }
 }

@@ -94,7 +94,7 @@
                 >
                   &#9998;
                 </button>
-                <span :title="skillLabelText(skill.id, skill)"><span class="rde-skill-id-tag">&lt;{{ skill.id }}&gt;</span> {{ skill.name }}</span>
+                <span :title="skillEntryTitle(skill)"><span class="rde-skill-id-tag">&lt;{{ skill.id }}&gt;</span> {{ skill.label }}</span>
               </label>
             </div>
           </div>
@@ -160,7 +160,9 @@ import { updateJobSkills, updateEducationJobSkills, renameSkill, mergeSkill } fr
 import { hasServer } from '@/modules/core/hasServer.mjs';
 import { ResumeJob, isEducationDerivedJob, educationKeyOf } from '@/modules/data/ResumeJob.mjs';
 import { educationJobDisplayNameFromParts } from '@/modules/utils/educationJobDisplayName.mjs';
-import { jobTenureMonthsInclusive } from '@/modules/utils/dateUtils.mjs';
+import { jobCreditedMonths } from '@/modules/utils/jobMonths.mjs';
+import { skillExperienceBySkill } from '@/modules/utils/skillCardIdentity.mjs';
+import { skillRowDisplayLabel } from '../skillJobsMatrixLabels.mjs';
 import { getSelectedSkillIdsForJob, filterDescriptionBracketsToSkillSelection } from '../jobSkillsSelection.mjs';
 import { filterSkillsBySearchQuery } from '@/modules/utils/skillSearch.mjs';
 import { skillRenamed, skillMerged, jobSkills as jobSkillsPayload } from '../savedPayload.mjs';
@@ -290,9 +292,17 @@ function jobLabel(job, i) {
   return parts.length ? parts.join(' -- ') : `Job ${i + 1}`;
 }
 
+/** Every skill's linked-job count and month total over all jobs, as the Skill jobs tab shows them. */
+const skillExperience = computed(() => skillExperienceBySkill(jobs.value, skills.value));
+
 const sortedSkills = computed(() => {
+  const experience = skillExperience.value;
   return Object.entries(skills.value)
-    .map(([id, s]) => ({ id, name: (s && s.name) || id }))
+    .map(([id, s]) => {
+      const name = (s && s.name) || id;
+      const { jobCount = 0, monthsTotal = 0 } = experience.get(id) ?? {};
+      return { id, name, jobCount, monthsTotal, label: skillRowDisplayLabel(name, jobCount, monthsTotal) };
+    })
     .sort((a, b) => a.name.localeCompare(b.name));
 });
 
@@ -305,6 +315,14 @@ watch(
   () => resetSkillLetterCycle(),
   { deep: true }
 );
+
+/** Hover text for one entry: what the number after the name is. */
+function skillEntryTitle(skill) {
+  const base = skillLabelText(skill.id, skill);
+  if (!skill.jobCount) return `${base}: not linked to any job`;
+  const jobsText = skill.jobCount === 1 ? '1 job' : `${skill.jobCount} jobs`;
+  return `${base}: ${skill.monthsTotal} months across ${jobsText}`;
+}
 
 function escapeAttrId(id) {
   const s = String(id);
@@ -619,7 +637,7 @@ function patchJobRowLocal(jobIndex, skillIDs, descriptionIfWork) {
     plain.skillIDs = [...skillIDs];
     if (descriptionIfWork !== undefined) plain.Description = descriptionIfWork;
     const patched = ResumeJob.fromPlainObject(plain);
-    patched.durationMonths = jobTenureMonthsInclusive(patched.start, patched.end);
+    patched.durationMonths = jobCreditedMonths(patched);
     return patched;
   });
   jobs.value = list;

@@ -13,6 +13,7 @@
 import { reportError } from './errorReporting.mjs'
 import { userDefinedSkillUrl } from './skillUrlCatalog.mjs'
 import { canonicalSkillKey } from './skillLabel.mjs'
+import { skillMonthsOnJob, totalSkillMonths } from './jobMonths.mjs'
 import { getSelectedSkillIdsForJob } from '../resume-details-editor/jobSkillsSelection.mjs'
 import { jobColumnHeaderText, skillRowDisplayLabel } from '../resume-details-editor/skillJobsMatrixLabels.mjs'
 import { isEducationDerivedJob } from '../data/ResumeJob.mjs'
@@ -94,10 +95,23 @@ function skillJobsExperience(skillId, jobSets) {
     for (const { job, skillIds } of jobSets) {
         if (!skillIds.has(skillId)) continue
         jobCount += 1
-        const n = job?.durationMonths
-        if (typeof n === 'number' && Number.isFinite(n) && n > 0) monthsTotal += n
+        monthsTotal += skillMonthsOnJob(job, skillId)
     }
     return { jobCount, monthsTotal }
+}
+
+/**
+ * Jobs linked to each skill and the skill's month total, for every skill at once.
+ * Shared by the Job skills and Skill jobs tabs so both show the same number.
+ * @param {Array<object>|null|undefined} jobs
+ * @param {Record<string, unknown>} skillsData
+ * @returns {Map<string, { jobCount: number, monthsTotal: number }>}
+ */
+export function skillExperienceBySkill(jobs, skillsData) {
+    const jobSets = jobSkillSets(jobs, skillsData)
+    const out = new Map()
+    for (const id of Object.keys(skillsData || {})) out.set(id, skillJobsExperience(id, jobSets))
+    return out
 }
 
 /**
@@ -217,15 +231,11 @@ export function filterSearchOptionsByQuery(options, query) {
  * short per job and can ceiling to a smaller year count.
  *
  * @param {Array<{ durationMonths?: number|null }>|null|undefined} jobs
+ * @param {string} [skillKey] the skill the years are for; a job may record fewer months for it
  * @returns {number}
  */
-export function totalYearsFromDurationMonths(jobs) {
-    if (!Array.isArray(jobs)) return 0
-    let totalMonths = 0
-    for (const job of jobs) {
-        const n = job?.durationMonths
-        if (typeof n === 'number' && Number.isFinite(n) && n > 0) totalMonths += n
-    }
+export function totalYearsFromDurationMonths(jobs, skillKey) {
+    const totalMonths = totalSkillMonths(jobs, skillKey)
     return totalMonths > 0 ? Math.ceil(totalMonths / 12) : 0
 }
 
@@ -237,7 +247,7 @@ export function totalYearsFromDurationMonths(jobs) {
  * @param {Array<{ durationMonths?: number|null }>|null|undefined} jobs
  * @returns {number}
  */
-export function resumeSkillYearsMatchingScene(sceneEl, jobs) {
+export function resumeSkillYearsMatchingScene(sceneEl, jobs, skillKey) {
     if (sceneEl?.hasAttribute?.('data-total-years-experience')) {
         const raw = String(sceneEl.getAttribute('data-total-years-experience') ?? '').trim()
         if (/^\d+$/.test(raw)) return parseInt(raw, 10)
@@ -247,7 +257,7 @@ export function resumeSkillYearsMatchingScene(sceneEl, jobs) {
             'Computing years from job durationMonths (same formula as the scene card)'
         )
     }
-    return totalYearsFromDurationMonths(jobs)
+    return totalYearsFromDurationMonths(jobs, skillKey)
 }
 
 /**
