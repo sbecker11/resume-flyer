@@ -63,6 +63,10 @@ Features differ when the app runs with backend APIs (local dev) versus static ho
 | `colorPalette` catalog refresh       | ✅ API manifest fallback and local backend paths available | ✅ Uses S3/static paths only (no local backend fallback)                          |
 | `resizeHandle` persistence           | ✅ Persists to server-backed app state (`/api/state`)      | ✅ Persists in static-mode local state behavior (no backend calls)                |
 
+### Shawn's résumé: synced from the master, not parsed
+
+`parsed_resumes/shawn-becker-full-resume-indexed/` is **not** produced by uploading and parsing. `npm run sync:master -- --write` rebuilds it from the indexed master résumé and the evidence catalog in `~/workspace-spexture` (settings: `config/master-sync.json`). While it is synced, the app refuses in-app edits and re-parsing of what the sync owns (`modules/server/masterLock.mjs`). To change a job, edit `~/workspace-spexture/jobs_skills_map.yaml`, regenerate the master there, then run the sync here. The full map of sources and derived files is in `~/workspace-spexture/CLAUDE.md` → **Résumé file lineage**. Push only from HomeOffice.
+
 ### Parsed resume storage contract
 
 Parsed resume datasets are persisted under `parsed_resumes/`.
