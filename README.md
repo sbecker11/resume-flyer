@@ -67,6 +67,14 @@ Features differ when the app runs with backend APIs (local dev) versus static ho
 
 `parsed_resumes/shawn-becker-full-resume-indexed/` is **not** produced by uploading and parsing. `npm run sync:master -- --write` rebuilds it from the indexed master résumé and the evidence catalog in `~/workspace-spexture` (settings: `config/master-sync.json`). While it is synced, the app refuses in-app edits and re-parsing of what the sync owns (`modules/server/masterLock.mjs`). To change a job, edit `~/workspace-spexture/jobs_skills_map.yaml`, regenerate the master there, then run the sync here. The full map of sources and derived files is in `~/workspace-spexture/CLAUDE.md` → **Résumé file lineage**. Push only from HomeOffice.
 
+### Pushing and branch rules
+
+- **Default branch is `master`** (there is no `main`).
+- **Push from HomeOffice only.** Other machines pull; their clones have a local push block (a `NO-PUSH…` push address and a `pre-push` hook). A GitHub ruleset cannot enforce this, because every machine pushes as the same account.
+- **GitHub ruleset `resume-flyer-ruleset`** (all branches): no branch deletion, no force push, linear history required. Merge by rebase or fast-forward, not with a merge commit.
+- **Do not add "Restrict updates" or "Restrict creations"** to that ruleset with an empty bypass list. That froze every push from 2026-12-17 to 2026-12-22. A push refused with `GH013 … Cannot update this protected ref` is a ruleset; read it with `gh api repos/sbecker11/resume-flyer/rulesets`.
+- **Work done on another machine** (for example a `sync:master` run): commit there, export with `git format-patch -1 --binary`, copy the patch to HomeOffice, then `git pull`, `git am <patch>` and `git push` here.
+
 ### Parsed resume storage contract
 
 Parsed resume datasets are persisted under `parsed_resumes/`.
