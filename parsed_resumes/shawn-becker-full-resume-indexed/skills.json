@@ -17,8 +17,8 @@
       7,
       8,
       9,
-      14,
-      19
+      15,
+      20
     ]
   },
   "devops": {
@@ -32,8 +32,8 @@
     "jobIDs": [
       6,
       7,
-      11,
-      12
+      12,
+      13
     ]
   },
   "mlops": {
@@ -81,7 +81,7 @@
     ],
     "jobIDs": [
       0,
-      17
+      18
     ]
   },
   "react": {
@@ -109,7 +109,7 @@
     ],
     "jobIDs": [
       1,
-      19
+      20
     ]
   },
   "ciede2000": {
@@ -425,7 +425,8 @@
       7,
       8,
       9,
-      10
+      10,
+      11
     ]
   },
   "rest-api": {
@@ -443,10 +444,10 @@
       6,
       7,
       9,
-      10,
-      13,
-      18,
-      19
+      11,
+      14,
+      19,
+      20
     ]
   },
   "jira": {
@@ -458,14 +459,14 @@
       "devops"
     ],
     "jobIDs": [
-      10,
       11,
       12,
       13,
       14,
       15,
       16,
-      17
+      17,
+      18
     ]
   },
   "agile": {
@@ -477,12 +478,12 @@
     ],
     "jobIDs": [
       8,
-      10,
       11,
       12,
-      14,
-      16,
-      17
+      13,
+      15,
+      17,
+      18
     ]
   },
   "dbt": {
@@ -494,7 +495,7 @@
       "data-science"
     ],
     "jobIDs": [
-      11
+      12
     ]
   },
   "aws-glue": {
@@ -506,7 +507,7 @@
       "data-science"
     ],
     "jobIDs": [
-      11
+      12
     ]
   },
   "glue-crawler": {
@@ -518,7 +519,7 @@
       "data-science"
     ],
     "jobIDs": [
-      11
+      12
     ]
   },
   "codecommit": {
@@ -530,7 +531,7 @@
       "cloud"
     ],
     "jobIDs": [
-      11
+      12
     ]
   },
   "codebuild": {
@@ -542,7 +543,7 @@
       "cloud"
     ],
     "jobIDs": [
-      11
+      12
     ]
   },
   "codepipeline": {
@@ -554,7 +555,7 @@
       "cloud"
     ],
     "jobIDs": [
-      11
+      12
     ]
   },
   "codedeploy": {
@@ -566,7 +567,7 @@
       "cloud"
     ],
     "jobIDs": [
-      11
+      12
     ]
   },
   "cyberark-pam": {
@@ -578,7 +579,7 @@
       "devops"
     ],
     "jobIDs": [
-      12
+      13
     ]
   },
   "kafka": {
@@ -590,7 +591,7 @@
       "tool"
     ],
     "jobIDs": [
-      12
+      13
     ]
   },
   "airflow": {
@@ -602,8 +603,8 @@
       "data-science"
     ],
     "jobIDs": [
-      12,
-      13
+      13,
+      14
     ]
   },
   "xray": {
@@ -615,7 +616,7 @@
       "tool"
     ],
     "jobIDs": [
-      12
+      13
     ]
   },
   "ci-cd": {
@@ -634,10 +635,10 @@
       6,
       7,
       9,
-      11,
       12,
-      16,
-      17
+      13,
+      17,
+      18
     ]
   },
   "segment-cdp": {
@@ -649,7 +650,7 @@
       "data-science"
     ],
     "jobIDs": [
-      13
+      14
     ]
   },
   "salesforce": {
@@ -660,7 +661,7 @@
       "tool"
     ],
     "jobIDs": [
-      13
+      14
     ]
   },
   "shopify": {
@@ -671,7 +672,7 @@
       "tool"
     ],
     "jobIDs": [
-      13
+      14
     ]
   },
   "google-ads": {
@@ -682,7 +683,7 @@
       "tool"
     ],
     "jobIDs": [
-      13
+      14
     ]
   },
   "youtube": {
@@ -693,7 +694,7 @@
       "tool"
     ],
     "jobIDs": [
-      13
+      14
     ]
   },
   "gcp": {
@@ -704,7 +705,7 @@
       "cloud"
     ],
     "jobIDs": [
-      13
+      14
     ]
   },
   "bigquery": {
@@ -716,7 +717,7 @@
       "cloud"
     ],
     "jobIDs": [
-      13
+      14
     ]
   },
   "fastapi": {
@@ -728,7 +729,7 @@
       "framework"
     ],
     "jobIDs": [
-      13
+      14
     ]
   },
   "tableau": {
@@ -740,8 +741,8 @@
       "data-science"
     ],
     "jobIDs": [
-      13,
-      17
+      14,
+      18
     ]
   },
   "pytorch": {
@@ -754,7 +755,7 @@
     ],
     "jobIDs": [
       6,
-      14
+      15
     ]
   },
   "cnn": {
@@ -766,7 +767,7 @@
       "methodology"
     ],
     "jobIDs": [
-      14
+      15
     ]
   },
   "sagemaker": {
@@ -778,7 +779,7 @@
       "data-science"
     ],
     "jobIDs": [
-      14
+      15
     ]
   },
   "looker": {
@@ -790,7 +791,7 @@
       "data-science"
     ],
     "jobIDs": [
-      14
+      15
     ]
   },
   "snowflake": {
@@ -803,7 +804,7 @@
     ],
     "jobIDs": [
       8,
-      14
+      15
     ]
   },
   "node-js": {
@@ -818,7 +819,7 @@
       1,
       2,
       3,
-      16
+      17
     ]
   },
   "vuetify": {
@@ -830,7 +831,7 @@
       "library"
     ],
     "jobIDs": [
-      16
+      17
     ]
   },
   "vuelidate": {
@@ -842,7 +843,7 @@
       "library"
     ],
     "jobIDs": [
-      16
+      17
     ]
   },
   "pyspark": {
@@ -854,7 +855,7 @@
       "data-science"
     ],
     "jobIDs": [
-      17
+      18
     ]
   },
   "aws-emr": {
@@ -866,7 +867,7 @@
       "data-science"
     ],
     "jobIDs": [
-      17
+      18
     ]
   },
   "kinesis": {
@@ -878,7 +879,7 @@
       "backend"
     ],
     "jobIDs": [
-      17
+      18
     ]
   },
   "rabbitmq": {
@@ -890,7 +891,7 @@
       "tool"
     ],
     "jobIDs": [
-      17
+      18
     ]
   },
   "parquet": {
@@ -902,7 +903,7 @@
       "data-science"
     ],
     "jobIDs": [
-      17
+      18
     ]
   },
   "redshift": {
@@ -914,7 +915,7 @@
       "cloud"
     ],
     "jobIDs": [
-      17
+      18
     ]
   },
   "flyway": {
@@ -927,7 +928,7 @@
     ],
     "jobIDs": [
       7,
-      17
+      18
     ]
   },
   "scrum": {
@@ -938,7 +939,7 @@
       "methodology"
     ],
     "jobIDs": [
-      17
+      18
     ]
   },
   "java": {
@@ -951,11 +952,11 @@
     "jobIDs": [
       6,
       7,
-      18,
       19,
       20,
-      22,
-      25
+      21,
+      23,
+      26
     ]
   },
   "jsp": {
@@ -967,10 +968,10 @@
       "backend"
     ],
     "jobIDs": [
-      18,
-      20,
-      22,
-      25
+      19,
+      21,
+      23,
+      26
     ]
   },
   "spring": {
@@ -982,8 +983,8 @@
       "framework"
     ],
     "jobIDs": [
-      18,
-      19
+      19,
+      20
     ]
   },
   "dynamodb": {
@@ -995,8 +996,9 @@
       "cloud"
     ],
     "jobIDs": [
-      19,
-      20
+      10,
+      20,
+      21
     ]
   },
   "nlp": {
@@ -1008,7 +1010,7 @@
       "methodology"
     ],
     "jobIDs": [
-      19
+      20
     ]
   },
   "filemaker": {
@@ -1020,7 +1022,7 @@
       "tool"
     ],
     "jobIDs": [
-      22
+      23
     ]
   },
   "sql-anywhere": {
@@ -1031,7 +1033,7 @@
       "database"
     ],
     "jobIDs": [
-      23
+      24
     ]
   },
   "nservicebus": {
@@ -1043,7 +1045,7 @@
       "library"
     ],
     "jobIDs": [
-      23
+      24
     ]
   },
   "ms-mobile-5": {
@@ -1054,7 +1056,7 @@
       "tool"
     ],
     "jobIDs": [
-      23
+      24
     ]
   },
   "windows-nt": {
@@ -1065,7 +1067,7 @@
       "tool"
     ],
     "jobIDs": [
-      24
+      25
     ]
   },
   "db-design-tools": {
@@ -1077,7 +1079,7 @@
       "database"
     ],
     "jobIDs": [
-      24
+      25
     ]
   },
   "oracle": {
@@ -1088,7 +1090,7 @@
       "database"
     ],
     "jobIDs": [
-      25
+      26
     ]
   },
   "genai": {
@@ -1142,8 +1144,8 @@
       "methodology"
     ],
     "jobIDs": [
-      17,
-      19
+      18,
+      20
     ]
   },
   "docker": {
@@ -1247,10 +1249,11 @@
     "name": "AWS CloudWatch",
     "jobIDs": [
       7,
-      11,
-      13,
-      17,
-      25
+      10,
+      12,
+      14,
+      18,
+      26
     ],
     "categoryIDs": [
       "devops",
@@ -1328,7 +1331,7 @@
       3,
       5,
       9,
-      16
+      17
     ]
   },
   "OpenAI API": {
@@ -1341,7 +1344,7 @@
     "name": "Vue",
     "jobIDs": [
       2,
-      16
+      17
     ],
     "categoryIDs": [
       "frontend",
@@ -1354,8 +1357,9 @@
     "jobIDs": [
       1,
       7,
-      17,
-      19
+      10,
+      18,
+      20
     ],
     "categoryIDs": [
       "tool",
@@ -1365,27 +1369,27 @@
   "Computer Graphics": {
     "name": "Computer Graphics",
     "jobIDs": [
-      26,
-      27
+      27,
+      28
     ]
   },
   "Lens Distortion Estimation": {
     "name": "Lens Distortion Estimation",
     "jobIDs": [
-      26
+      27
     ]
   },
   "Gradient Descent": {
     "name": "Gradient Descent",
     "jobIDs": [
-      26
+      27
     ]
   },
   "Computer Vision": {
     "name": "Computer Vision",
     "jobIDs": [
-      26,
-      27
+      27,
+      28
     ]
   },
   "PSI drift monitoring": {
@@ -1423,7 +1427,7 @@
   "C++": {
     "name": "C++",
     "jobIDs": [
-      21
+      22
     ],
     "url": "https://isocpp.org/",
     "categoryIDs": [
@@ -1453,13 +1457,13 @@
     "name": "Spexture Client Engagement",
     "url": "https://spexture.com",
     "jobIDs": [
-      10,
       11,
       12,
       13,
       14,
       15,
-      16
+      16,
+      17
     ],
     "categoryIDs": [
       "methodology"
@@ -1475,7 +1479,7 @@
       3,
       5,
       9,
-      16
+      17
     ],
     "categoryIDs": [
       "frontend"
@@ -1491,7 +1495,7 @@
       3,
       5,
       9,
-      16
+      17
     ],
     "categoryIDs": [
       "frontend"
@@ -1500,13 +1504,13 @@
   "AutoCAD": {
     "name": "AutoCAD",
     "jobIDs": [
-      28
+      29
     ]
   },
   "CATIA": {
     "name": "CATIA",
     "jobIDs": [
-      28
+      29
     ],
     "url": "https://en.wikipedia.org/wiki/CATIA"
   },
@@ -1579,9 +1583,9 @@
       3,
       5,
       6,
-      15,
-      18,
-      20
+      16,
+      19,
+      21
     ]
   },
   "brand compliance": {
@@ -1667,7 +1671,8 @@
       6,
       7,
       9,
-      17
+      10,
+      18
     ]
   },
   "corrective RAG": {
@@ -1695,9 +1700,9 @@
     "categoryIDs": [],
     "jobIDs": [
       9,
-      11,
       12,
-      13
+      13,
+      14
     ]
   },
   "inbox classification": {
@@ -1742,7 +1747,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      10
+      11
     ]
   },
   "cloud deployment": {
@@ -1751,7 +1756,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      10
+      11
     ]
   },
   "Agile sprint": {
@@ -1760,13 +1765,13 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      10,
       11,
       12,
       13,
       14,
       15,
-      16
+      16,
+      17
     ]
   },
   "metadata lineage": {
@@ -1775,7 +1780,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      11
+      12
     ]
   },
   "schema evolution": {
@@ -1784,8 +1789,8 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      11,
-      17
+      12,
+      18
     ]
   },
   "mortgage finance": {
@@ -1794,7 +1799,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      11
+      12
     ]
   },
   "event streaming": {
@@ -1803,7 +1808,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      12
+      13
     ]
   },
   "test management": {
@@ -1812,7 +1817,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      12
+      13
     ]
   },
   "BI": {
@@ -1821,8 +1826,8 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      14,
-      17
+      15,
+      18
     ]
   },
   "data warehouse": {
@@ -1831,7 +1836,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      15
+      16
     ]
   },
   "Type-2 SCD": {
@@ -1840,7 +1845,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      15
+      16
     ]
   },
   "FSBO": {
@@ -1849,7 +1854,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      15
+      16
     ]
   },
   "property history": {
@@ -1858,7 +1863,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      15
+      16
     ]
   },
   "data model": {
@@ -1867,7 +1872,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      15
+      16
     ]
   },
   "PHP": {
@@ -1876,7 +1881,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      15
+      16
     ]
   },
   "Vue 2.6": {
@@ -1885,7 +1890,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      16
+      17
     ]
   },
   "Nuxt 2": {
@@ -1894,7 +1899,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      16
+      17
     ]
   },
   "Selenium": {
@@ -1903,7 +1908,8 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      16
+      16,
+      17
     ]
   },
   "Artifactory": {
@@ -1912,7 +1918,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      16
+      17
     ]
   },
   "artifact registry": {
@@ -1921,7 +1927,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      16
+      17
     ]
   },
   "module registry": {
@@ -1930,7 +1936,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      16
+      17
     ]
   },
   "stream ingestion": {
@@ -1939,7 +1945,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      17
+      18
     ]
   },
   "event pipeline": {
@@ -1948,7 +1954,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      17
+      18
     ]
   },
   "Lambda": {
@@ -1958,8 +1964,9 @@
     "categoryIDs": [],
     "jobIDs": [
       7,
-      17,
-      18
+      10,
+      18,
+      19
     ]
   },
   "date partition": {
@@ -1968,7 +1975,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      17
+      18
     ]
   },
   "OLAP": {
@@ -1977,7 +1984,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      17
+      18
     ]
   },
   "content curation": {
@@ -1986,7 +1993,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      19
+      20
     ]
   },
   "SimpleDB": {
@@ -1995,7 +2002,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      19
+      20
     ]
   },
   "content pipeline": {
@@ -2004,7 +2011,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      19
+      20
     ]
   },
   "vector embedding": {
@@ -2013,7 +2020,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      19
+      20
     ]
   },
   "recommendation system": {
@@ -2022,7 +2029,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      19
+      20
     ]
   },
   "network security monitoring": {
@@ -2031,7 +2038,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      21
+      22
     ]
   },
   "packet analysis": {
@@ -2040,7 +2047,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      21
+      22
     ]
   },
   "intrusion detection": {
@@ -2049,7 +2056,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      21
+      22
     ]
   },
   "enterprise system": {
@@ -2058,7 +2065,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      23
+      24
     ]
   },
   "ICD": {
@@ -2067,7 +2074,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      24
+      25
     ]
   },
   "CPT": {
@@ -2076,7 +2083,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      24
+      25
     ]
   },
   "workers-comp claim": {
@@ -2085,7 +2092,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      24
+      25
     ]
   },
   "network security": {
@@ -2094,7 +2101,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      24
+      25
     ]
   },
   "encryption": {
@@ -2103,7 +2110,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      24
+      25
     ]
   },
   "product ontology": {
@@ -2112,7 +2119,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      25
+      26
     ]
   },
   "product catalog": {
@@ -2121,7 +2128,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      25
+      26
     ]
   },
   "DSP": {
@@ -2130,7 +2137,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      26
+      27
     ]
   },
   "Computer Science": {
@@ -2139,7 +2146,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      27
+      28
     ]
   },
   "Medical Imaging": {
@@ -2148,7 +2155,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      27
+      28
     ]
   },
   "CAD": {
@@ -2157,7 +2164,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      28
+      29
     ]
   },
   "CAM": {
@@ -2166,7 +2173,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      28
+      29
     ]
   },
   "CAE": {
@@ -2175,7 +2182,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      28
+      29
     ]
   },
   "Athena": {
@@ -2193,7 +2200,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      16
+      17
     ]
   },
   "Vue Test Utils": {
@@ -2202,7 +2209,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      16
+      17
     ]
   },
   "Storybook": {
@@ -2211,7 +2218,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      16
+      17
     ]
   },
   "serverless": {
@@ -2220,7 +2227,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      18
+      19
     ]
   },
   "AWS": {
@@ -2232,11 +2239,11 @@
       1,
       6,
       7,
-      11,
-      14,
-      17,
+      12,
+      15,
       18,
-      19
+      19,
+      20
     ]
   },
   "Amazon Transcribe": {
@@ -2245,7 +2252,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      18
+      19
     ]
   },
   "two-way encryption": {
@@ -2254,7 +2261,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      20
+      21
     ]
   },
   "credit card": {
@@ -2263,7 +2270,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      20
+      21
     ]
   },
   "cash payment": {
@@ -2272,7 +2279,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      20
+      21
     ]
   },
   "cash bagging": {
@@ -2281,7 +2288,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      20
+      21
     ]
   },
   "music royalty": {
@@ -2290,7 +2297,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      22
+      23
     ]
   },
   "digital download": {
@@ -2299,7 +2306,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      22
+      23
     ]
   },
   "Git": {
@@ -2318,11 +2325,11 @@
       7,
       8,
       9,
-      11,
-      14,
-      16,
+      12,
+      15,
       17,
-      19
+      18,
+      20
     ]
   },
   "GitHub": {
@@ -2341,8 +2348,8 @@
       7,
       8,
       9,
-      14,
-      19
+      15,
+      20
     ]
   },
   "Apache Avro": {
@@ -2351,7 +2358,7 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      17
+      18
     ]
   },
   "mcp": {
@@ -2369,7 +2376,179 @@
     "img": "",
     "categoryIDs": [],
     "jobIDs": [
-      12
+      13
+    ]
+  },
+  "AWS SAM": {
+    "name": "AWS SAM",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      10
+    ]
+  },
+  "API Gateway": {
+    "name": "API Gateway",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      10
+    ]
+  },
+  "lifecycle rules": {
+    "name": "lifecycle rules",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      10
+    ]
+  },
+  "EventBridge": {
+    "name": "EventBridge",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      10
+    ]
+  },
+  "SQS": {
+    "name": "SQS",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      10
+    ]
+  },
+  "Step Functions": {
+    "name": "Step Functions",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      10
+    ]
+  },
+  "SNS": {
+    "name": "SNS",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      10
+    ]
+  },
+  "KMS": {
+    "name": "KMS",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      10
+    ]
+  },
+  "X-Ray": {
+    "name": "X-Ray",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      10
+    ]
+  },
+  "pytest": {
+    "name": "pytest",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      10
+    ]
+  },
+  "GitHub Actions": {
+    "name": "GitHub Actions",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      10
+    ]
+  },
+  "DataDog": {
+    "name": "DataDog",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      12,
+      14
+    ]
+  },
+  "ETL": {
+    "name": "ETL",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      18
+    ]
+  },
+  "FHIR": {
+    "name": "FHIR",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      18
+    ]
+  },
+  "ERP": {
+    "name": "ERP",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      24
+    ]
+  },
+  "EDI": {
+    "name": "EDI",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      25
+    ]
+  },
+  "X12 837": {
+    "name": "X12 837",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      25
+    ]
+  },
+  "X12 835": {
+    "name": "X12 835",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      25
+    ]
+  },
+  "Excel": {
+    "name": "Excel",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      25
     ]
   }
 }
