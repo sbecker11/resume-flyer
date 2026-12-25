@@ -44,11 +44,21 @@ describe('projection', () => {
 });
 
 describe('chooseBizSpreads', () => {
-    it('puts jobs of the same period side by side when they fit', () => {
+    it('sets jobs of the same period apart, without sending them to the edges', () => {
         const cards = [0, 1, 2].map(() => ({ top: 100, height: 400, width: 200 }));
-        const xs = chooseBizSpreads(cards, 900, seeded()).map((s) => restCenterX(s, 200, 900)).sort((a, b) => a - b);
-        expect(xs[1] - xs[0]).toBeGreaterThan(190);
-        expect(xs[2] - xs[1]).toBeGreaterThan(190);
+        const spreads = chooseBizSpreads(cards, 900, seeded());
+        expect(Math.max(...spreads.map(Math.abs))).toBeLessThanOrEqual(0.7);
+        const xs = spreads.map((s) => restCenterX(s, 200, 900)).sort((a, b) => a - b);
+        expect(xs[1] - xs[0]).toBeGreaterThan(100);
+        expect(xs[2] - xs[1]).toBeGreaterThan(100);
+    });
+
+    it('keeps jobs with nothing beside them near the center, but not all at it', () => {
+        const cards = Array.from({ length: 30 }, (_, i) => ({ top: i * 500, height: 300, width: 200 }));
+        const spreads = chooseBizSpreads(cards, 900, seeded(5));
+        expect(Math.max(...spreads.map(Math.abs))).toBeLessThan(0.45);
+        expect(spreads.some((s) => s < -0.1)).toBe(true);
+        expect(spreads.some((s) => s > 0.1)).toBe(true);
     });
 });
 

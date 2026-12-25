@@ -20,6 +20,13 @@ const RULER_MIN_SCENE_WIDTH = 600;
 const BIZ_HEADER_HEIGHT = 110;
 const HEADER_OVERLAP_WEIGHT = 4;
 
+/** Biz cards gather around the center: each one's preferred place is random within this spread. */
+const BIZ_HOME_SPREAD = 0.4;
+/** Overlap cost (see bizOverlapCost) that a biz card accepts to stay 1px closer to its preferred place. */
+const BIZ_HOME_PULL = 600;
+/** Furthest a biz card may go from the center. The edges are for skill cards. */
+const BIZ_MAX_SPREAD = 0.7;
+
 const BIZ_CANDIDATES = 25;
 const BIZ_PASSES = 4;
 const SKILL_CANDIDATES = 40;
@@ -71,20 +78,24 @@ function bizOverlapCost(a, ax, b, bx) {
 }
 
 /**
- * Spread for each biz card: jobs that overlap in time go side by side as far as the width allows.
+ * Spread for each biz card: near the center, and further out only as far as it takes to keep
+ * jobs that overlap in time readable next to each other.
  * @param {Array<{ top: number, height: number, width: number }>} cards
  * @param {number} sceneWidth
  * @returns {number[]}
  */
 export function chooseBizSpreads(cards, sceneWidth, random = Math.random) {
+    // Two random numbers averaged: places close to the center are the most common.
+    const homes = cards.map((card) =>
+        restCenterX((random() + random() - 1) * BIZ_HOME_SPREAD, card.width, sceneWidth));
     const spreads = [];
     for (let pass = 0; pass < BIZ_PASSES; pass++) {
         cards.forEach((card, i) => {
             let best = null;
             for (let c = 0; c < BIZ_CANDIDATES; c++) {
-                const spread = -1 + (2 * (c + random())) / BIZ_CANDIDATES;
+                const spread = BIZ_MAX_SPREAD * (-1 + (2 * (c + random())) / BIZ_CANDIDATES);
                 const x = restCenterX(spread, card.width, sceneWidth);
-                let cost = random(); // breaks ties, so cards with nothing beside them land anywhere
+                let cost = BIZ_HOME_PULL * Math.abs(x - homes[i]);
                 cards.forEach((other, j) => {
                     if (j === i || spreads[j] === undefined) return;
                     cost += bizOverlapCost(card, x, other, restCenterX(spreads[j], other.width, sceneWidth));
