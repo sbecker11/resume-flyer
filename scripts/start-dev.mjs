@@ -9,7 +9,7 @@ import { spawn } from 'child_process';
 import net from 'net';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { assertEnvUnlocked, importDotenv } from './devStartup.mjs';
+import { assertEnvUnlocked, importDotenv, waitForBackend } from './devStartup.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -53,20 +53,6 @@ async function findAvailablePort(from, maxTries = 20) {
     return null;
 }
 
-function waitForUrl(url, maxAttempts = 30) {
-    return new Promise((resolve) => {
-        let attempts = 0;
-        const tryFetch = () => {
-            fetch(url).then(() => resolve(true)).catch(() => {
-                attempts++;
-                if (attempts >= maxAttempts) return resolve(false);
-                setTimeout(tryFetch, 200);
-            });
-        };
-        tryFetch();
-    });
-}
-
 async function main() {
     const preferredBackend = parseInt(process.env.EXPRESS_PORT, 10) || DEFAULT_EXPRESS_PORT;
     const preferredFrontend = parseInt(process.env.VITE_DEV_PORT, 10) || DEFAULT_VITE_DEV_PORT;
@@ -95,8 +81,13 @@ async function main() {
         process.exit(1);
     });
 
-    const ok = await waitForUrl(`http://127.0.0.1:${backendPort}/api/palette-catalog`);
-    if (!ok) {
+    const backend = await waitForBackend(serverProc, `http://127.0.0.1:${backendPort}/api/palette-catalog`);
+    if (backend.status === 'exited') {
+        const how = backend.signal ? `was stopped by ${backend.signal}` : `exited with code ${backend.code}`;
+        console.error(`The backend ${how} before it was ready, so Vite was not started. See the server's message above.`);
+        process.exit(backend.code || 1);
+    }
+    if (backend.status === 'timeout') {
         console.warn('Backend may not be ready yet; starting Vite anyway.');
     }
 

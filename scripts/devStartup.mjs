@@ -21,3 +21,39 @@ export async function importDotenv() {
         throw new Error('Dependencies are not installed. Run `npm install` first.', { cause: err });
     }
 }
+
+/**
+ * Wait until the backend answers, exits, or runs out of attempts.
+ * @param {import('child_process').ChildProcess} proc
+ * @param {string} url
+ * @returns {Promise<{status: 'ready'|'timeout'} | {status: 'exited', code: number|null, signal: string|null}>}
+ */
+export function waitForBackend(proc, url, { maxAttempts = 30, intervalMs = 200, fetchFn = fetch } = {}) {
+    return new Promise((resolve) => {
+        let settled = false;
+        const settle = (result) => {
+            settled = true;
+            proc.off('exit', onExit);
+            resolve(result);
+        };
+        const onExit = (code, signal) => settle({ status: 'exited', code, signal });
+        if (proc.exitCode != null || proc.signalCode != null) {
+            onExit(proc.exitCode, proc.signalCode);
+            return;
+        }
+        proc.once('exit', onExit);
+
+        const attempt = (left) => {
+            if (settled) return;
+            fetchFn(url).then(
+                () => { if (!settled) settle({ status: 'ready' }); },
+                () => {
+                    if (settled) return;
+                    if (left <= 1) settle({ status: 'timeout' });
+                    else setTimeout(attempt, intervalMs, left - 1);
+                },
+            );
+        };
+        attempt(maxAttempts);
+    });
+}
