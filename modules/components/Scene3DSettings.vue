@@ -213,12 +213,12 @@ const FOCAL_MODE_OPTIONS = [
   },
   {
     value: FOCALPOINT_MODES.FOLLOWING,
-    tooltip: 'focal point eases to mouse\n→ smooth motion parallax',
+    tooltip: 'focal point eases to mouse or finger\n→ smooth motion parallax',
     icon: 'following',
   },
   {
     value: FOCALPOINT_MODES.DRAGGING,
-    tooltip: 'mouse drags focal point\n→ fast motion parallax',
+    tooltip: 'mouse or finger drags focal point\n→ fast motion parallax',
     icon: 'dragging',
   },
 ]

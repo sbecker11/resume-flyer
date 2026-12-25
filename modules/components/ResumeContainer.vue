@@ -1540,6 +1540,7 @@ async function openSkillUrlEditPrompt(skillSlug) {
         <!-- Resume Details Editor Modal (Meta, Other sections, Skills tabs) -->
         <ResumeDetailsEditor
             :resume-id="currentResumeId"
+            :resume-name="currentResumeDisplay"
             :is-open="isDetailsEditorOpen"
             :initial-tab="detailsEditorInitialTab"
             :initial-job-index="detailsEditorInitialJobIndex"

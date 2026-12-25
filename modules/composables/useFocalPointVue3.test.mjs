@@ -148,6 +148,47 @@ describe('useFocalPoint', () => {
         expect(fp.position.value).toEqual({ x: 500, y: 100 });
     });
 
+    it('touch: a finger moving over the scene moves the focal point; one outside it does not', async () => {
+        const fp = mountFocalPoint();
+        fp.setFocalPointElement(document.createElement('div'));
+        store.focalPoint.mode = FOCALPOINT_MODES.DRAGGING;
+        await settle();
+        const touch = (type, target, x, y) => {
+            const event = new Event(type, { bubbles: true });
+            event.touches = [{ clientX: x, clientY: y }];
+            target.dispatchEvent(event);
+        };
+        touch('touchstart', scene, 200, 150);
+        expect(fp.position.value).toEqual({ x: 200, y: 150 });
+        touch('touchmove', scene, 320, 260);
+        expect(fp.position.value).toEqual({ x: 320, y: 260 });
+        touch('touchmove', document.body, 500, 400);
+        expect(fp.position.value).toEqual({ x: 320, y: 260 });
+
+        store.focalPoint.mode = FOCALPOINT_MODES.FOLLOWING;
+        await settle();
+        touch('touchmove', scene, 420, 360);
+        flushFrames(2);
+        expect(fp.position.value.x).toBeGreaterThan(320);
+        expect(fp.position.value.x).toBeLessThan(420);
+        flushFrames();
+        expect(fp.position.value).toEqual({ x: 420, y: 360 });
+    });
+
+    it('returns to the bulls-eye when a layout change leaves it outside the scene', async () => {
+        const fp = mountFocalPoint();
+        fp.setFocalPointElement(document.createElement('div'));
+        store.focalPoint.mode = FOCALPOINT_MODES.DRAGGING;
+        await settle();
+        const moved = () => window.dispatchEvent(new CustomEvent('bulls-eye-moved', { detail: { position: { x: 180, y: 190 } } }));
+        fp.setPosition(300, 300);
+        moved();
+        expect(fp.position.value).toEqual({ x: 300, y: 300 });
+        setRect(scene, { left: 0, top: 0, width: 360, height: 280 });
+        moved();
+        expect(fp.position.value).toEqual({ x: 180, y: 190 });
+    });
+
     it('LOCKED: follows bulls-eye-moved events with the snappier easing', async () => {
         const fp = mountFocalPoint();
         store.focalPoint.mode = FOCALPOINT_MODES.LOCKED;

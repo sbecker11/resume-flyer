@@ -21,8 +21,6 @@ import {
   MEAN_CARD_HEIGHT,
   MAX_CARD_POSITION_OFFSET,
   CARD_BORDER_WIDTH,
-  SKILL_REPOSITION_MIN_DISTANCE,
-  SKILL_PLACEMENT_X_STDDEV
 } from '@/modules/core/cardConstants.mjs'
 import { useCardRegistry } from '@/modules/composables/useCardRegistry.mjs'
 import { injectGlobalElementRegistry } from '@/modules/composables/useGlobalElementRegistry.mjs'
@@ -57,6 +55,7 @@ import {
     hideAllSceneCardClones,
     assertSceneCloneVisible,
 } from '@/modules/utils/sceneCardClone.mjs'
+import { SPREAD_ATTR, chooseBizSpreads, chooseSkillSpot } from '@/modules/scene/cardSpread.mjs'
 import { displayJobHeading } from '@/modules/utils/outlineIndex.mjs'
 function getRuntimeBase() {
     const envBase = (import.meta?.env?.BASE_URL || '/')
@@ -317,9 +316,11 @@ export function useCardsController() {
             console.debug('[CardsController] business cards created:', cards.length)
 
             // Offset cards that share the same period (same start + end dates).
-            // Groups of N get a symmetric horizontal spread and a downward vertical cascade
-            // so concurrent jobs are visually distinct without drifting far from their date line.
+            // Groups of N get a downward vertical cascade; then every card gets its place across
+            // the scene, with jobs that overlap in time side by side where the width allows.
             applyConcurrentJobOffsets(jobs, cards)
+            const sceneWidth = sceneWidthOf(scenePlaneEl)
+            const placedBizCards = spreadBizCards(cards, sceneWidth)
 
             bizCardDivs.value = cards
             const allDivs = window.resumeFlyer?.allDivs
@@ -375,14 +376,20 @@ export function useCardsController() {
                     if (referencingBizCardIds.length === 0) continue
                     const skillCard = createSkillCardDiv(skillName, scenePlaneEl, referencingBizCardIds, referencingJobIndices, jobs)
                     if (!skillCard) continue
-                    const skillMinDistance = appState.value?.['system-constants']?.cards?.skillMinDistance ?? SKILL_REPOSITION_MIN_DISTANCE
                     const totalYearsForCard = skillCard.hasAttribute('data-total-years-experience')
                         ? parseInt(skillCard.getAttribute('data-total-years-experience'), 10) : 0
                     const thisCardHeight = estimateSkillCardHeight(referencingBizCardIds.length, totalYearsForCard)
-                    const { left, top } = placeOneSkillCard(placementParams, placedCenters, skillCardWidth, thisCardHeight, skillMinDistance, skillCardsCreated.length, skillCard.id)
-                    skillCard.style.left = `${left}px`
-                    skillCard.style.top = `${Math.max(0, top)}px`
-                    placedCenters.push({ cx: left + skillCardWidth / 2, cy: top + thisCardHeight / 2 })
+                    const spot = chooseSkillSpot({
+                        placed: placedCenters,
+                        bizCards: placedBizCards,
+                        width: skillCardWidth,
+                        height: thisCardHeight,
+                        sceneWidth,
+                        ...placementParams,
+                    })
+                    setCardSpread(skillCard, spot.spread, skillCardWidth)
+                    skillCard.style.top = `${Math.max(0, spot.y - thisCardHeight / 2)}px`
+                    placedCenters.push(spot)
                     scenePlaneEl.appendChild(skillCard)
                     try {
                         await applyPaletteToElement(skillCard)
@@ -496,7 +503,6 @@ export function useCardsController() {
 
     /**
      * For each group of cards sharing the same start+end period, apply:
-     *   - Symmetric horizontal spread: cards fan out left/right of their natural X
      *   - Downward vertical cascade: each card in the group steps down by Y_STEP px
      * Groups of 1 are untouched.
      */
@@ -523,7 +529,6 @@ export function useCardsController() {
     }
 
     function applyConcurrentJobOffsets(jobs, cards) {
-        const X_STEP = appState.value?.['system-constants']?.cards?.concurrentJobsOffsetX ?? 35
         const Y_STEP = appState.value?.['system-constants']?.cards?.concurrentJobsOffsetY ?? 22
 
         // Build a map: normalizedPeriod → array of card indices
@@ -542,20 +547,40 @@ export function useCardsController() {
         for (const indices of groups.values()) {
             if (indices.length < 2) continue
             const n = indices.length
-            // rank 0 … n-1; center offset so the group is symmetric
-            const halfSpan = (n - 1) / 2
             indices.forEach((cardIdx, rank) => {
                 const card = cards[cardIdx]
                 if (!card) return
-                const curLeft = parseFloat(card.style.left) || 0
                 const curTop  = parseFloat(card.style.top)  || 0
-                const xOffset = (rank - halfSpan) * X_STEP
                 const yOffset = rank * Y_STEP
-                card.style.left = `${curLeft + xOffset}px`
                 card.style.top  = `${curTop  + yOffset}px`
-                console.debug(`[CardsController] concurrent offset job ${cardIdx}: rank ${rank}/${n-1} → Δx=${xOffset.toFixed(0)} Δy=${yOffset}`)
+                console.debug(`[CardsController] concurrent offset job ${cardIdx}: rank ${rank}/${n-1} → Δy=${yOffset}`)
             })
         }
+    }
+
+    /** Width of the scene view, which the cards spread across. */
+    function sceneWidthOf(scenePlaneEl) {
+        const container = scenePlaneEl.closest('#scene-container')
+        return container?.clientWidth || scenePlaneEl.offsetWidth || 600
+    }
+
+    /** Give a card its fixed place across the scene. Its own left edge only centers it on that place. */
+    function setCardSpread(card, spread, cardWidth) {
+        card.setAttribute(SPREAD_ATTR, spread.toFixed(4))
+        card.style.left = `${-cardWidth / 2}px`
+    }
+
+    /** @returns {Array<{ top: number, height: number, width: number, spread: number }>} */
+    function spreadBizCards(cards, sceneWidth) {
+        const present = cards.filter(Boolean)
+        const boxes = present.map((card) => ({
+            top: parseFloat(card.style.top) || 0,
+            height: parseFloat(card.style.height) || MIN_BIZCARD_HEIGHT,
+            width: parseFloat(card.style.width) || BIZCARD_WIDTH,
+        }))
+        const spreads = chooseBizSpreads(boxes, sceneWidth)
+        present.forEach((card, i) => setCardSpread(card, spreads[i], boxes[i].width))
+        return boxes.map((box, i) => ({ ...box, spread: spreads[i] }))
     }
 
     /**
@@ -1074,7 +1099,7 @@ export function useCardsController() {
 
     /**
      * Create a single skill card div for a skill name (one card per skill, referenced by multiple biz cards).
-     * Position is set at creation by placeOneSkillCard (uniform Y over timeline span, X clustered at biz edges).
+     * Position is set at creation by chooseSkillSpot (spread over the timeline span and the scene width).
      * Only stores list of biz card element ids; titles are read from those elements via data-biz-card-title.
      * @param {string} skillName
      * @param {HTMLElement} scenePlane
@@ -1121,7 +1146,7 @@ export function useCardsController() {
 
         const width = MEAN_CARD_WIDTH + 2 * CARD_BORDER_WIDTH
         const minHeight = estimateSkillCardHeight(referencingBizCardIds.length, totalYears)
-        // Position set immediately below via placeOneSkillCard (Y uniformly over timeline span, X by cluster)
+        // Position set immediately below via chooseSkillSpot
         skillCard.style.position = 'absolute'
         skillCard.style.top = '0px'
         skillCard.style.left = '0px'
@@ -1223,104 +1248,24 @@ export function useCardsController() {
     const skillCardWidth = MEAN_CARD_WIDTH + 2 * CARD_BORDER_WIDTH
     const skillCardHeight = MEAN_CARD_HEIGHT + 2 * CARD_BORDER_WIDTH
 
-    /** Box-Muller: one sample from N(0,1). */
-    function normalSample() {
-        const u1 = Math.random()
-        const u2 = Math.random()
-        if (u1 <= 0) return 0
-        return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2)
-    }
-
-    /** Sample from N(mean, stddev), then clamp to [minVal, maxVal]. */
-    function clampedNormal(mean, stddev, minVal, maxVal) {
-        const x = mean + normalSample() * stddev
-        return Math.max(minVal, Math.min(maxVal, x))
-    }
-
-    /** Compute placement params from biz cards and scene (for skill card positioning at creation). */
+    /** Vertical range for skill card centers: the span of the biz cards. */
     function getSkillCardPlacementParams(scenePlaneEl, bizcards) {
         let minTop = Infinity, maxBottom = -Infinity
-        let sumLeft = 0, sumRight = 0
         bizcards.forEach((el) => {
             const top = parseFloat(el.style.top) || 0
             const height = parseFloat(el.style.height) || 0
-            const left = parseFloat(el.style.left) || 0
-            const w = parseFloat(el.style.width) || BIZCARD_WIDTH
             minTop = Math.min(minTop, top)
             maxBottom = Math.max(maxBottom, top + height)
-            sumLeft += left
-            sumRight += left + w
         })
-        const sceneWidth = scenePlaneEl.offsetWidth || (scenePlaneEl.parentElement && scenePlaneEl.parentElement.offsetWidth) || 600
-        const sceneHeight = scenePlaneEl.offsetHeight || (scenePlaneEl.parentElement && scenePlaneEl.parentElement.offsetHeight) || 800
-        const halfCardWidth = skillCardWidth / 2
         const halfCardHeight = skillCardHeight / 2
-        const avgLeftEdge = bizcards.length > 0 ? sumLeft / bizcards.length : sceneWidth * 0.25
-        const avgRightEdge = bizcards.length > 0 ? sumRight / bizcards.length : sceneWidth * 0.75
-        const meanLeftCenterX = avgLeftEdge + halfCardWidth
-        const meanRightCenterX = avgRightEdge - halfCardWidth
-        // Ensure range spans scene center (0) so skill cards can be placed on both sides.
-        let minCenterX = Math.min(avgLeftEdge, 0)
-        let maxCenterX = Math.max(avgRightEdge, 0)
-        // Ensure left cluster is left of center and right cluster is right of center.
-        const safeMeanLeft = meanLeftCenterX <= 0 ? meanLeftCenterX : minCenterX
-        const safeMeanRight = meanRightCenterX >= 0 ? meanRightCenterX : maxCenterX
         let minCenterY = minTop + halfCardHeight
         let maxCenterY = Math.max(minCenterY, maxBottom - halfCardHeight)
         if (maxCenterY <= minCenterY || !Number.isFinite(minCenterY) || !Number.isFinite(maxCenterY)) {
+            const sceneHeight = scenePlaneEl.offsetHeight || (scenePlaneEl.parentElement && scenePlaneEl.parentElement.offsetHeight) || 800
             minCenterY = halfCardHeight
             maxCenterY = Math.max(minCenterY, sceneHeight - halfCardHeight)
         }
-        return { minCenterY, maxCenterY, meanLeftCenterX: safeMeanLeft, meanRightCenterX: safeMeanRight, minCenterX, maxCenterX }
-    }
-
-    /**
-     * Place one skill card by trial-and-rejection with progressive distance relaxation.
-     * Tries full minDistance first, then relaxes in phases (75%→50%→25%→0%) so dense
-     * resumes with many skill cards never exhaust attempts.
-     * @returns {{ left: number, top: number }}
-     */
-    function placeOneSkillCard(params, placedCenters, cardWidth, cardHeight, minDistance, cardIndex, cardId) {
-        const halfCardWidth = cardWidth / 2
-        const halfCardHeight = cardHeight / 2
-        const { minCenterY, maxCenterY, meanLeftCenterX, meanRightCenterX, minCenterX, maxCenterX } = params
-
-        function samplePosition() {
-            const cy = minCenterY + Math.random() * (maxCenterY - minCenterY)
-            const useLeft = Math.random() < 0.5
-            const cx = clampedNormal(
-                useLeft ? meanLeftCenterX : meanRightCenterX,
-                SKILL_PLACEMENT_X_STDDEV,
-                minCenterX,
-                maxCenterX
-            )
-            return { cx, cy }
-        }
-
-        function isTooClose(cx, cy, threshold) {
-            for (const p of placedCenters) {
-                const dx = cx - p.cx
-                const dy = cy - p.cy
-                if (Math.sqrt(dx * dx + dy * dy) < threshold) return true
-            }
-            return false
-        }
-
-        // Progressive relaxation: 1000 attempts per phase, threshold shrinks each phase
-        const PHASE_ATTEMPTS = 1000
-        for (const scale of [1.0, 0.75, 0.5, 0.25]) {
-            const threshold = minDistance * scale
-            for (let i = 0; i < PHASE_ATTEMPTS; i++) {
-                const { cx, cy } = samplePosition()
-                if (!isTooClose(cx, cy, threshold)) {
-                    return { left: cx - halfCardWidth, top: cy - halfCardHeight }
-                }
-            }
-        }
-
-        // Final pass: accept any position (threshold = 0 always succeeds)
-        const { cx, cy } = samplePosition()
-        return { left: cx - halfCardWidth, top: cy - halfCardHeight }
+        return { minCenterY, maxCenterY }
     }
 
     /**

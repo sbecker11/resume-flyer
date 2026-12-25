@@ -135,6 +135,21 @@ describe('useParallaxEnhanced', () => {
         expect(near.style.top).toBe('45px');
     });
 
+    it('keeps a card with a spread inside the scene and follows the scene width', () => {
+        const { scene, cards, focal } = mountScene();
+        cards.near.setAttribute('data-spread', '1');
+        cards.near.style.width = '100px';
+        mounted = withSetup(() => useParallaxEnhanced());
+        // Far right: center 800 - 8 - 50. The focal point is left of center, which pushes right: no room.
+        expect(translateXOf(cards.near)).toBeCloseTo(742, 6);
+        setRect(focal, { left: 595, top: 295, width: 10, height: 10 });
+        window.dispatchEvent(new Event('focal-point-changed'));
+        expect(translateXOf(cards.near)).toBeLessThan(742);
+        setRect(scene, { left: 100, top: 0, width: 400, height: 600 });
+        window.dispatchEvent(new Event('focal-point-changed'));
+        expect(translateXOf(cards.near)).toBeLessThanOrEqual(342);
+    });
+
     it('projects Y from the bulls-eye and focal point, scaled by depth, same as X', () => {
         const { cards, focal } = mountScene();
         // Move the focal point 40px above the bulls-eye's Y (300) → dv = (300 - 260) * 0.9 = 36.

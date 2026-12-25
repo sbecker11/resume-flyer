@@ -663,6 +663,20 @@ describe('PATCH /api/resumes/:id/jobs/:jobIndex (fields)', () => {
     });
 });
 
+describe('PATCH /api/resumes/:id/education', () => {
+    it('keeps the stored skill links when the payload leaves them out', async () => {
+        await writeReactMergeScenario();
+        const { skillIDs, ...withoutSkills } = (await readJson('education.json')).phd;
+        const res = await request(app)
+            .patch(`/api/resumes/${RESUME_ID}/education`)
+            .send({ phd: { ...withoutSkills, institution: 'MIT Media Lab' } });
+        expect(res.status).toBe(200);
+        expect((await readJson('education.json')).phd).toMatchObject({ institution: 'MIT Media Lab', skillIDs });
+        await waitForBake();
+        await expectConsistent();
+    });
+});
+
 describe('PATCH /api/resumes/:id/education/:educationKey/skills', () => {
     it('updates the entry, canonicalizes ids, creates new skills, and indexes jobIDs after the work jobs', async () => {
         await writeReactMergeScenario();

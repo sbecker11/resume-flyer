@@ -158,8 +158,11 @@ describe('useCardsController', () => {
             expect(card.style.top).toMatch(/px$/);
             expect(Number.isFinite(parseFloat(card.getAttribute('data-sceneZ')))).toBe(true);
         }
-        // Concurrent jobs (same period) are fanned out rather than stacked.
-        expect(bizCards[0].style.left).not.toBe(bizCards[2].style.left);
+        // Each has its place across the scene; concurrent jobs (same period) do not share one.
+        for (const card of [...bizCards, ...skillCards]) {
+            expect(Math.abs(parseFloat(card.getAttribute('data-spread')))).toBeLessThanOrEqual(1);
+        }
+        expect(bizCards[0].getAttribute('data-spread')).not.toBe(bizCards[2].getAttribute('data-spread'));
         // Biz cards link to their skill cards.
         expect(bizCards[0].getAttribute('data-skill-card-ids')).toBe(skillCards.find((c) => c.getAttribute('data-skill-name') === 'vue').id);
 

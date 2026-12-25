@@ -138,7 +138,9 @@ function normalizeItem(entry, fallbackIndex = 0) {
     endYY,
     endMM,
     endDD,
-    description: entry?.description ?? ''
+    description: entry?.description ?? '',
+    /** The entry as stored: fields this form does not show (skillIDs) are written back from it. */
+    source: entry ?? {},
   };
 }
 
@@ -264,15 +266,34 @@ function normalizeToArray(data) {
   }));
 }
 
+/** The date in the form's fields; the stored text itself when it was not edited. */
+function dateForSave(stored, yy, mm, dd) {
+  const joined = joinEducationDate(yy, mm, dd);
+  const raw = String(stored ?? '');
+  const was = splitEducationDate(raw);
+  if (joined === joinEducationDate(was.yy, was.mm, was.dd)) return raw;
+  return raw.includes('-') ? joined.replaceAll('/', '-') : joined;
+}
+
 function toIndexedObject(items) {
   const out = {};
+  const usedKeys = new Set(items.map((item) => item.educationObjectKey).filter(Boolean));
+  let nextKey = 0;
   items.forEach((item, i) => {
-    out[String(i)] = {
+    // An entry keeps its key: scene cards and links refer to it.
+    let key = item.educationObjectKey;
+    if (!key) {
+      while (usedKeys.has(String(nextKey))) nextKey++;
+      key = String(nextKey);
+      usedKeys.add(key);
+    }
+    out[key] = {
+      ...item.source,
       index: i,
       degree: item.degree ?? '',
       institution: item.institution ?? '',
-      start: joinEducationDate(item.startYY, item.startMM, item.startDD),
-      end: joinEducationDate(item.endYY, item.endMM, item.endDD),
+      start: dateForSave(item.source?.start, item.startYY, item.startMM, item.startDD),
+      end: dateForSave(item.source?.end, item.endYY, item.endMM, item.endDD),
       description: item.description ?? ''
     };
   });
@@ -280,7 +301,8 @@ function toIndexedObject(items) {
 }
 
 const localItems = ref(normalizeToArray(props.data));
-let isSyncingFromParent = false;
+/** What the parent already has, so opening the tab does not count as an edit. */
+let lastKnown = JSON.stringify(toIndexedObject(localItems.value));
 
 function scrollEducationKeyIntoView(key) {
   const k = String(key ?? '').trim();
@@ -302,9 +324,8 @@ watch(
 watch(
   () => props.data,
   (nextData) => {
-    isSyncingFromParent = true;
     localItems.value = normalizeToArray(nextData);
-    isSyncingFromParent = false;
+    lastKnown = JSON.stringify(toIndexedObject(localItems.value));
   },
   { immediate: true }
 );
@@ -312,8 +333,11 @@ watch(
 watch(
   localItems,
   (items) => {
-    if (isSyncingFromParent) return;
-    emit('update:data', toIndexedObject(items));
+    const next = toIndexedObject(items);
+    const serialized = JSON.stringify(next);
+    if (serialized === lastKnown) return;
+    lastKnown = serialized;
+    emit('update:data', next);
   },
   { deep: true }
 );

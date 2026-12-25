@@ -12,7 +12,7 @@
           @pointerdown="startDrag"
         >
           <div class="rde-title">Resume Details</div>
-          <div class="rde-subtitle">{{ resumeId }}</div>
+          <div class="rde-subtitle" :title="resumeId">{{ resumeName || resumeId }}</div>
         </div>
 
         <div v-if="!canPersistToServer" class="rde-static-mode-banner" role="status">
@@ -233,6 +233,8 @@ const MIN_WIDTH = 320;
 const MIN_HEIGHT = 240;
 
 const props = defineProps({
+  /** Name shown in the header; the id is a folder name. */
+  resumeName: { type: String, default: '' },
   isOpen: { type: Boolean, default: false },
   resumeId: { type: String, default: '' },
   /** When opening, show this tab first (e.g. 'job-skills' when opened from edit icon). */

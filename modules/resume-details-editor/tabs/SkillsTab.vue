@@ -92,7 +92,7 @@
                   aria-label="Edit skill name"
                   @click.stop="startEditSkill(skill)"
                 >
-                  &#9998;
+                  <svg class="pencil-icon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 13.5l.7-3L11 2.7a1.2 1.2 0 0 1 1.7 0l.6.6a1.2 1.2 0 0 1 0 1.7L5.5 12.8z"/><path d="M9.7 4l2.3 2.3"/></svg>
                 </button>
                 <span :title="skillEntryTitle(skill)"><span class="rde-skill-id-tag">&lt;{{ skill.id }}&gt;</span> {{ skill.label }}</span>
               </label>

@@ -1003,7 +1003,13 @@ app.patch('/api/resumes/:id/education', async (req, res) => {
     if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return res.status(400).json({ error: 'Invalid payload.' });
     try {
         const data = await loadResume(PARSED_RESUMES_DIR, id);
-        data.education = payload;
+        // Skill links have their own route. A payload without them (an older page) must not erase them.
+        const stored = data.education ?? {};
+        data.education = Object.fromEntries(Object.entries(payload).map(([key, entry]) => {
+            const keepSkills = entry && typeof entry === 'object' && entry.skillIDs === undefined
+                && stored[key]?.skillIDs !== undefined && stored[key].degree === entry.degree;
+            return [key, keepSkills ? { ...entry, skillIDs: stored[key].skillIDs } : entry];
+        }));
         const { data: saved } = await commitUserEdit(id, data);
         res.json(saved.education);
     } catch (err) {

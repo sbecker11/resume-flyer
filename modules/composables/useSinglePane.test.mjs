@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { withSetup } from './testHost.mjs';
-import { PANE, SINGLE_PANE_MAX_WIDTH, useSinglePane } from './useSinglePane.mjs';
+import { PANE, SINGLE_PANE_QUERY, useSinglePane } from './useSinglePane.mjs';
 
 let query;
 beforeEach(() => {
@@ -12,7 +12,7 @@ afterEach(() => vi.restoreAllMocks());
 describe('useSinglePane', () => {
     it('opens a phone on the résumé and switches panes', () => {
         const m = withSetup(() => useSinglePane());
-        expect(window.matchMedia).toHaveBeenCalledWith(`(max-width: ${SINGLE_PANE_MAX_WIDTH}px)`);
+        expect(window.matchMedia).toHaveBeenCalledWith(SINGLE_PANE_QUERY);
         expect(m.result.paneClass.value).toBe('single-pane single-pane--resume');
         expect(m.result.toggleLabel.value).toBe('View 3D timeline');
         m.result.togglePane();
@@ -24,7 +24,7 @@ describe('useSinglePane', () => {
         m.unmount();
     });
 
-    it('adds no class on a wide window and follows a change of width', async () => {
+    it('adds no class on a wide window and follows a rotation', async () => {
         query.matches = false;
         const m = withSetup(() => useSinglePane());
         expect(m.result.paneClass.value).toBe('');

@@ -279,3 +279,11 @@ describe('biz card skill titles — one entry per canonical skill', () => {
             }
         })
 })
+
+describe('PENCIL_ICON_HTML', () => {
+    it('is drawn, so it does not depend on a font having a pencil character', async () => {
+        const { PENCIL_ICON_HTML } = await import('./cardMarkup.mjs')
+        expect(PENCIL_ICON_HTML).toMatch(/^<svg /)
+        expect(PENCIL_ICON_HTML).not.toMatch(/9998|\u270e/i)
+    })
+})

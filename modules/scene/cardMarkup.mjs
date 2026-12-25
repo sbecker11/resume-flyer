@@ -10,6 +10,12 @@
 
 import { skillLabelHtml, skillLabelText, skillYearsExperienceHtml, canonicalSkillKey } from '@/modules/utils/skillLabel.mjs'
 
+/**
+ * Edit icon. Drawn, not the character U+270E: phones without that glyph show a boxed "?" in
+ * its place, which reads as help.
+ */
+export const PENCIL_ICON_HTML = '<svg class="pencil-icon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 13.5l.7-3L11 2.7a1.2 1.2 0 0 1 1.7 0l.6.6a1.2 1.2 0 0 1 0 1.7L5.5 12.8z"/><path d="M9.7 4l2.3 2.3"/></svg>';
+
 export function escapeHtml(text) {
     return String(text)
         .replace(/&/g, '&amp;')
@@ -50,7 +56,7 @@ export function renderSkillCardBackIconsHtml(backLinks, backIconUrl, linkClass =
 
 /** Resume-list only: pencil control to edit the skill's custom info URL. */
 export function renderSkillUrlEditBtnHtml(skillSlug) {
-    return `<button type="button" class="skill-url-edit-btn" data-skill-slug="${escapeHtml(skillSlug)}" aria-label="Edit skill info URL" title="Edit skill info URL">&#9998;</button>`
+    return `<button type="button" class="skill-url-edit-btn" data-skill-slug="${escapeHtml(skillSlug)}" aria-label="Edit skill info URL" title="Edit skill info URL">${PENCIL_ICON_HTML}</button>`
 }
 
 /**
@@ -215,7 +221,7 @@ export function renderBizCardSceneBodyHtml({
     return `
             <div class="biz-details-employer-wrap">
                 <div class="biz-details-employer">${escapeHtml(employer)}</div>
-                <button type="button" class="biz-details-edit-btn" aria-label="Edit employer">&#9998;</button>
+                <button type="button" class="biz-details-edit-btn" aria-label="Edit employer">${PENCIL_ICON_HTML}</button>
             </div>
             <div class="biz-details-role">${escapeHtml(role)}</div>
             ${datesDisplay ? `<div class="biz-details-dates">${escapeHtml(datesDisplay)}</div>` : ''}

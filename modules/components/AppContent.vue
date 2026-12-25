@@ -1197,7 +1197,14 @@ watch(orientation, (newOrientation) => {
   max-width: none !important;
 }
 
-#app-container.single-pane > :deep(#resize-handle),
+/* viewport-fit=cover lets the timeline run edge to edge on a phone; keep the text of the résumé
+   clear of the camera cutout. */
+#app-container.single-pane > #resume-container {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  box-sizing: border-box;
+}
+
 #app-container.single-pane :deep(#scene-view-label),
 #app-container.single-pane #resume-view-label {
   display: none !important;
@@ -1207,9 +1214,54 @@ watch(orientation, (newOrientation) => {
 #app-container.single-pane--resume > :deep(#scene-container *),
 #app-container.single-pane--resume > #bulls-eye,
 #app-container.single-pane--resume > #focal-point,
+#app-container.single-pane--resume > :deep(#resize-handle),
+#app-container.single-pane--resume > :deep(#resize-handle *),
 #app-container.single-pane--scene > #resume-container,
 #app-container.single-pane--scene > #resume-container :deep(*) {
   visibility: hidden !important;
+}
+
+/* The divider has nothing to divide: float its scene controls (focal mode, 3D, search) at the
+   right edge, finger-sized, and drop the ones that move or swap the panes. */
+#app-container.single-pane > :deep(#resize-handle) {
+  position: absolute;
+  z-index: 10002; /* its dialogs cover the pane button */
+  top: 0;
+  right: calc(4px + env(safe-area-inset-right, 0px));
+  width: 48px !important;
+  background: transparent;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+/* No transform here: it would make the 3D settings overlay (position: fixed) fill this strip
+   instead of the screen. */
+#app-container.single-pane > :deep(#resize-handle .button-container) {
+  inset: 0;
+  transform: none;
+  justify-content: center;
+  pointer-events: none;
+}
+
+#app-container.single-pane > :deep(#resize-handle .toggle-circle-ring),
+#app-container.single-pane > :deep(#resize-handle .modal-overlay),
+#app-container.single-pane > :deep(#resize-handle .skill-search-modal-overlay) {
+  pointer-events: auto;
+}
+
+#app-container.single-pane > :deep(#resize-handle .toggle-circle-ring) {
+  width: 44px;
+  height: 44px;
+  background: #444;
+}
+
+#app-container.single-pane > :deep(#resize-handle .toggle-circle-ring:has(#step-left, #step-right, #layout-toggle, #stepping-indicator)) {
+  display: none;
+}
+
+#app-container.single-pane > :deep(#resize-handle .tri-state-tooltip) {
+  left: auto;
+  right: calc(100% + 6px);
 }
 
 .pane-toggle {
@@ -1227,6 +1279,15 @@ watch(orientation, (newOrientation) => {
   font: 600 16px Arial, sans-serif;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
   cursor: pointer;
+}
+
+/* A phone on its side is short: keep the button out of the middle of the view. */
+@media (max-height: 500px) {
+  .pane-toggle {
+    left: auto;
+    right: calc(64px + env(safe-area-inset-right, 0px));
+    transform: none;
+  }
 }
 
 .pane-toggle:focus-visible {

@@ -12,6 +12,7 @@ import * as zUtils from '../utils/zUtils.mjs'
 import { linearInterp } from '../utils/mathUtils.mjs'
 import { getRendering } from '../core/renderingConfig.mjs'
 import { logger } from '../utils/logger.mjs'
+import { SPREAD_ATTR, projectCenterX } from '../scene/cardSpread.mjs'
 
 // Parallax constants (Z 1 = far, Z 14 = close; higher scene Z = more parallax)
 const PARALLAX_X_EXAGGERATION = 0.9
@@ -59,6 +60,7 @@ export function useParallaxEnhanced() {
     dh: null,
     dv: null,
     bullsEyeCenterXSceneView: null,
+    sceneWidth: null,
     /** Cards that receive parallax (valid data-sceneZ, not clone/hasClone). When this count changes, re-apply even if dh/dv unchanged. */
     applicableCardCount: null,
     /** Which card roots are parallax-renderable (original vs clone swap changes this without changing count). */
@@ -145,7 +147,7 @@ export function useParallaxEnhanced() {
     }
   }
 
-  function applyParallaxToCardDiv(cardDiv, bullsEyeCenterXSceneView, dh, dv) {
+  function applyParallaxToCardDiv(cardDiv, bullsEyeCenterXSceneView, dh, dv, sceneWidth) {
     if (!isParallaxRenderable(cardDiv)) return false
 
     const sceneZ = parseFloat(cardDiv.getAttribute('data-sceneZ'))
@@ -157,7 +159,12 @@ export function useParallaxEnhanced() {
     const finalScale = baseZScale * userScale
     const displacementX = dh * finalScale
     const displacementY = dv * finalScale
-    const translateX = bullsEyeCenterXSceneView + displacementX
+    // Cards with a spread fill the scene width and stay inside it (see cardSpread.mjs); their CSS
+    // left is -width/2, so translateX is the card's center. Others sit around the bulls-eye.
+    const spread = parseFloat(cardDiv.getAttribute(SPREAD_ATTR))
+    const translateX = Number.isNaN(spread)
+      ? bullsEyeCenterXSceneView + displacementX
+      : projectCenterX(spread, parseFloat(cardDiv.style.width) || 0, sceneWidth, displacementX)
     // Y has no bulls-eye-center offset (card's CSS `top` is already its anchor);
     // the parallax displacement is applied directly, same depth scaling as X.
     const translateY = displacementY
@@ -194,6 +201,7 @@ export function useParallaxEnhanced() {
 
     // SceneView-relative X so projection works for both scene-left and scene-right (viewport .x alone is wrong when scene is on the right).
     const bullsEyeCenterXSceneView = bullsEyeCenter.x - sceneViewRect.left
+    const sceneWidth = sceneViewRect.width
     const dh = (bullsEyeCenter.x - focal.x) * PARALLAX_X_EXAGGERATION
     // Applied to card transforms the same way as dh (see applyParallaxToCardDiv).
     const dv = (bullsEyeCenter.y - focal.y) * PARALLAX_Y_EXAGGERATION
@@ -217,6 +225,7 @@ export function useParallaxEnhanced() {
       prev.dh === dh &&
       prev.dv === dv &&
       prev.bullsEyeCenterXSceneView === bullsEyeCenterXSceneView &&
+      prev.sceneWidth === sceneWidth &&
       prev.applicableCardCount === applicableCardCount &&
       prev.renderableFingerprint === renderableFingerprint
 
@@ -225,12 +234,12 @@ export function useParallaxEnhanced() {
     }
 
     for (const div of bizCardDivs) {
-      applyParallaxToCardDiv(div, bullsEyeCenterXSceneView, dh, dv)
+      applyParallaxToCardDiv(div, bullsEyeCenterXSceneView, dh, dv, sceneWidth)
     }
     for (const div of skillCardDivs) {
-      applyParallaxToCardDiv(div, bullsEyeCenterXSceneView, dh, dv)
+      applyParallaxToCardDiv(div, bullsEyeCenterXSceneView, dh, dv, sceneWidth)
     }
-    previousDisplacements.value = { dh, dv, bullsEyeCenterXSceneView, focal, applicableCardCount, renderableFingerprint }
+    previousDisplacements.value = { dh, dv, bullsEyeCenterXSceneView, sceneWidth, focal, applicableCardCount, renderableFingerprint }
   }
 
   const handleParallaxForceRefresh = () => {

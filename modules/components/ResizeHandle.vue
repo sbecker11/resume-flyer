@@ -239,8 +239,8 @@ const showFocalTriStateTooltip = computed(() => isHovering.value);
 
 const FOCAL_MODE_TITLE: Record<string, string> = {
   [FOCALPOINT_MODES.LOCKED]: 'focal point locked at viewport center (bulls eye)\n→ no motion parallax',
-  [FOCALPOINT_MODES.FOLLOWING]: 'focal point eases to mouse\n→ smooth motion parallax',
-  [FOCALPOINT_MODES.DRAGGING]: 'mouse drags focal point\n→ fast motion parallax',
+  [FOCALPOINT_MODES.FOLLOWING]: 'focal point eases to mouse or finger\n→ smooth motion parallax',
+  [FOCALPOINT_MODES.DRAGGING]: 'mouse or finger drags focal point\n→ fast motion parallax',
 };
 
 /** Tooltip and aria: current mode only, no "click to cycle". */

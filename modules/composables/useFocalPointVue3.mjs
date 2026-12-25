@@ -373,6 +373,17 @@ export function useFocalPoint() {
     }
   }
   
+  /**
+   * Touch: the focal point follows the finger, as it does the cursor. Browsers send mouse
+   * events only after a tap, never during a drag. Passive, so swiping still scrolls the scene.
+   */
+  function handleSceneTouch(event) {
+    const touch = event.touches?.[0]
+    if (!touch || !getSceneContainerEl()?.contains(event.target)) return
+    syncSceneViewPointerBoundary(touch.clientX, touch.clientY)
+    mouseHandler.value?.(touch)
+  }
+
   function addMouseListener() {
     if (isMouseListenerActive.value) return
     
@@ -558,6 +569,8 @@ export function useFocalPoint() {
     document.addEventListener('mousemove', sceneBoundaryMouseMoveHandler, { passive: true })
     document.addEventListener('mouseleave', sceneBoundaryDocumentMouseLeaveHandler)
     document.addEventListener('mouseenter', sceneBoundaryDocumentMouseEnterHandler)
+    document.addEventListener('touchstart', handleSceneTouch, { passive: true })
+    document.addEventListener('touchmove', handleSceneTouch, { passive: true })
     sceneViewModeListenersAttached = true
     console.log('[FocalPoint] Scene view boundary tracking attached (document mousemove/leave/enter)')
     return true
@@ -565,6 +578,8 @@ export function useFocalPoint() {
 
   function detachSceneViewModeListeners() {
     if (!sceneViewModeListenersAttached) return
+    document.removeEventListener('touchstart', handleSceneTouch)
+    document.removeEventListener('touchmove', handleSceneTouch)
     if (sceneBoundaryMouseMoveHandler) {
       document.removeEventListener('mousemove', sceneBoundaryMouseMoveHandler, { passive: true })
       sceneBoundaryMouseMoveHandler = null
@@ -595,6 +610,14 @@ export function useFocalPoint() {
       const { position } = event.detail
       console.log(`[FocalPoint] Bulls-eye moved to (${position.x}, ${position.y}) - moving focal point (locked mode)`)
       setTarget(position.x, position.y, 'bulls-eye-locked')
+      return
+    }
+    // A layout change (rotating a phone, moving the divider) can leave the focal point outside
+    // the scene, which pushes every card sideways out of view. Bring it back to the center.
+    const scene = getSceneContainerEl()
+    if (scene && !isPointInElementRect(store.focalPoint.x, store.focalPoint.y, scene)) {
+      const { position } = event.detail
+      setTarget(position.x, position.y, 'scene-moved')
     }
   }
   

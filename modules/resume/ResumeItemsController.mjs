@@ -10,7 +10,7 @@ import { getGlobalJobsDependency } from '../composables/useJobsDependency.mjs';
 import { isEducationDerivedJob, educationKeyOf, isOutlineSectionJob } from '../data/ResumeJob.mjs';
 import { displayJobHeading, outlineNestDepth } from '../utils/outlineIndex.mjs';
 import { skillLabelText, skillLabelHtml, skillDisplayName, labelToSlug } from '../utils/skillLabel.mjs';
-import { orderedBizCardSkillEntries, renderBizCardSkillTitleSpansHtml, renderProjectLinksSectionHtml } from '../scene/cardMarkup.mjs';
+import { PENCIL_ICON_HTML, orderedBizCardSkillEntries, renderBizCardSkillTitleSpansHtml, renderProjectLinksSectionHtml } from '../scene/cardMarkup.mjs';
 import { tryParseFlexibleDateString, formatCardDatesDisplay, stripUnknownDatesFromTitle } from '../utils/dateUtils.mjs';
 import { createBizCardDivId } from '../utils/bizCardUtils.mjs';
 import { markSourceBizBackLinkForSkill, clearSourceBizBackLinkClass, rememberSkillCardSourceBiz, getRememberedSkillCardSourceBiz } from '../utils/skillInfoModal.mjs';
@@ -341,7 +341,7 @@ class ResumeItemsController {
         employerEditBtn.type = 'button';
         employerEditBtn.className = 'biz-details-edit-btn';
         employerEditBtn.setAttribute('aria-label', 'Edit employer');
-        employerEditBtn.textContent = '✎';
+        employerEditBtn.innerHTML = PENCIL_ICON_HTML;
         employerEditBtn.addEventListener('click', (e) => {
             e.preventDefault();
             e.stopPropagation();
