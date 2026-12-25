@@ -2,7 +2,6 @@
  * In-memory palette catalog for the Node server. On startup: S3 when URL is configured,
  * otherwise callers may prime from local JSON (see server.mjs).
  */
-import fetch from 'node-fetch';
 import { parsePaletteBundleFromImageMetadataJsonl } from './paletteBundleFromImageMetadata.mjs';
 import { resolvePaletteCatalogS3UrlFromRecord } from './paletteCatalogS3Url.mjs';
 import { assertValidPaletteCatalogBundle } from './paletteCatalogValidate.mjs';

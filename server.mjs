@@ -9,7 +9,6 @@ import dotenv from 'dotenv';
 import multer from 'multer';
 import { spawn } from 'child_process';
 import sanitizeFilename from 'sanitize-filename';
-import fetch from 'node-fetch';
 import { parseMjsExport } from './modules/data/parseMjsExport.mjs';
 import { normalizeParserJobs, normalizeParserSkills, normalizeParserCategories } from './modules/data/parsedResumeAdapter.mjs';
 import { removeSkillFromResumeData } from './modules/resume-details-editor/removeSkillFromResume.mjs';
@@ -21,6 +20,7 @@ import {
     upsertSharedSkillUrl,
 } from './modules/utils/skillUrlCatalogStore.mjs';
 import { reportError } from './modules/utils/errorReporting.mjs';
+import { describeFetchError, isTransientFetchError } from './modules/utils/fetchErrors.mjs';
 import paletteRoutes from './modules/server/paletteRoutes.mjs';
 import syncDiagnosticsRoutes, { initializeEventDataDirectories } from './modules/server/syncDiagnosticsRoutes.mjs';
 import syncLogsRoutes, { initializeSyncLogsDirectory } from './modules/server/syncLogsRoutes.mjs';
@@ -1705,7 +1705,7 @@ app.post('/api/resumes/upload', upload.single('resume'), async (req, res) => {
             } catch (error) {
                 return sendRouteError(res, error, 'ResumeUpload fetch URL', {
                     status: 400,
-                    body: { error: 'Failed to fetch resume from URL', details: error.message },
+                    body: { error: 'Failed to fetch resume from URL', details: describeFetchError(error) },
                     remedy: 'Responding 400; nothing downloaded or parsed',
                 });
             }
@@ -2076,7 +2076,7 @@ app.post('/api/resumes/upload-stream', upload.single('resume'), async (req, res)
     } catch (e) {
         try { if (tailTimer) clearInterval(tailTimer); } catch {}
         try { await tailOnce(true); } catch {}
-        sendEvent('error', JSON.stringify({ message: e instanceof Error ? e.message : String(e) }));
+        sendEvent('error', JSON.stringify({ message: describeFetchError(e) }));
         res.end();
     }
 });
@@ -2199,12 +2199,7 @@ if (isMain) {
                     await refreshPaletteCatalogCache();
                     break;
                 } catch (e) {
-                    const message = e instanceof Error ? e.message : String(e);
-                    const isRetriable =
-                        /ECONNRESET|ETIMEDOUT|ENOTFOUND|EAI_AGAIN/i.test(message) ||
-                        /S3 catalog HTTP 5\d\d/i.test(message);
-
-                    if (!isRetriable || attempt === maxAttempts) throw e;
+                    if (!isTransientFetchError(e) || attempt === maxAttempts) throw e;
 
                     reportError(
                         e,

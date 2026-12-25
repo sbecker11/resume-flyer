@@ -1,7 +1,6 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 
 // Mock S3 / NDJSON dependencies so we can deterministically exercise cache logic.
-vi.mock('node-fetch', () => ({ default: vi.fn() }));
 vi.mock('./paletteBundleFromImageMetadata.mjs', () => ({
     parsePaletteBundleFromImageMetadataJsonl: vi.fn()
 }));
@@ -9,19 +8,24 @@ vi.mock('./paletteCatalogS3Url.mjs', () => ({
     resolvePaletteCatalogS3UrlFromRecord: vi.fn()
 }));
 
-import fetch from 'node-fetch';
 import { parsePaletteBundleFromImageMetadataJsonl } from './paletteBundleFromImageMetadata.mjs';
 import { resolvePaletteCatalogS3UrlFromRecord } from './paletteCatalogS3Url.mjs';
 
 describe('paletteCatalogServerCache', () => {
     let consoleErrorSpy;
+    const fetch = vi.fn();
 
     beforeEach(() => {
         vi.resetModules();
         fetch.mockReset();
+        vi.stubGlobal('fetch', fetch);
         parsePaletteBundleFromImageMetadataJsonl.mockReset();
         resolvePaletteCatalogS3UrlFromRecord.mockReset();
         consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    });
+
+    afterEach(() => {
+        vi.unstubAllGlobals();
     });
 
     it('primePaletteCatalogCacheFromBundle validates and synthesizes filename/key', async () => {
