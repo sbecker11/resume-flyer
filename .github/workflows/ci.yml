@@ -19,6 +19,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      # .env is tracked but must only ever be committed as git-crypt ciphertext
+      # (docs/SECRETS.md). CI never unlocks the repo, so this reads the blob as committed.
+      - name: Check .env is encrypted
+        run: |
+          if ! git cat-file blob HEAD:.env | head -c 10 | grep -qa GITCRYPT; then
+            echo "::error file=.env::.env is committed in plaintext. Rotate any keys in it, then see docs/SECRETS.md."
+            exit 1
+          fi
+
       - name: Setup Node
         uses: actions/setup-node@v7
         with:

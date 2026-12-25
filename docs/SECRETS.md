@@ -49,6 +49,21 @@ as long as the key file is present at the path you unlocked with.
 CI never unlocks — see `docs/TESTING.md` for why tests don't need a real
 `.env`.
 
+## CI check for a plaintext `.env`
+
+A clone where git-crypt was never set up has no encryption filter, so
+committing a plaintext `.env` there would publish it. The "Check .env is
+encrypted" step in `.github/workflows/ci.yml` fails unless the committed blob
+starts with the git-crypt header.
+
+The check runs after the push, so a failure means the values are already
+public: rotate every key in `.env` first, then recommit it from an unlocked
+clone. To check before pushing:
+
+```bash
+git cat-file blob HEAD:.env | head -c 10 | grep -qa GITCRYPT && echo encrypted || echo PLAINTEXT
+```
+
 ## First time on a new machine
 
 1. Clone the repo as normal:
