@@ -13,6 +13,8 @@ export default defineConfig({
     include: ['modules/**/*.test.mjs', 'scripts/**/*.test.mjs'],
     exclude: ['**/node_modules/**', '**/dist/**', '**/color-palette-utils-ts/**'],
     globals: false,
+    // Tests use happy-dom's localStorage. Node's own is unused and warns in every worker.
+    execArgv: ['--no-experimental-webstorage'],
     setupFiles: ['./vitest.setup.mjs'],
     coverage: {
       provider: 'v8',
