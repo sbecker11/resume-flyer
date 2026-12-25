@@ -14,8 +14,10 @@
  * (not by this script): https://platform.claude.com/settings/billing
  * Typical policy: when balance reaches $5, reload up to $25.
  */
-import 'dotenv/config';
+import dotenv from 'dotenv';
 import { reportError } from '../modules/utils/errorReporting.mjs';
+
+dotenv.config({ quiet: true });
 
 const ADMIN_BASE = 'https://api.anthropic.com/v1/organizations';
 

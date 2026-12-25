@@ -22,7 +22,7 @@ try {
     console.error(err.message);
     process.exit(1);
 }
-dotenv.config({ path: path.join(root, '.env') });
+dotenv.config({ path: path.join(root, '.env'), quiet: true });
 
 const DEFAULT_EXPRESS_PORT = 3001;
 const DEFAULT_VITE_DEV_PORT = 5174;

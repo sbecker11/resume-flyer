@@ -8,7 +8,7 @@ import dotenv from 'dotenv';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
-dotenv.config({ path: path.join(root, '.env') });
+dotenv.config({ path: path.join(root, '.env'), quiet: true });
 
 const port = parseInt(process.env.VITE_DEV_PORT, 10) || 5174;
 const url = `http://localhost:${port}`;

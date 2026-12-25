@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process'
 import { resolvePaletteCatalogS3UrlFromRecord } from './modules/utils/paletteCatalogS3Url.mjs'
 
 // Load .env so EXPRESS_PORT / VITE_DEV_PORT / VITE_API_PORT are set (see docs/REPLICATE-PORTS-CONFIG.md)
-dotenv.config({ path: path.join(process.cwd(), '.env') })
+dotenv.config({ path: path.join(process.cwd(), '.env'), quiet: true })
 
 /**
  * Publish the commit a build came from as version.json. scripts/wait-for-pages-deploy.mjs

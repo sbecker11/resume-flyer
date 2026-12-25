@@ -7,7 +7,7 @@
  * If --id is given, --out defaults to parsed_resumes/<id>.
  * If output dir already has jobs.json at root, exit unless --force.
  */
-import 'dotenv/config';
+import dotenv from 'dotenv';
 import { spawn } from 'child_process';
 import path from 'path';
 import fs from 'fs/promises';
@@ -19,6 +19,8 @@ import {
 import { reportError } from '../modules/utils/errorReporting.mjs';
 import { getParserSpawnEnv } from '../modules/utils/anthropicEnv.mjs';
 import { commitResume, loadResume } from '../modules/server/resumeStore.mjs';
+
+dotenv.config({ quiet: true });
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(__dirname, '..');

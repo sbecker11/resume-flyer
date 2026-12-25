@@ -66,7 +66,7 @@ import {
     RESUME_PARSER_PROJECT_PATH_RELATIVE_UNSET_ENV,
 } from './modules/config/defaultResumeParserModule.mjs';
 // Load .env from project root (see docs/REPLICATE-PORTS-CONFIG.md)
-dotenv.config({ path: path.join(process.cwd(), '.env') });
+dotenv.config({ path: path.join(process.cwd(), '.env'), quiet: true });
 
 const PROJECT_ROOT = process.cwd();
 /** Local palette JSON directory (GET /api/palette-catalog, startup cache when S3 unset). */
