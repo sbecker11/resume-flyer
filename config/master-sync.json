@@ -1,5 +1,5 @@
 {
-  "about": "Settings for scripts/sync-from-master.mjs. The master résumé and the evidence catalog are read, never written. genericTags: master tags that are plain words, not skills; they get no card and a card of the same name is removed. confirmedLinks: links the résumé's owner has stated; kept (added when missing) and not judged against the catalog. removeLinks: links to drop. employerAliases: master name → the name the job has (or used to have) in resume-flyer; the job is matched under either name and takes the master's name. lockEditing (default true): while true, the app refuses in-app edits to what this sync owns on a synced résumé — each job's employer, role, dates and description, adding or deleting jobs, and re-parsing. editHint: the sentence the app shows saying where to make those changes instead. skillNames: the name a card shows, by skills.json key. removeSkills: cards to drop that are not master tags. addLinks: links the profile (CLAUDE.md) or a repository backs but the master text does not tag; a skill with no card gets one. removeLinks and addLinks take one job (\"job\") or several (\"jobs\"). linkMonths: months a skill counts on a job when it was used for only part of it. A removeLinks rule with \"degrees\" (the start of the degree line, e.g. \"PhD\") removes the link from those education entries.",
+  "about": "Settings for scripts/sync-from-master.mjs. The master résumé and the evidence catalog are read, never written. genericTags: master tags that are plain words, not skills; they get no card and a card of the same name is removed. confirmedLinks: links the résumé's owner has stated; kept (added when missing) and not judged against the catalog. removeLinks: links to drop. employerAliases: master name → the name the job has (or used to have) in resume-flyer; the job is matched under either name and takes the master's name. lockEditing (default true): while true, the app refuses in-app edits to what this sync owns on a synced résumé — each job's employer, role, dates and description, adding or deleting jobs, and re-parsing. editHint: the sentence the app shows saying where to make those changes instead. skillNames: the name a card shows, by skills.json key. hideRepoUrls: jobs whose GitHub repository is private; no repository link is shown for them. removeSkills: cards to drop that are not master tags. addLinks: links the profile (CLAUDE.md) or a repository backs but the master text does not tag; a skill with no card gets one. removeLinks and addLinks take one job (\"job\") or several (\"jobs\"). linkMonths: months a skill counts on a job when it was used for only part of it. A removeLinks rule with \"degrees\" (the start of the degree line, e.g. \"PhD\") removes the link from those education entries.",
   "resumeId": "shawn-becker-full-resume-indexed",
   "masterPath": "~/workspace-spexture/SHAWN_BECKER_full_resume_indexed.docx",
   "catalogPath": "~/workspace-spexture/skills-experience-matrix/data/evidence_catalog.json",
@@ -18,6 +18,9 @@
       "comms-migration"
     ]
   },
+  "hideRepoUrls": [
+    "spexture-com"
+  ],
   "localSkills": [
     "Spexture Portfolio Project",
     "Spexture Client Engagement"

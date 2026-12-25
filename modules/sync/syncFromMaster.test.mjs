@@ -135,6 +135,14 @@ describe('planSync', () => {
     expect(jobNamed(result, 'linkage-engine')).toMatchObject({ index: 9, jobID: '9', 'css name': 'teal', projectGithubRepoUrl: 'https://example.test/kept' });
   });
 
+  it('drops the repository link of a job in hideRepoUrls and does not add it back', () => {
+    const config = { ...CONFIG, hideRepoUrls: ['linkage-engine'] };
+    const first = planSync({ current: current(), master: MASTER, catalog: CATALOG, config });
+    expect(jobNamed(first, 'linkage-engine')).not.toHaveProperty('projectGithubRepoUrl');
+    const again = planSync({ current: { ...current(), ...first.data }, master: MASTER, catalog: CATALOG, config });
+    expect(jobNamed(again, 'linkage-engine')).not.toHaveProperty('projectGithubRepoUrl');
+  });
+
   it('adds degree tags to education and reports what it leaves alone', () => {
     expect(result.data.education[0].skillIDs).toEqual(['Computer Vision', 'DSP']);
     expect(report.educationLinksAdded).toEqual([{ degree: 'PhD', educationKey: '0', skills: ['DSP'] }]);

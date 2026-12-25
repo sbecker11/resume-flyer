@@ -122,6 +122,7 @@ function rowMonths(row) {
  *     removeSkills?: string[],
  *     confirmedLinks?: Array<{ job: string, skill: string, reason?: string }>,
  *     genericTags?: string[],
+ *     hideRepoUrls?: string[],
  *   },
  *   skillUrls?: Record<string, { url?: string }>,
  * }} input
@@ -136,6 +137,8 @@ export function planSync({ current, master, catalog, config = {}, skillUrls = {}
   const aliases = config.aliases ?? {};
   const localSkills = new Set((config.localSkills ?? []).map(lower));
   const commitDated = new Set((config.commitDatedSections ?? []).map(lower));
+  // hideRepoUrls: jobs whose repository is private; a visitor following the link would get a 404.
+  const hideRepoUrls = new Set((config.hideRepoUrls ?? []).map(lower));
   const rows = catalogIndex(catalog);
   const usedRows = new Set();
   const byIndex = new Map(master.entries.map((entry) => [entry.index, entry]));
@@ -459,7 +462,10 @@ export function planSync({ current, master, catalog, config = {}, skillUrls = {}
     if (Object.keys(skillMonths).length) job.skillMonths = skillMonths;
     else delete job.skillMonths;
 
-    if (!job.projectGithubRepoUrl && entry.repoUrl) set('projectGithubRepoUrl', entry.repoUrl);
+    if (hideRepoUrls.has(lower(entry.name))) {
+      set('projectGithubRepoUrl', '');
+      delete job.projectGithubRepoUrl;
+    } else if (!job.projectGithubRepoUrl && entry.repoUrl) set('projectGithubRepoUrl', entry.repoUrl);
 
     // matrix reference
     const evidenceIds = matched.rows.map((row) => row.id);
