@@ -161,7 +161,8 @@ export async function runCli(argv, io = {}) {
   for (;;) {
     const live = await fetchLiveCommit(fetchImpl, siteUrl, now());
     if (live && (live === sha || isIncluded(sha, live))) {
-      log(`✅ Live after ${clock(elapsedSeconds())}: ${siteUrl}`);
+      log(`  ${clock(elapsedSeconds())}  deployment complete`);
+      log(args.open ? `opening ${siteUrl}` : siteUrl);
       notify(`${repo} is live`, `${short} ${subject}`, true);
       if (args.open) open(siteUrl);
       return 0;
@@ -182,7 +183,7 @@ export async function runCli(argv, io = {}) {
       notify(`${repo} deploy timed out`, `${short} ${subject}`, false);
       return 1;
     }
-    log(`  ${clock(elapsedSeconds())}  deployment in progress${live ? ` (site is at ${live.slice(0, 7)})` : ''}`);
+    log(`  ${clock(elapsedSeconds())}  deployment in progress`);
     await sleep(args.intervalSeconds * 1000);
   }
 }

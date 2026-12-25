@@ -39,14 +39,15 @@ describe('wait-for-pages-deploy', () => {
         expect(io.notify).toHaveBeenCalledExactlyOnceWith('site is live', 'aaaaaaa Fix it', true);
         expect(io.open).toHaveBeenCalledWith('https://me.github.io/site/');
         expect(lines[1]).toBe('  0m 00s  deployment in progress');
-        expect(lines[3]).toBe('  0m 30s  deployment in progress (site is at bbbbbbb)');
-        expect(lines.at(-1)).toContain('Live after 0m 45s');
+        expect(lines[3]).toBe('  0m 30s  deployment in progress');
+        expect(lines.slice(-2)).toEqual(['  0m 45s  deployment complete', 'opening https://me.github.io/site/']);
     });
 
     it('accepts a later deploy that includes the commit', async () => {
         const later = 'c'.repeat(40);
-        const { io } = harness({ versions: [later], included: [later] });
+        const { io, lines } = harness({ versions: [later], included: [later] });
         expect(await runCli([], io)).toBe(0);
+        expect(lines.at(-1)).toBe('https://me.github.io/site/');
         expect(io.open).not.toHaveBeenCalled();
     });
 
