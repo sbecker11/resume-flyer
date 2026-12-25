@@ -2,10 +2,27 @@ import { defineConfig, loadEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import path from 'path'
 import dotenv from 'dotenv'
+import { execFileSync } from 'node:child_process'
 import { resolvePaletteCatalogS3UrlFromRecord } from './modules/utils/paletteCatalogS3Url.mjs'
 
 // Load .env so EXPRESS_PORT / VITE_DEV_PORT / VITE_API_PORT are set (see docs/REPLICATE-PORTS-CONFIG.md)
 dotenv.config({ path: path.join(process.cwd(), '.env') })
+
+/**
+ * Publish the commit a build came from as version.json. scripts/wait-for-pages-deploy.mjs
+ * reads it to tell when a push is live. GitHub Actions sets GITHUB_SHA.
+ */
+function publishCommit() {
+  return {
+    name: 'publish-commit',
+    apply: 'build',
+    generateBundle() {
+      const commit = process.env.GITHUB_SHA
+        || execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf-8' }).trim()
+      this.emitFile({ type: 'asset', fileName: 'version.json', source: `${JSON.stringify({ commit })}\n` })
+    },
+  }
+}
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
@@ -31,7 +48,7 @@ export default defineConfig(({ mode }) => {
       'import.meta.env.S3_PALETTE_CATALOG_RESOLVED': JSON.stringify(catalogResolved),
     },
     envPrefix: ['VITE_', 'S3_'],
-    plugins: [vue()],
+    plugins: [vue(), publishCommit()],
     resolve: {
       alias: {
         '@': path.resolve(process.cwd(), '.')

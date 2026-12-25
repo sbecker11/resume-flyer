@@ -33,6 +33,13 @@ Workflow: [`.github/workflows/deploy-github-pages.yml`](../.github/workflows/dep
 5. **After deploy**  
    Hard-refresh or verify the **new hashed** `index-*.js` in the Network tab so you are not on a cached old bundle.
 
+### Push and wait for the deploy
+
+- **`npm run deploy`** pushes `master`, waits until the new commit is live, notifies you (sound, and a macOS notification) and opens the site.
+- **`npm run pages:wait`** only waits, after a push you already made. Add `-- --open` to open the site.
+
+The build publishes its commit as **`version.json`** (see `vite.config.js`). `scripts/wait-for-pages-deploy.mjs` compares it with the local `HEAD` every 15 seconds. It stops early if the workflow failed, and gives up after 15 minutes.
+
 ### Console expectations
 
 - **No** `GET …/api/palette-catalog` **404** on production: intentional; prod skips `/api` palette routes.

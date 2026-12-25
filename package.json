@@ -44,6 +44,8 @@
     "parse-resume": "node scripts/run-parse-resume.mjs",
     "check:data": "node scripts/check-resume-data-consistency.mjs",
     "sync:master": "node scripts/sync-from-master.mjs",
+    "deploy": "git push origin master && npm run pages:wait -- --open",
+    "pages:wait": "node scripts/wait-for-pages-deploy.mjs",
     "pages:last-deploy": "node scripts/github-pages-last-deploy.mjs",
     "check:console-error": "node scripts/check-console-error-ratchet.mjs",
     "compliance": "node scripts/run-compliance-scan.mjs",
