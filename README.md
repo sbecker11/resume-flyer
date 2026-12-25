@@ -331,6 +331,14 @@ one or more return icons that serve as clickable links back to jobs that used th
 **Resume parser:** DOCX and PDF resumes are parsed at runtime. The app uses the **resume-parser** package to convert uploaded resumes into the resume-flyer data format of (jobs and skills). To work on or extend the parser locally, clone the resume-parser repo:  
 `git clone git@github.com:sbecker11/resume-parser.git`
 
+**Local setup:** the server will not start without the resume-parser venv. It must be named `venv`, in a `resume-parser` folder next to this one (or wherever `RESUME_PARSER_PROJECT_PATH` points):
+
+```bash
+cd ../resume-parser && python3 -m venv venv && venv/bin/pip install -e ".[dev]"
+```
+
+`.env` must also be unlocked; see [docs/SECRETS.md](docs/SECRETS.md). `node_modules` and `venv` hold files built for one kind of chip, so create them on each machine and never copy them between an Intel and an Apple silicon Mac.
+
 ## Cursor IDE with Vite
 
 The app is built with **Vite** and uses ES modules. Use **Cursor** (or another editor) with the project's dev script:
