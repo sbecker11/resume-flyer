@@ -24,7 +24,6 @@ import { reportError } from './modules/utils/errorReporting.mjs';
 import paletteRoutes from './modules/server/paletteRoutes.mjs';
 import syncDiagnosticsRoutes, { initializeEventDataDirectories } from './modules/server/syncDiagnosticsRoutes.mjs';
 import syncLogsRoutes, { initializeSyncLogsDirectory } from './modules/server/syncLogsRoutes.mjs';
-import complianceRoutes from './modules/server/complianceRoutes.mjs';
 import { setBackendPort } from './modules/server/devPorts.mjs';
 import { sendRouteError } from './modules/server/sendRouteError.mjs';
 import { createLocalDevQuitHandler } from './modules/server/localDevQuit.mjs';
@@ -2080,7 +2079,6 @@ app.post('/api/resumes/upload-stream', upload.single('resume'), async (req, res)
 app.use(paletteRoutes);
 app.use(syncDiagnosticsRoutes);
 app.use(syncLogsRoutes);
-app.use(complianceRoutes);
 
 // --- Start the server with port finding ---
 // --- Static File Serving ---
