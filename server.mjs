@@ -25,6 +25,7 @@ import paletteRoutes from './modules/server/paletteRoutes.mjs';
 import syncDiagnosticsRoutes, { initializeEventDataDirectories } from './modules/server/syncDiagnosticsRoutes.mjs';
 import syncLogsRoutes, { initializeSyncLogsDirectory } from './modules/server/syncLogsRoutes.mjs';
 import { setBackendPort } from './modules/server/devPorts.mjs';
+import { StartupError, checkPaletteCatalogConfig, checkResumeParser } from './modules/server/startupChecks.mjs';
 import { sendRouteError } from './modules/server/sendRouteError.mjs';
 import { createLocalDevQuitHandler } from './modules/server/localDevQuit.mjs';
 import { mergeSkillEntryInto } from './modules/server/skillMerge.mjs';
@@ -58,7 +59,6 @@ import {
     getCachedPaletteCatalogBundle,
     getLastPaletteCatalogSourceUrl,
 } from './modules/utils/paletteCatalogServerCache.mjs';
-import { resolvePaletteCatalogS3UrlFromRecord } from './modules/utils/paletteCatalogS3Url.mjs';
 import { getAnthropicApiKey, getParserSpawnEnv, getSkillInfoModel } from './modules/utils/anthropicEnv.mjs';
 import { callAnthropicMessages } from './modules/utils/anthropicLlm.mjs';
 import {
@@ -2185,41 +2185,11 @@ if (isMain) {
             const resumeParserProjectPath = process.env.RESUME_PARSER_PROJECT_PATH
                 ? path.resolve(PROJECT_ROOT, process.env.RESUME_PARSER_PROJECT_PATH)
                 : path.resolve(PROJECT_ROOT, RESUME_PARSER_PROJECT_PATH_RELATIVE_UNSET_ENV);
-            const pythonBin = path.join(resumeParserProjectPath, 'venv', 'bin', 'python3');
-
             // Validate parsed resumes directory early so later endpoints don't fail unexpectedly.
             await fs.mkdir(PARSED_RESUMES_DIR, { recursive: true });
 
-            await fs.access(resumeParserProjectPath);
-            await fs.access(pythonBin);
-
-            // Validate the module can be imported from that interpreter.
-            await new Promise((resolve, reject) => {
-                const child = spawn(pythonBin, ['-c', 'import resume_parser'], {
-                    stdio: ['ignore', 'pipe', 'pipe'],
-                    env: process.env,
-                    cwd: resumeParserProjectPath,
-                });
-                let stderr = '';
-                child.stderr.on('data', (d) => { stderr += d.toString(); });
-                const t = setTimeout(() => {
-                    try { child.kill('SIGTERM'); } catch {}
-                    reject(new Error('resume_parser import timed out'));
-                }, 10_000);
-                child.on('close', (code) => {
-                    clearTimeout(t);
-                    if (code === 0) resolve();
-                    else reject(new Error(`resume_parser import failed (code ${code}): ${stderr}`));
-                });
-                child.on('error', (err) => reject(err));
-            });
-
-            const s3Url = resolvePaletteCatalogS3UrlFromRecord(process.env);
-            if (!s3Url) {
-                throw new Error(
-                    'S3 palette catalog URL not configured (S3_COLOR_PALETTES_JSON_URL or S3_IMAGES_BUCKET + AWS_REGION/S3_REGION + S3_PALETTES_JSONL_KEY)'
-                );
-            }
+            await checkResumeParser(resumeParserProjectPath);
+            checkPaletteCatalogConfig(process.env, path.join(PROJECT_ROOT, '.env'));
 
             // Internet timing issues: retry transient fetch failures.
             const maxAttempts = 3;
@@ -2253,7 +2223,9 @@ if (isMain) {
             reportError(
                 e,
                 '[ResumeFlyer] Startup fast-fail',
-                'Verify resume-parser project/venv and palette catalog env (S3_COLOR_PALETTES_JSON_URL or S3_* values).'
+                e instanceof StartupError
+                    ? e.remedy
+                    : 'Check the network connection and that the S3 palette catalog can be reached, then start again.'
             );
             process.exit(1);
         }
