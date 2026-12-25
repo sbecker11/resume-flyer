@@ -29,6 +29,7 @@
   "main": "main.mjs",
   "scripts": {
     "dev": "npm run kill-listeners && node scripts/start-dev.mjs",
+    "dev:phone": "npm run kill-listeners && node scripts/start-dev.mjs --host",
     "dev:concurrent": "npm run kill-listeners && concurrently \"npm:node-server\" \"vite\" \"npm:open-chrome\"",
     "start": "npm run kill-listeners && concurrently \"npm run node-server\" \"npm run open-chrome\"",
     "node-server": "nodemon server.mjs",

@@ -1,6 +1,8 @@
 /**
  * Start dev servers with port cycling: find unused ports for backend and frontend,
  * then start the Node server and Vite with the correct proxy target.
+ * Pass --host (npm run dev:phone) to open the app to other devices on the same network;
+ * Vite then prints the "Network" address to use on a phone.
  * Reads EXPRESS_PORT and VITE_DEV_PORT from .env (see docs/REPLICATE-PORTS-CONFIG.md).
  */
 import { spawn } from 'child_process';
@@ -90,7 +92,7 @@ async function main() {
         console.warn('Backend may not be ready yet; starting Vite anyway.');
     }
 
-    const viteProc = spawn('npx', ['vite', '--port', String(frontendPort)], {
+    const viteProc = spawn('npx', ['vite', '--port', String(frontendPort), ...(process.argv.includes('--host') ? ['--host'] : [])], {
         cwd: root,
         env: {
             ...process.env,
