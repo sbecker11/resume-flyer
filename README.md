@@ -328,6 +328,7 @@ one or more return icons that serve as clickable links back to jobs that used th
 |--|--|--|
 | Node.js | 26 | Set in `.nvmrc`; with [nvm](https://github.com/nvm-sh/nvm), run `nvm install` in this folder. |
 | npm | 11 | Comes with Node 26. |
+| Vite | 6.4 | Installed by `npm install`. Later major versions have not been tested. |
 | Python | 3.10 or later | For the resume-parser venv. |
 | git-crypt | any recent | To unlock `.env`; see [docs/SECRETS.md](docs/SECRETS.md). |
 
