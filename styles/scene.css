@@ -735,6 +735,10 @@ body .biz-resume-div.selected[data-icon-set-selected-variant="white"] .img-icon,
 .biz-card-div .biz-details-edit-btn {
     margin-left: 3em;
 }
+/* The public (static) site cannot save edits, so it shows no pencils. See modules/core/hasServer.mjs. */
+html:not(.has-server) .biz-details-edit-btn {
+    display: none;
+}
 .biz-card-div .biz-details-edit-btn:hover,
 .biz-resume-div .biz-details-edit-btn:hover {
     opacity: 1;

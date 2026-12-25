@@ -93,6 +93,8 @@ const isUploadModalOpen = ref(false);
 const isManageModalOpen = ref(false);
 const resumeSelectorRef = ref(null);
 const canUpload = hasServer();
+// The public (static) site cannot save, so it offers no way into the editor.
+const canEditResume = hasServer();
 
 async function fetchResumeList() {
   try {
@@ -660,6 +662,7 @@ async function handleEditJobSkills(e) {
 }
 
 function handleOpenResumeDetails(e) {
+  if (!canEditResume) return;
   const d = e.detail || {};
   const { tab, jobIndex, educationKey } = d;
   if (!tab) return;
@@ -1205,11 +1208,11 @@ async function openSkillUrlEditPrompt(skillSlug) {
                                 <polyline points="20 6 9 17 4 12" />
                             </svg>
                         </div>
-                        <div class="resume-selector-divider"></div>
+                        <div v-if="canUpload" class="resume-selector-divider"></div>
                         <div
+                            v-if="canUpload"
                             class="resume-selector-item upload-option"
-                            :class="{ disabled: !canUpload }"
-                            @click.stop="canUpload && openUploadModal()"
+                            @click.stop="openUploadModal()"
                         >
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -1219,6 +1222,7 @@ async function openSkillUrlEditPrompt(skillSlug) {
                             <span>Upload Resume…</span>
                         </div>
                         <div
+                            v-if="canEditResume"
                             class="resume-selector-item upload-option"
                             @click.stop="openManageModal()"
                         >
@@ -1231,7 +1235,7 @@ async function openSkillUrlEditPrompt(skillSlug) {
                     </div>
                 </div>
                 <button
-                    v-if="currentResumeId && currentResumeId !== 'default'"
+                    v-if="canEditResume && currentResumeId && currentResumeId !== 'default'"
                     class="resume-details-btn"
                     @click="openDetailsModal('meta')"
                     title="Edit resume metadata, contact, certifications, categories"
