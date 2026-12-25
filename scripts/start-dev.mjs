@@ -10,10 +10,17 @@ import net from 'net';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
+import { assertEnvUnlocked } from './devStartup.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
 
+try {
+    assertEnvUnlocked(root);
+} catch (err) {
+    console.error(err.message);
+    process.exit(1);
+}
 dotenv.config({ path: path.join(root, '.env') });
 
 const DEFAULT_EXPRESS_PORT = 3001;
