@@ -182,7 +182,7 @@ export async function runCli(argv, io = {}) {
       notify(`${repo} deploy timed out`, `${short} ${subject}`, false);
       return 1;
     }
-    log(`  ${clock(elapsedSeconds())}  live: ${live ? live.slice(0, 7) : 'unknown'}`);
+    log(`  ${clock(elapsedSeconds())}  deployment in progress${live ? ` (site is at ${live.slice(0, 7)})` : ''}`);
     await sleep(args.intervalSeconds * 1000);
   }
 }

@@ -38,6 +38,8 @@ describe('wait-for-pages-deploy', () => {
         expect(io.fetchImpl.mock.calls[0][0]).toMatch(/^https:\/\/me\.github\.io\/site\/version\.json\?t=/);
         expect(io.notify).toHaveBeenCalledExactlyOnceWith('site is live', 'aaaaaaa Fix it', true);
         expect(io.open).toHaveBeenCalledWith('https://me.github.io/site/');
+        expect(lines[1]).toBe('  0m 00s  deployment in progress');
+        expect(lines[3]).toBe('  0m 30s  deployment in progress (site is at bbbbbbb)');
         expect(lines.at(-1)).toContain('Live after 0m 45s');
     });
 
