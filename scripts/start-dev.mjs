@@ -9,13 +9,14 @@ import { spawn } from 'child_process';
 import net from 'net';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import dotenv from 'dotenv';
-import { assertEnvUnlocked } from './devStartup.mjs';
+import { assertEnvUnlocked, importDotenv } from './devStartup.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
 
+let dotenv;
 try {
+    dotenv = await importDotenv();
     assertEnvUnlocked(root);
 } catch (err) {
     console.error(err.message);

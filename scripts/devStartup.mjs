@@ -11,3 +11,13 @@ export function assertEnvUnlocked(root) {
         throw new Error(`.env is still encrypted. ${UNLOCK_ENV_REMEDY}`);
     }
 }
+
+/** Load dotenv, the first package start-dev needs. A missing one means dependencies are not installed. */
+export async function importDotenv() {
+    try {
+        return (await import('dotenv')).default;
+    } catch (err) {
+        if (err.code !== 'ERR_MODULE_NOT_FOUND') throw err;
+        throw new Error('Dependencies are not installed. Run `npm install` first.', { cause: err });
+    }
+}

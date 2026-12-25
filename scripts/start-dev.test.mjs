@@ -28,4 +28,10 @@ describe('start-dev.mjs startup checks', () => {
         expect(run.stderr).toContain('git-crypt unlock ~/.git-crypt-keys/resume-flyer.key');
         expect(run.stdout).not.toContain('Using backend port');
     });
+
+    it('stops when dependencies are not installed and says to run npm install', () => {
+        const run = start();
+        expect(run.status).toBe(1);
+        expect(run.stderr.trim()).toBe('Dependencies are not installed. Run `npm install` first.');
+    });
 });
