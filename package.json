@@ -26,6 +26,9 @@
   "license": "MIT",
   "author": "Shawn Becker",
   "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
   "main": "main.mjs",
   "scripts": {
     "dev": "npm run kill-listeners && node scripts/start-dev.mjs",
