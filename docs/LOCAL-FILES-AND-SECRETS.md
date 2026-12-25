@@ -28,7 +28,7 @@ How **app state** and **.env** behave in each environment:
 
 | | **Local (with server)** | **GitHub Pages (static)** |
 |--|--------------------------|---------------------------|
-| **File** | **`.env`** in project root (gitignored). Copy from `.env.example`. Used by the Node server and by Vite (dev/build) for ports, proxy, and any `VITE_*` vars. | **No `.env` file.** The static site is pre-built; no server runs on GitHub Pages. |
+| **File** | **`.env`** in project root, tracked and encrypted with git-crypt. Unlock it with the key (see [SECRETS.md](SECRETS.md)); `.env.example` lists the variables. Used by the Node server and by Vite (dev/build) for ports, proxy, and any `VITE_*` vars. | **No `.env` file.** The static site is pre-built; no server runs on GitHub Pages. |
 | **Where config comes from** | `.env` (and `.env.example` as template). See [REPLICATE-PORTS-CONFIG.md](REPLICATE-PORTS-CONFIG.md). | **GitHub Actions workflow** (e.g. `.github/workflows/deploy-github-pages.yml`). Any value the *build* needs (e.g. `VITE_BASE` for the site’s base path) is set in the workflow’s `env:` for the build step. |
 | **Example file** | **`.env.example`** in project root — committed. Lists vars and defaults; never put secrets in it. | Not used. Do **not** put `.env.example` in `public/` — it would be served to the browser and is not needed for static hosting. |
 
