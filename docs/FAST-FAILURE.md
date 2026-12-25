@@ -42,7 +42,6 @@ The codebase uses **fast failure** and **consistent error reporting**: every err
 - `modules/composables/useKeyboardNavigation.mjs` – navigation error rethrows.
 - `modules/resume/infiniteScrollingContainer.mjs` – palette apply and onItemChange catch rethrow.
 - `modules/composables/useAppState.ts` – load retries throw after max; save and auto-save catch rethrow.
-- `modules/core/eventBus.mjs` – listener error rethrows.
 - `modules/composables/useResizeHandle.mjs` – updateLayout catch rethrows.
 - `modules/composables/useTimeline.mjs` – date parse catch rethrows.
 - `modules/composables/useParallaxVue3Enhanced.mjs` – render error rethrows.

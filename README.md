@@ -590,7 +590,7 @@ The project uses **singleton patterns** strategically to manage global state and
 **✅ Good Candidates:**
 
 - **Global state managers**: `stateManager`, `selectionManager`
-- **Event systems**: `eventBus`, `navigationAPI`
+- **Event systems**: `navigationAPI`
 - **Resource managers**: `viewport`, `colorPalette`
 - **Configuration systems**: App settings and preferences
 - **Service locators**: Central access points for shared services

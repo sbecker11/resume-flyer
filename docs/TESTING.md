@@ -53,7 +53,7 @@ Tests run under `environment: 'happy-dom'` (see `vitest.config.js`), so `documen
 **Pure modules (Node-only logic):**
 
 - **utils:** `paletteHelpers`, `utils`, `dateUtils`, `mathUtils`, `bizCardUtils`, `zUtils`, `paletteBundleFromImageMetadata`, `errorReporting`, `paletteCatalogValidate`, `paletteS3LoudError`, `skillUrlSync`
-- **core:** `eventBus`, `filters`, `cardConstants`, `InitializationPhases`, `dragStateManager`, `abstracts/BaseComponent`
+- **core:** `filters`, `cardConstants`, `dragStateManager`, `abstracts/BaseComponent`
 - **data:** `enrichedJobs`, `parseMjsExport`, `ResumeSkill`, `parsedResumeFormatValidator`
 - **server:** `modules/server/*.test.mjs` — `devRoutes` (palette and developer-diagnostics routes), pure helpers extracted from `server.mjs` (`resumeDataHelpers`, `skillMerge`, `localDevQuit`) plus `resumeRoutes.test.mjs`, which mounts the Express routes against a temp `parsed_resumes` directory and asserts the resume, state and skill-URL API.
 
