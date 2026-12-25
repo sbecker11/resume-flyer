@@ -1,0 +1,784 @@
+#resume-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    overflow: hidden;
+    background-color: var(--grey-darkest);
+    font-family: Arial, sans-serif;
+    container-type: inline-size;
+    container-name: resume-panel;
+}
+
+#resume-content-header {
+    background-color: var(--grey-dark);
+    color: white;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0; /* Fits children */
+}
+
+#resume-content-header .hero-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+#resume-content-header .hero-row .intro {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+#resume-content-header .about-pill-btn {
+    margin-left: auto;
+    flex-shrink: 0;
+    padding: 2px 10px;
+    min-height: 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: transparent;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 11px;
+    line-height: 1;
+    font-weight: 400;
+    cursor: pointer;
+    white-space: nowrap;
+}
+#resume-content-header .about-pill-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    border-color: rgba(255, 255, 255, 0.4);
+}
+#resume-content-header .about-pill-btn:focus {
+    outline: 2px solid rgba(255, 255, 255, 0.85);
+    outline-offset: 2px;
+}
+
+.about-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    /* Must exceed ResizeHandle (z-index: 10000) so modal stays on top */
+    z-index: 25000;
+}
+
+.about-modal {
+    width: min(720px, 95vw);
+    max-height: 80vh;
+    overflow: auto;
+    background-color: var(--grey-darkest);
+    color: white;
+    font-family: Arial, sans-serif;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    padding: 22px 18px 18px;
+    position: relative;
+}
+
+.about-modal-close {
+    position: absolute;
+    top: 11px;
+    right: 11px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    padding: 0;
+    font-size: 18px;
+    line-height: 1;
+    color: #c00;
+    background: #fff;
+    border: 1px solid #c00;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+}
+.about-modal-close:hover {
+    color: #f00;
+    border-color: #f00;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.about-modal-body {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+.about-modal-body p {
+    margin: 12px 0 0;
+}
+.about-modal-body a {
+    color: #9fd2ff;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.about-modal-body a:hover {
+    color: #c5e4ff;
+}
+
+.about-readme-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: #9fd2ff;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    font-size: 13px;
+    font-family: Arial, sans-serif;
+}
+.about-readme-link:hover {
+    color: #c5e4ff;
+}
+
+.about-modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+}
+.about-modal-actions .about-readme-link {
+    margin-top: 0;
+}
+.about-quit-btn {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    background-color: var(--grey-dark-6);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.8rem;
+    line-height: 1.15;
+    font-family: Arial, sans-serif;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.8);
+}
+.about-quit-btn:hover:not(:disabled) {
+    background-color: var(--grey-dark-7);
+}
+.about-quit-btn:focus {
+    outline: 2px solid rgba(255, 255, 255, 0.85);
+    outline-offset: 2px;
+}
+.about-quit-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+.about-quit-confirm {
+    margin-top: 14px;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.25);
+}
+.about-quit-confirm-title {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: Arial, sans-serif;
+}
+.about-quit-confirm-copy {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    font-family: Arial, sans-serif;
+    color: rgba(255, 255, 255, 0.88);
+}
+.about-quit-confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+}
+.about-quit-cancel {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    text-shadow: none;
+}
+.about-quit-cancel:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.08);
+}
+.about-quit-notice {
+    margin: 10px 0 0;
+    font-size: 13px;
+    line-height: 1.4;
+    font-family: Arial, sans-serif;
+    color: rgba(255, 255, 255, 0.85);
+}
+.about-quit-notice.is-error {
+    color: #ffb4b4;
+}
+
+#resume-content-listing {
+    flex-grow: 1;
+    /* overflow-y is now controlled by the ResumeListScrollContainer */
+    overflow-x: visible; /* bizCardLineItems (rDivs) must never be clipped by their container */
+    outline: none;
+    background-color: var(--grey-medium);
+    color: black; /* default for empty area; .biz-resume-div and .skill-resume-div set their own color */
+    position: relative; /* Needed for the absolute positioning of items by the scroller */
+    /* 8px padding on sides/top; bottom room for selected row box-shadow rings */
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 8px;
+    padding-bottom: 12px;
+    scroll-padding-bottom: 12px;
+    /* overflow is set by ResumeListScrollContainer.setupContainer() to 'auto' */
+    scroll-behavior: smooth; /* Enable smooth scrolling for all scrollIntoView and scrollTo operations */
+}
+
+/* Shared container for skill cards and rDiv list; same width/spacing for both */
+#resume-content-div.resume-content-div-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: var(--grey-dark-6);
+    overflow-x: visible;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+#resume-content-div-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+}
+
+/* scrollIntoView: keep selected row outer ring inside scrollport */
+#resume-content-listing .biz-resume-div.selected,
+#resume-content-listing .skill-resume-div.selected,
+#resume-content-listing .appended-skill-resume-div.selected {
+    scroll-margin-bottom: 12px;
+}
+
+/* Custom scrollbar to match the cDiv scrollbar */
+#resume-content-listing::-webkit-scrollbar {
+    width: 5px;
+}
+
+#resume-content-listing::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    cursor: ns-resize;
+}
+
+#resume-content-listing::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+}
+
+#resume-content-listing::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+#resume-divs-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+    position: relative; /* Needed for z-index to apply */
+    z-index: 100; /* High z-index to ensure it's on top of other elements */
+}
+.resume-divs-control-button {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 8px 4px;
+    background-color: var(--grey-dark-6);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.8rem;
+    line-height: 1.15;
+    white-space: nowrap;
+    transition: background-color 0.2s;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.8);
+}
+
+/* Narrow resume panel: 6 rows × 1 column */
+@container resume-panel (max-width: 159px) {
+    #resume-divs-controls {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Wide resume panel: 1 row × 6 columns */
+@container resume-panel (min-width: 480px) {
+    #resume-divs-controls {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+.resume-divs-control-button:hover:not(:disabled) {
+    background-color: var(--grey-dark-7);
+}
+
+.resume-divs-control-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Resume controls row - current resume indicator and resume manager button */
+/* Header controls row - color palette selector */
+.header-controls-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    width: 100%;
+}
+
+#color-palette-container {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 6px;
+    align-items: center;
+}
+
+.palette-image-btn {
+    flex: 0 0 32px;
+    width: 32px;
+    min-width: 32px;
+    max-width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    background: var(--grey-dark-6);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.palette-image-btn:hover:not(:disabled) {
+    background: var(--grey-dark-7);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+.palette-image-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.palette-image-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Above ResizeHandle (z-index: 10000); align with about-modal-overlay */
+    z-index: 25000;
+}
+.palette-image-modal {
+    position: relative;
+    background: rgba(30, 30, 30, 0.98);
+    border: 1px solid #555;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+/* Same as .skill-resume-div-close (circular, white bg, red border) */
+.palette-image-modal-close {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    left: auto;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    font-size: 18px;
+    line-height: 1;
+    color: #c00;
+    background: #fff;
+    border: 1px solid #c00;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    font-family: Arial, sans-serif;
+}
+.palette-image-modal-close:hover {
+    color: #f00;
+    border-color: #f00;
+    background: rgba(255, 255, 255, 0.9);
+}
+.palette-image-modal-img {
+    display: block;
+    max-width: 300px;
+    max-height: 300px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.palette-colormap-btn {
+    flex: 0 0 32px;
+    width: 32px;
+    min-width: 32px;
+    max-width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    background: var(--grey-dark-6);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.palette-colormap-btn img {
+    display: block;
+    border-radius: 2px;
+}
+.palette-colormap-btn:hover:not(:disabled) {
+    background: var(--grey-dark-7);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+.palette-colormap-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Palette color map modal — same overlay/chrome as the source-image modal (.palette-image-modal-*).
+   Grid container is a fixed 300x300px; total modal height grows by 30px (+padding) to fit the
+   saturation slider row below it without cramping the grid. */
+.palette-colormap-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Above ResizeHandle (z-index: 10000); align with about-modal-overlay / palette-image-modal-overlay */
+    z-index: 25000;
+}
+.palette-colormap-modal {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: rgba(30, 30, 30, 0.98);
+    border: 1px solid #555;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    /* 300px grid + 16px*2 padding + 30px for the saturation control below the grid */
+    height: 362px;
+    /* Draggable via usePointerDragOffset (pointerdown on chrome outside close btn / slider); touch-action: none avoids scroll interference while dragging. */
+    cursor: grab;
+    touch-action: none;
+}
+.palette-colormap-modal.is-dragging {
+    cursor: grabbing;
+}
+.palette-colormap-modal-close,
+.palette-colormap-saturation-input {
+    touch-action: auto;
+}
+/* Same as .palette-image-modal-close (circular, white bg, red border) */
+.palette-colormap-modal-close {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    left: auto;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    font-size: 18px;
+    line-height: 1;
+    color: #c00;
+    background: #fff;
+    border: 1px solid #c00;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    font-family: Arial, sans-serif;
+}
+.palette-colormap-modal-close:hover {
+    color: #f00;
+    border-color: #f00;
+    background: rgba(255, 255, 255, 0.9);
+}
+.palette-colormap-grid-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 300px;
+    width: 300px;
+    height: 300px;
+    max-width: 300px;
+    max-height: 300px;
+    background-color: var(--grey-medium);
+}
+.palette-colormap-grid {
+    display: grid;
+    gap: 3px;
+}
+.palette-colormap-swatch {
+    box-sizing: border-box;
+    border: 1px solid #fff;
+}
+.palette-colormap-empty {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+    text-align: center;
+    padding: 0 16px;
+}
+.palette-colormap-saturation-row {
+    flex: 0 0 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 6px;
+}
+.palette-colormap-saturation-label {
+    flex: 0 0 auto;
+    color: white;
+    font-size: 12px;
+    white-space: nowrap;
+}
+.palette-colormap-saturation-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    box-sizing: border-box;
+    accent-color: #0088cc;
+    border: 1px solid #fff;
+    border-radius: 4px;
+}
+
+#resume-divs-sorting-container {
+    position: relative;
+    display: flex;
+    width: 100%;
+}
+
+/* Resume selector + print button row */
+.resume-selector-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+/* Resume selector dropdown */
+.resume-selector {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.resume-selector-trigger {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 8px 10px;
+    background: linear-gradient(135deg, #2a5298 0%, #1e3a70 100%);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: bold;
+    font-size: 13px;
+    text-align: left;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    user-select: none;
+    transition: background 0.15s ease;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.resume-selector-trigger:focus-visible {
+    outline: 2px solid rgba(120, 190, 255, 0.95);
+    outline-offset: 2px;
+}
+
+.resume-selector-trigger:hover,
+.resume-selector-trigger.open {
+    background: linear-gradient(135deg, #3464b8 0%, #2a4e8a 100%);
+}
+
+.resume-selector-trigger .selector-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.resume-selector-trigger .chevron {
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+    opacity: 0.8;
+}
+
+.resume-selector-trigger .chevron.up {
+    transform: rotate(180deg);
+}
+
+.resume-selector-menu {
+    position: absolute;
+    top: calc(100% + 3px);
+    left: 0;
+    right: 0;
+    background: #1e1e2e;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+    z-index: 500;
+    overflow-y: auto;
+}
+
+.resume-selector-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    cursor: pointer;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.85);
+    transition: background 0.1s ease;
+}
+
+.resume-selector-item.disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    pointer-events: none; /* keep fully non-interactive */
+}
+
+.resume-selector-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+}
+
+.resume-selector-item.active {
+    color: #6ab0f5;
+    font-weight: bold;
+}
+
+.resume-selector-item .item-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.resume-selector-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 3px 0;
+}
+
+.resume-selector-item.upload-option {
+    color: #7ec8a0;
+    font-style: italic;
+}
+
+.resume-selector-item.upload-option:hover {
+    color: #9ee0b8;
+    background: rgba(126, 200, 160, 0.08);
+}
+
+.resume-details-btn,
+.print-resume-btn {
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    gap: 5px;
+    padding: 0 10px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.8rem;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.resume-details-btn:hover,
+.print-resume-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+#color-palette-selector {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 8px 12px;
+    background-color: var(--grey-dark-6);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.8);
+}
+
+#resume-divs-sorting-selector {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 8px 12px;
+    background-color: var(--grey-dark-6);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.8);
+}
+#color-palette-selector:hover,
+#resume-divs-sorting-selector:hover {
+    background-color: var(--grey-dark-7);
+}
+
+/* Style dropdown options for better visibility */
+#color-palette-selector option,
+#resume-divs-sorting-selector option {
+    background-color: #2a2a2a;
+    color: white;
+    padding: 8px;
+    font-weight: normal;
+}
+
+/* Resume-view skill card panel (v-if=false; appended copies use global block + scene.css). */
+.skill-resume-divs-panel {
+    flex-shrink: 0;
+    padding: 8px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: var(--grey-dark-6);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+/* rDiv styles in global block below */
+
+/* .viewer-label styling consolidated in AppContent.vue */

@@ -56,6 +56,9 @@ export default defineConfig({
         'modules/stores/appStore.mjs',
         'modules/utils/domUtils.mjs',
         'modules/utils/mathUtils.mjs',
+        // Moved from server.mjs unchanged: both routes answer 500 because the dependency scan
+        // they report on was removed (scanResults is undefined). Fix or delete, then drop this line.
+        'modules/server/complianceRoutes.mjs',
         // DOM-heavy modal helper with delegated listeners/innerHTML and cross-module globals.
         'modules/utils/skillInfoModal.mjs',
         // Large default state + migrations; covered by integration. Kept in report elsewhere.

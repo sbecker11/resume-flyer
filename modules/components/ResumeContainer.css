@@ -1,0 +1,570 @@
+/* Global styles for rDivs and skill-resume-div - not scoped to ensure they apply to dynamically created elements */
+/* Normal border/padding/outline/radius come from scene.css (shared .biz-card-div, .biz-resume-div rule). */
+
+/* skill-resume-div close button — layout/typography for card shell is in scene.css */
+.skill-resume-div-close {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    left: auto;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    font-size: 18px;
+    line-height: 1;
+    color: #c00;
+    background: #fff;
+    border: 1px solid #c00;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+}
+.skill-resume-div-close:hover {
+    color: #f00;
+    border-color: #f00;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.appended-skill-resume-div {
+    flex-shrink: 0;
+}
+
+/* rDiv removed from resume listing (red X) - same behavior as skill card red X */
+.biz-resume-div.r-div-removed-from-listing {
+    display: none !important;
+}
+
+/* Red X button on rDiv - remove from resume listing only */
+.biz-resume-div .r-div-close {
+    position: absolute;
+    top: 11px;
+    right: 11px;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    font-size: 18px;
+    line-height: 1;
+    color: #c00;
+    background: #fff;
+    border: 1px solid #c00;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+.biz-resume-div .r-div-close:hover {
+    color: #f00;
+    border-color: #f00;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* Base rDiv layout and sizing only. Spacing between items from flex container gap (ResumeListScrollContainer contentHolder). */
+.biz-resume-div.outline-section-label {
+    cursor: default;
+    background-color: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+.biz-resume-div.outline-section-label .outline-section-heading {
+    font-weight: 600;
+    font-size: 0.95rem;
+    opacity: 0.92;
+}
+.biz-resume-div[data-outline-depth="1"] { padding-left: 12px; }
+.biz-resume-div[data-outline-depth="2"] { padding-left: 24px; }
+.biz-resume-div[data-outline-depth="3"] { padding-left: 36px; }
+
+.biz-resume-div {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 100%;
+    height: auto !important;
+    min-height: fit-content;
+    max-height: none;
+    flex-shrink: 0;
+    flex-grow: 0;
+    flex-basis: auto;
+    position: relative !important;
+    overflow-x: hidden;
+    background-color: var(--data-background-color) !important;
+    color: var(--data-foreground-color) !important;
+    filter: none !important;
+    transition: height 0.2s;
+}
+
+/* 
+  Content container that flexes to fit all children
+*/
+.biz-resume-div .biz-resume-details-div {
+    /* Flexbox container for content sections */
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+
+    /* Auto-sizing */
+    width: 100%;
+    height: auto;
+    min-height: fit-content;
+
+    /* Flex child behavior */
+    flex-shrink: 0;
+    flex-grow: 1; /* Grow to fill parent rDiv */
+    flex-basis: auto;
+
+    /* Positioning context for close button */
+    position: relative;
+
+    /* Styling */
+    background-color: transparent !important;
+    border-radius: 25px !important;
+
+    /* Match scene cDiv: content inset comes from card padding only (no inner details wrapper inset) */
+    --details-gap: 12px;
+    padding: 0;
+    gap: var(--details-gap);
+}
+
+/* Force all nested children to have transparent backgrounds */
+.biz-resume-div .biz-resume-details-div * {
+    background-color: transparent !important;
+}
+
+/* Beats the rule above (* loses to two classes): inverted chip from skill modal / skill-card back-arrow */
+.biz-resume-div .biz-resume-details-div .biz-card-skill-title.skill-link-focused-from-modal {
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: baseline;
+    border-radius: 16px;
+    padding: 2px 6px;
+    margin: -2px -2px;
+    box-sizing: border-box;
+    background-color: var(
+        --data-link-color-selected,
+        var(--data-link-color, var(--data-foreground-color-selected, var(--data-foreground-color, currentColor)))
+    ) !important;
+    color: var(
+        --data-background-color-selected,
+        var(--data-background-color, var(--data-frame-background-color, #fff))
+    ) !important;
+    font-weight: 700;
+    opacity: 1 !important;
+}
+.biz-resume-div .biz-resume-details-div .biz-card-skill-title.skill-link-focused-from-modal * {
+    color: inherit !important;
+}
+
+/* Parent wrappers use opacity < 1; restore full strength for the inverted chip (matches scene). */
+.skills-list .skills-text:has(.skill-link-focused-from-modal),
+.description-content .job-description-item:has(.skill-link-focused-from-modal) {
+    opacity: 1;
+}
+
+/* Close button styling - positioned at top right */
+/* IMPORTANT: Must be more specific than .biz-resume-div .biz-resume-details-div * to override transparent */
+.biz-resume-div .biz-resume-details-div .biz-resume-close-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 24px !important;
+    min-height: 24px !important;
+    background: rgba(0, 0, 0, 0.8) !important; /* Override transparent - darker for better contrast */
+    border: 2px solid rgba(255, 255, 255, 0.5) !important; /* Thicker border */
+    border-radius: 4px;
+    padding: 0 !important; /* Remove padding so SVG fills button */
+    margin: 0 !important;
+    cursor: pointer;
+    color: #fff !important;
+    transition: all 0.2s;
+    opacity: 1 !important; /* Full opacity */
+    z-index: 1000;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto !important;
+    overflow: visible !important;
+}
+
+.biz-resume-div .biz-resume-details-div .biz-resume-close-btn:hover {
+    background: rgba(255, 0, 0, 0.9) !important; /* Bright red */
+    border-color: rgba(255, 255, 255, 0.8) !important;
+    transform: scale(1.1); /* Slight zoom on hover */
+}
+
+.biz-resume-div .biz-resume-details-div .biz-resume-close-btn svg {
+    display: block !important;
+    width: 16px !important;
+    height: 16px !important;
+    pointer-events: none;
+    flex-shrink: 0;
+}
+
+.job-description-item {
+    margin: 0;
+    padding: 0;
+}
+
+.biz-resume-div h4, .biz-resume-div p {
+    /* Let text wrap naturally */
+    margin: 0;
+    padding: 2px 0;
+    white-space: normal; /* Allow wrapping */
+    overflow: visible; /* Show all content */
+}
+
+/* Hovered state – 2px #929292 outer, 1px #0028fb inner (match scene.css biz/skill unselected hover) */
+.biz-resume-div:not(.selected).hovered {
+    background-color: var(--data-background-color-hovered) !important;
+    color: var(--data-foreground-color-hovered) !important;
+    padding: var(--data-normal-padding);
+    border: 1px solid #0028fb !important;
+    outline: 2px solid #929292 !important;
+    border-radius: var(--data-normal-border-radius) !important;
+    filter: none !important;
+}
+
+/* Selected state - same padding/border/width as normal (margin from container) */
+.biz-resume-div.selected {
+    background-color: var(--data-background-color-selected) !important;
+    color: var(--data-foreground-color-selected) !important;
+    padding: var(--data-normal-padding);
+    border: var(--data-normal-inner-border-width) solid #801a81 !important;
+    outline: none !important;
+    box-shadow:
+        0 0 0 3px #ffffff,
+        0 0 0 8px #801a81,
+        0 3px 12px rgba(128, 0, 128, 0.4) !important;
+    border-radius: var(--data-normal-border-radius) !important;
+    filter: none !important;
+}
+
+/* Skill rDiv normal/hovered/selected: defined in scene.css (same as biz, half border-radius). */
+
+/* Enhanced rDiv content styling with flexbox auto-sizing */
+
+/* Header section - flexbox container */
+.resume-header {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    
+    /* Auto-sizing */
+    width: 100%;
+    height: auto;
+    min-height: fit-content;
+    flex-shrink: 0;
+    
+    /* Keep employer ✎ clear of absolutely-positioned .r-div-close (22px + 11px inset + gap) */
+    padding-right: calc(40px - 1em);
+    box-sizing: border-box;
+    
+    /* Visual styling */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: var(--details-gap, 12px);
+    margin-bottom: 0; /* parent gap handles spacing */
+}
+
+.resume-header .biz-details-employer-wrap {
+    display: flex;
+    align-items: center;
+    gap: var(--details-gap, 12px);
+    flex-shrink: 0;
+    margin-bottom: var(--details-gap, 12px);
+    min-width: 0;
+    max-width: 100%;
+}
+.resume-header .biz-details-employer-wrap .biz-details-employer {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 0;
+    color: inherit;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.resume-header .biz-details-edit-btn,
+.resume-description .biz-details-edit-btn,
+.resume-skills .biz-details-edit-btn {
+    flex-shrink: 0;
+    padding: 2px 6px;
+    font-size: 12px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: inherit;
+    cursor: pointer;
+    opacity: 0.85;
+    position: relative;
+    z-index: 1;
+}
+.resume-header .biz-details-edit-btn:hover,
+.resume-description .biz-details-edit-btn:hover,
+.resume-skills .biz-details-edit-btn:hover {
+    opacity: 1;
+    border-color: transparent;
+}
+.resume-section-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: var(--details-gap, 12px);
+    margin: 0 0 var(--details-gap, 12px) 0;
+    flex-shrink: 0;
+}
+.resume-section-title-wrap h4 {
+    margin: 0;
+}
+
+.resume-header .biz-details-role {
+    font-size: 14px;
+    font-style: italic;
+    margin-bottom: var(--details-gap, 12px);
+    color: inherit;
+    opacity: 0.9;
+    flex-shrink: 0;
+}
+
+.resume-header .biz-details-dates {
+    font-size: 12px;
+    font-weight: normal;
+    margin-bottom: 0;
+    color: inherit;
+    opacity: 0.8;
+    flex-shrink: 0;
+}
+
+.resume-header .biz-details-debug-row {
+    font-size: 10px;
+    opacity: 0.85;
+    flex-shrink: 0;
+}
+
+.resume-header .biz-details-debug-row .job-number {
+    font-size: 11px;
+    font-weight: bold;
+    color: inherit;
+    opacity: 0.8;
+}
+
+/* Description section - flexbox container */
+.resume-description {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    
+    /* Auto-sizing */
+    width: 100%;
+    height: auto;
+    min-height: fit-content;
+    flex-shrink: 0;
+    
+    /* Spacing: parent gap handles separation; add bottom padding for edge */
+    padding-bottom: var(--details-gap, 12px);
+}
+
+.resume-description .resume-section-title-wrap h4 {
+    font-size: 13px;
+    font-weight: bold;
+    margin: 0;
+    color: inherit;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.9;
+    flex-shrink: 0;
+}
+
+.description-content {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    
+    font-size: 12px;
+    line-height: 1.4;
+    width: 100%;
+    height: auto;
+    flex-shrink: 0;
+    margin-top: calc(var(--details-gap, 12px) * 0.5); /* space below KEY ACHIEVEMENTS title */
+}
+
+/* Bulleted description items */
+.description-content .job-description-item {
+    display: flex;
+    align-items: flex-start;
+    margin: 0 0 var(--details-gap, 12px) 0;
+    padding: 0;
+    color: inherit;
+    opacity: 0.85;
+    flex-shrink: 0;
+    width: 100%;
+}
+.description-content .job-description-item:last-child {
+    margin-bottom: 0;
+}
+
+.description-content .job-description-item .bullet {
+    flex-shrink: 0;
+    margin-right: 6px;
+    color: inherit;
+    font-weight: bold;
+}
+
+.description-content .job-description-item .bullet-text {
+    flex: 1;
+    color: inherit;
+    line-height: 1.4;
+}
+
+/* Skills section - flexbox container */
+.resume-skills {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    
+    /* Auto-sizing */
+    width: 100%;
+    height: auto;
+    min-height: fit-content;
+    flex-shrink: 0;
+    
+    /* Spacing: parent gap handles separation from description */
+    padding-bottom: var(--details-gap, 12px);
+}
+
+.resume-skills .resume-section-title-wrap h4 {
+    font-size: 13px;
+    font-weight: bold;
+    margin: 0;
+    color: inherit;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.9;
+    flex-shrink: 0;
+}
+
+/* Single-line bulleted skills */
+.skills-list {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    
+    /* Auto-sizing */
+    width: 100%;
+    height: auto;
+    min-height: fit-content;
+    flex-shrink: 0;
+}
+
+.skills-list .bullet {
+    flex-shrink: 0;
+    margin-right: 6px;
+    color: inherit;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.skills-list .skills-text {
+    flex: 1;
+    color: inherit;
+    font-size: 12px;
+    line-height: 1.4;
+    opacity: 0.85;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Skill titles — show link styling for both stamped and lazy-resolved skills */
+.biz-card-skill-title[data-skill-card-id],
+.biz-card-skill-title[data-skill-name] {
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.biz-card-skill-title[data-skill-card-id]:hover,
+.biz-card-skill-title[data-skill-name]:hover {
+    font-weight: bold;
+    font-style: italic;
+}
+
+.biz-card-skill-title[data-skill-card-id]:focus-visible,
+.biz-card-skill-title[data-skill-name]:focus-visible {
+    outline: 2px solid var(--data-link-color, #2563eb);
+    outline-offset: 2px;
+}
+
+/* Project links section - flexbox container (Project GitHub Repo URL / Project GitHub Pages URL) */
+.resume-project-links {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+
+    width: 100%;
+    height: auto;
+    min-height: fit-content;
+    flex-shrink: 0;
+
+    padding-bottom: var(--details-gap, 12px);
+}
+
+.resume-project-links .resume-section-title-wrap h4 {
+    font-size: 13px;
+    font-weight: bold;
+    margin: 0;
+    color: inherit;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.9;
+    flex-shrink: 0;
+}
+
+.project-links-content {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    font-size: 12px;
+    line-height: 1.4;
+    width: 100%;
+    flex-shrink: 0;
+    margin-top: calc(var(--details-gap, 12px) * 0.5);
+}
+
+.resume-project-link-row {
+    color: inherit;
+    opacity: 0.85;
+    margin: 0 0 4px 0;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+.resume-project-link-row:last-child {
+    margin-bottom: 0;
+}
+
+.resume-project-link-label {
+    font-weight: bold;
+    margin-right: 4px;
+}
+
+.resume-project-link-url {
+    color: inherit;
+    text-decoration: underline;
+    word-break: break-all;
+}
+.resume-project-link-url:hover,
+.resume-project-link-url:focus-visible {
+    opacity: 1;
+    font-weight: bold;
+}

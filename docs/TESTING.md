@@ -55,7 +55,7 @@ Tests run under `environment: 'happy-dom'` (see `vitest.config.js`), so `documen
 - **utils:** `paletteHelpers`, `utils`, `dateUtils`, `mathUtils`, `bizCardUtils`, `zUtils`, `paletteBundleFromImageMetadata`, `errorReporting`, `paletteCatalogValidate`, `paletteS3LoudError`, `skillUrlSync`
 - **core:** `eventBus`, `filters`, `cardConstants`, `InitializationPhases`, `dragStateManager`, `abstracts/BaseComponent`
 - **data:** `enrichedJobs`, `parseMjsExport`, `ResumeSkill`, `parsedResumeFormatValidator`
-- **server:** `modules/server/*.test.mjs` — pure helpers extracted from `server.mjs` (`resumeDataHelpers`, `skillMerge`, `localDevQuit`) plus `resumeRoutes.test.mjs`, which mounts the Express routes against a temp `parsed_resumes` directory and asserts the resume, state and skill-URL API.
+- **server:** `modules/server/*.test.mjs` — `devRoutes` (palette and developer-diagnostics routes), pure helpers extracted from `server.mjs` (`resumeDataHelpers`, `skillMerge`, `localDevQuit`) plus `resumeRoutes.test.mjs`, which mounts the Express routes against a temp `parsed_resumes` directory and asserts the resume, state and skill-URL API.
 
 **Resume list / items controllers (happy-dom):** `modules/resume/*.test.mjs` — `ResumeListController`, `ResumeItemsController`, `resumeListScrollContainer`, `resumeReinitializer`, `resumeSystemInitializer`, `reparseHistory`. Shared fixtures live in `modules/resume/testFixtures.mjs` (`fixtureJobs()`, `createJobsDependencyStub()`, `mountResumeListDom()`, `listedJobNumbers()`).
 
