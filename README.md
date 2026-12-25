@@ -322,6 +322,17 @@ one or more return icons that serve as clickable links back to jobs that used th
 
 # Run the `resume-flyer` web app using Cursor with Claude Code agent
 
+## Requirements
+
+| Tool | Version | Notes |
+|--|--|--|
+| Node.js | 26 | Set in `.nvmrc`; with [nvm](https://github.com/nvm-sh/nvm), run `nvm install` in this folder. |
+| npm | 11 | Comes with Node 26. |
+| Python | 3.10 or later | For the resume-parser venv. |
+| git-crypt | any recent | To unlock `.env`; see [docs/SECRETS.md](docs/SECRETS.md). |
+
+Developed on macOS, on both Intel and Apple silicon, with Node 26.12.0 and npm 11.20.0. CI runs the tests on Linux with the Node version in `.nvmrc`.
+
 ## Clone this repo to your local development folder
 
 `cd <your-local-dev-folder>`  
