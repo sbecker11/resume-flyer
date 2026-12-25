@@ -477,7 +477,11 @@
       "GitHub Actions"
     ],
     "outlineIndex": "1.1.11",
-    "projectGithubRepoUrl": "https://github.com/sbecker11/s3-file-intake"
+    "projectGithubRepoUrl": "https://github.com/sbecker11/s3-file-intake",
+    "matrixMonths": 1,
+    "matrixEvidenceIds": [
+      "proj-s3-file-intake"
+    ]
   },
   {
     "index": 13,

@@ -11,8 +11,8 @@
   "fileSize": 16663,
   "derivedSnapshotHash": "34884801841ad95ed42011c360d4bd818c5cee975280ed4a6e3c5876c943ee24",
   "masterSync": {
-    "syncedAt": "2026-12-22T20:02:12.840Z",
-    "masterSha256": "a17b4f8bd7865b3c4adf167b49e2ea06c7474c8752df2e4d30e1fc68a439a6a5",
-    "catalogSha256": "bc71dddd986f847465cdd61caa0baa8b539be9415c5654feaf7bbbbba4165928"
+    "syncedAt": "2026-12-25T00:14:20.437Z",
+    "masterSha256": "f7f092a7cac7033c7f7185865555766de50aa2bcfe0a1f96f12b730a7f09faa2",
+    "catalogSha256": "8275ee45a6659137388c1120dac72e14c7ec78a957325cebadb126b68ebd3e48"
   }
 }
