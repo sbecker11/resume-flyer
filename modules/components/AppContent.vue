@@ -1,5 +1,5 @@
 <template>
-  <div id="app-container" :class="appContainerClass">
+  <div id="app-container" :class="[appContainerClass, paneClass]">
     <!-- Scene Container -->
     <SceneContainer
       :sceneContainerStyle="sceneContainerStyle"
@@ -24,7 +24,7 @@
         </div>
       </div>
       <!-- Resume Viewer Label - positioned inside resume container like Scene Viewer -->
-      <div id="resume-view-label">
+      <div v-if="showViewerLabels" id="resume-view-label">
         <span class="viewer-label">Resume Viewer ({{ roundedResumePercentage }}%)</span>
       </div>
     </div>
@@ -57,6 +57,8 @@
       />
     </div>
 
+    <button v-if="isSinglePane" type="button" class="pane-toggle" @click="togglePane">{{ toggleLabel }}</button>
+
   </div>
 </template>
 
@@ -79,6 +81,8 @@ import { useParallaxEnhanced } from '../composables/useParallaxVue3Enhanced.mjs'
 import { useColorPalette } from '../composables/useColorPalette.mjs'
 import { useLayoutToggle } from '../composables/useLayoutToggle.mjs'
 import { useResizeHandle } from '../composables/useResizeHandle.mjs'
+import { useSinglePane } from '@/modules/composables/useSinglePane.mjs'
+import { hasServer } from '@/modules/core/hasServer.mjs'
 import { useAppState, loadStateFromDefaultFile } from '../composables/useAppState.ts'
 import { get_filterStr_from_z } from '../core/filters.mjs'
 import { selectionManager } from '../core/selectionManager.mjs'
@@ -135,6 +139,9 @@ const secondContainer = computed(() => store.orientation === 'scene-left' ? 'res
 
 // Resize handle functionality
 const { sceneContainerStyle } = useResizeHandle()
+// "Scene Viewer (50%)" labels are a layout aid for local development, not for visitors.
+const showViewerLabels = hasServer()
+const { isSinglePane, paneClass, toggleLabel, togglePane } = useSinglePane()
 
 // Color palette management
 const { loadPalettes, applyCurrentPaletteToAllElements } = useColorPalette()
@@ -515,6 +522,9 @@ async function overwriteAppVariablesFromDefaultFile() {
       store.focalPoint.x = focalPoint.x
       store.focalPoint.y = focalPoint.y
     }
+
+    // No stored card means "whatever startup selected" (the first card in the listing).
+    if (settings.selectedBizCard == null && settings.selectedSkillCard == null) return
 
     const card = runtimeCardFromBizRef(settings.selectedBizCard)
       || runtimeCardFromSkillRef(settings.selectedSkillCard)
@@ -1178,21 +1188,50 @@ watch(orientation, (newOrientation) => {
    RESPONSIVE DESIGN
    ============================================================================= */
 
-@media (max-width: 768px) {
-  #app-container {
-    flex-direction: column;
-  }
-  
-  #scene-container,
-  #resume-container {
-    min-height: 50vh;
-  }
-  
-  #scene-view-label,
-  #resume-view-label {
-    font-size: 10px;
-    padding: 2px 6px;
-  }
+/* Phone: one pane at a time (see useSinglePane.mjs). Both panes stay laid out at full size. */
+#app-container.single-pane > :deep(#scene-container),
+#app-container.single-pane > #resume-container {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+#app-container.single-pane > :deep(#resize-handle),
+#app-container.single-pane :deep(#scene-view-label),
+#app-container.single-pane #resume-view-label {
+  display: none !important;
+}
+
+#app-container.single-pane--resume > :deep(#scene-container),
+#app-container.single-pane--resume > :deep(#scene-container *),
+#app-container.single-pane--resume > #bulls-eye,
+#app-container.single-pane--resume > #focal-point,
+#app-container.single-pane--scene > #resume-container,
+#app-container.single-pane--scene > #resume-container :deep(*) {
+  visibility: hidden !important;
+}
+
+.pane-toggle {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 10001;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 22px;
+  background: #1f3f8f;
+  color: #fff;
+  font: 600 16px Arial, sans-serif;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+.pane-toggle:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
 }
 
 /* =============================================================================

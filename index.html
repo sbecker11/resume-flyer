@@ -13,7 +13,14 @@
        See docs/TROUBLESHOOTING.md for the issue this prevents. -->
   <meta name="color-scheme" content="dark"/>
 
-  <title>Resume Flyer (local)</title>
+  <title>Shawn Becker: interactive résumé | Resume Flyer</title>
+  <meta name="description" content="Explore Shawn Becker's résumé as a 3D timeline: 30+ years of software, data and AI engineering jobs, portfolio projects and the skills behind each one."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Shawn Becker: interactive résumé"/>
+  <meta property="og:description" content="A 3D timeline of software, data and AI engineering jobs, projects and skills."/>
+  <meta property="og:url" content="https://sbecker11.github.io/resume-flyer/"/>
+  <meta property="og:image" content="https://sbecker11.github.io/resume-flyer/og-image.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
   <!-- Base-relative so GitHub Pages (VITE_BASE /repo/) resolves correctly; avoids /favicon.ico 404 at site root -->
   <link rel="icon" type="image/x-icon" href="./favicon.ico" />
 
@@ -45,9 +52,7 @@
   <script>
     (function setRuntimeTitle() {
       const host = window.location.hostname || '';
-      document.title = host.endsWith('github.io')
-        ? 'Resume Flyer (@githubpages)'
-        : 'Resume Flyer (local)';
+      if (!host.endsWith('github.io')) document.title = 'Resume Flyer (local)';
     })();
   </script>
 

@@ -1,7 +1,8 @@
-import { describe, it, expect } from 'vitest'
+import { afterEach, describe, it, expect, vi } from 'vitest'
 import {
   getSyntheticPointerForAutoscrollDirection,
   getScenePageScrollTarget,
+  isTouchOnlyDevice,
 } from './useSceneAutoScroll.mjs'
 
 describe('getSyntheticPointerForAutoscrollDirection', () => {
@@ -33,5 +34,18 @@ describe('getScenePageScrollTarget', () => {
   it('clamps at top and bottom edges', () => {
     expect(getScenePageScrollTarget(50, 200, 1200, 'up')).toBe(0)
     expect(getScenePageScrollTarget(900, 200, 1200, 'down')).toBe(1000)
+  })
+})
+
+describe('isTouchOnlyDevice', () => {
+  afterEach(() => vi.restoreAllMocks())
+
+  it('is true only when the device reports no hover', () => {
+    const matchMedia = vi.spyOn(window, 'matchMedia')
+    matchMedia.mockReturnValue({ matches: true })
+    expect(isTouchOnlyDevice()).toBe(true)
+    expect(matchMedia).toHaveBeenCalledWith('(hover: none)')
+    matchMedia.mockReturnValue({ matches: false })
+    expect(isTouchOnlyDevice()).toBe(false)
   })
 })

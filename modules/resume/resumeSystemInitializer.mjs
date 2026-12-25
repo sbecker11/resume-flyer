@@ -13,6 +13,7 @@ import { resumeItemsController } from '../resume/ResumeItemsController.mjs';
 import { ResumeListScrollContainer } from './resumeListScrollContainer.mjs';
 import { selectionManager } from '../core/selectionManager.mjs';
 import { getGlobalJobsDependency } from '../composables/useJobsDependency.mjs';
+import { hasServer } from '../core/hasServer.mjs';
 import { setJobColorIndex } from '../utils/paletteHelpers.mjs';
 import { reportError } from '../utils/errorReporting.mjs';
 
@@ -185,21 +186,23 @@ export async function initializeResumeSystem(resumeId = null) {
         
         console.log('[ResumeContainer] Resume system ready');
         
-        // Create a visual indicator that shows the resume system status
-        const indicator = document.createElement('div');
-        indicator.id = 'resume-system-indicator';
-        indicator.style.cssText = 'position: fixed; bottom: 10px; left: 10px; background: green; color: white; padding: 5px; z-index: 9999; font-size: 12px; line-height: 1.2;';
+        // Local development only: a short-lived badge showing the resume system status.
+        if (hasServer()) {
+            const indicator = document.createElement('div');
+            indicator.id = 'resume-system-indicator';
+            indicator.style.cssText = 'position: fixed; bottom: 10px; left: 10px; background: green; color: white; padding: 5px; z-index: 9999; font-size: 12px; line-height: 1.2;';
         
-        const totalJobs = jobsData.length;
-        const rlc = window.resumeFlyer?.resumeListController;
-        const createdDivs = rlc?.bizResumeDivs?.length || 0;
-        const scrollItemCount = rlc?.scrollContainer?.originalItems?.length || 0;
+            const totalJobs = jobsData.length;
+            const rlc = window.resumeFlyer?.resumeListController;
+            const createdDivs = rlc?.bizResumeDivs?.length || 0;
+            const scrollItemCount = rlc?.scrollContainer?.originalItems?.length || 0;
         
-        indicator.innerHTML = `✅ Resume System (Vue3)<br/>Jobs: ${totalJobs}<br/>Divs: ${createdDivs}<br/>Scroll: ${scrollItemCount}`;
-        document.body.appendChild(indicator);
+            indicator.innerHTML = `✅ Resume System (Vue3)<br/>Jobs: ${totalJobs}<br/>Divs: ${createdDivs}<br/>Scroll: ${scrollItemCount}`;
+            document.body.appendChild(indicator);
         
-        // Remove the indicator after 5 seconds  
-        setTimeout(() => indicator.remove(), 5000);
+            // Remove the indicator after 5 seconds  
+            setTimeout(() => indicator.remove(), 5000);
+        }
         
         return true;
     } catch (error) {

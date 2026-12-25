@@ -13,7 +13,7 @@
       </div>
       <!-- ConnectionLines removed during Vue 3 migration cleanup -->
     </div>
-    <div id="scene-view-label">
+    <div v-if="showViewerLabels" id="scene-view-label">
       <span class="viewer-label">Scene Viewer ({{ roundedScenePercentage }}%)</span>
     </div>
     <!-- Scroll indicators: Up/Down during autoscroll; Top/Bottom when at scroll edge -->
@@ -43,6 +43,7 @@ import { injectGlobalElementRegistry } from '../composables/useGlobalElementRegi
 import { useAppState } from '../composables/useAppState.ts'
 
 // Selection management
+import { hasServer } from '../core/hasServer.mjs'
 import { selectionManager } from '../core/selectionManager.mjs'
 import {
   registerTimelineReinit,
@@ -58,6 +59,7 @@ const sceneContainerInstanceId = ++window.__sceneContainerInstanceCounter
 console.log(`🎬 [SceneContainer] Creating instance #${sceneContainerInstanceId}`)
 
 const { appState, updateAppState } = useAppState()
+const showViewerLabels = hasServer()
 let sceneContentScrollTimeoutId = null
 const SCROLL_PERSIST_DEBOUNCE_MS = 300
 

@@ -161,6 +161,14 @@ export function getSyntheticPointerForAutoscrollDirection(containerRect, content
   return { clientX, clientY }
 }
 
+/**
+ * True on touch-only devices. A tap leaves the emulated mouse where the finger landed, so
+ * edge autoscroll would run on by itself; touch users scroll the scene by swiping.
+ */
+export function isTouchOnlyDevice() {
+  return typeof window !== 'undefined' && window.matchMedia?.('(hover: none)')?.matches === true
+}
+
 function clamp(val, minVal, maxVal) {
   return Math.max(minVal, Math.min(maxVal, val))
 }
@@ -285,6 +293,7 @@ export function useSceneAutoScroll(getSceneContent, getSceneContainer) {
   }
 
   function isPointerInSceneContainer(clientX, clientY) {
+    if (isTouchOnlyDevice()) return false
     const container = getSceneContainer()
     if (!container?.isConnected) return false
     const rect = container.getBoundingClientRect()
@@ -366,6 +375,7 @@ export function useSceneAutoScroll(getSceneContent, getSceneContainer) {
   }
 
   function evaluateAutoScrollAtPointer(clientX, clientY, { forceVelocityUpdate = false } = {}) {
+    if (isTouchOnlyDevice()) return
     const content = getSceneContent()
     const container = getSceneContainer()
     if (!content || !container || !container.isConnected) return

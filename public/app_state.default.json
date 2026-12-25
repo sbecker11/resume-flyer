@@ -17,12 +17,8 @@
       "mode": "following"
     },
     "currentResumeId": "shawn-becker-full-resume-indexed",
-    "selectedBizCard": {
-      "card-id": 20
-    },
-    "selectedSkillCard": {
-      "card-id": 35
-    },
+    "selectedBizCard": null,
+    "selectedSkillCard": null,
     "resume": {
       "sortRule": {
         "field": "startDate",
@@ -33,7 +29,7 @@
       "colorPalette": "mitzibushi-red.json"
     },
     "scrollPositions": {
-      "sceneContentScrollTop": 1301
+      "sceneContentScrollTop": 0
     }
   },
   "system-constants": {
