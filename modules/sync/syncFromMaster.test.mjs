@@ -398,3 +398,35 @@ describe('planSync card names, added links and part-of-job months', () => {
     expect(bad.report.problems.join('\n')).toMatch(/"Nowhere": the master has no such job/);
   });
 });
+
+describe('skill definitions', () => {
+  const plan = (skill_definitions, edit = () => {}) => {
+    const cur = current();
+    edit(cur.skills);
+    return planSync({ current: cur, master: MASTER, catalog: { ...CATALOG, ...(skill_definitions && { skill_definitions }) }, config: CONFIG });
+  };
+
+  it('puts a definition on the matching skill, ignoring case, and keeps it through the write path', () => {
+    const { data, report, changed } = plan({ TERRAFORM: '  Infrastructure\n as code. ', Nonesuch: 'x' });
+    expect(data.skills.Terraform.definition).toBe('Infrastructure as code.');
+    expect(normalizeResumeData(data).skills.Terraform.definition).toBe('Infrastructure as code.');
+    expect(report.definitions).toMatchObject({ added: ['Terraform'], unmatched: ['Nonesuch'] });
+    expect(changed).toBe(true);
+    expect(formatSyncReport(report)).toContain('no such skill: Nonesuch');
+  });
+
+  it('reports a changed definition and removes one the catalog dropped', () => {
+    const { data, report } = plan({ Terraform: 'New.' }, (skills) => {
+      skills.Terraform.definition = 'Old.';
+      skills.Bash.definition = 'Gone.';
+    });
+    expect(data.skills.Terraform.definition).toBe('New.');
+    expect(data.skills.Bash).not.toHaveProperty('definition');
+    expect(report.definitions).toMatchObject({ changed: ['Terraform'], removed: ['Bash'] });
+  });
+
+  it('leaves definitions alone when the catalog has no skill_definitions', () => {
+    const { data } = plan(null, (skills) => { skills.Terraform.definition = 'Kept.'; });
+    expect(data.skills.Terraform.definition).toBe('Kept.');
+  });
+});

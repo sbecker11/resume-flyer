@@ -10,7 +10,8 @@
  *     skill links: the master's index tags and skill tags;
  *   - job dates: the master, except entries under a `commitDatedSections` section, whose
  *     dates are the first and last month with a commit in the catalog;
- *   - matrixMonths / matrixEvidenceIds on each job: the catalog.
+ *   - matrixMonths / matrixEvidenceIds on each job: the catalog;
+ *   - `definition` on a skill (the text its "?" pop-up shows): the catalog's `skill_definitions`.
  *
  * Skill links are never removed silently. A link the master does not state stays on the
  * job; the report says whether the catalog's evidence text supports it, unless the link is
@@ -107,7 +108,7 @@ function rowMonths(row) {
  * @param {{
  *   current: { jobs: object[], skills: Record<string, object>, education?: Record<string, object>, categories?: Record<string, object> },
  *   master: ReturnType<typeof import('./masterResume.mjs').parseMasterResume>,
- *   catalog: { engagements?: object[], projects?: object[] },
+ *   catalog: { engagements?: object[], projects?: object[], skill_definitions?: Record<string, string> },
  *   config?: {
  *     aliases?: Record<string, string>,
  *     employerAliases?: Record<string, string>,
@@ -155,6 +156,7 @@ export function planSync({ current, master, catalog, config = {}, skillUrls = {}
     removedLinks: [],
     removedSkills: [],
     renamedSkills: [],
+    definitions: { added: [], changed: [], removed: [], unmatched: [] },
     linkMonths: [],
     genericTagsLeftAsText: [],
     confirmedLinks: [],
@@ -568,6 +570,31 @@ export function planSync({ current, master, catalog, config = {}, skillUrls = {}
     }
   }
 
+  // ---- skill definitions: the text a card's "?" pop-up shows ------------------------------
+  // A catalog written before skill_definitions existed says nothing about them; leave them be.
+  if (catalog?.skill_definitions && typeof catalog.skill_definitions === 'object') {
+    const wanted = new Map();
+    for (const [name, text] of Object.entries(catalog.skill_definitions)) {
+      const definition = String(text ?? '').replace(/\s+/g, ' ').trim();
+      if (!definition) continue;
+      const hit = Object.entries(skills).find(([key, skill]) => lower(key) === lower(name) || lower(skill?.name) === lower(name));
+      if (hit) wanted.set(hit[0], definition);
+      else report.definitions.unmatched.push(name);
+    }
+    for (const [key, skill] of Object.entries(skills)) {
+      const before = skill?.definition;
+      const after = wanted.get(key);
+      if (before === after) continue;
+      if (after === undefined) {
+        delete skill.definition;
+        report.definitions.removed.push(displayName(key));
+      } else {
+        skill.definition = after;
+        report.definitions[before === undefined ? 'added' : 'changed'].push(displayName(key));
+      }
+    }
+  }
+
   // ---- what the sync leaves alone -------------------------------------------------------
   const linked = new Set(tagKeys.keys());
   report.unlinkedTags = [...new Set(master.unlinkedTags)].filter((tag) => !linked.has(tag) && !isGenericTag(tag));
@@ -577,6 +604,9 @@ export function planSync({ current, master, catalog, config = {}, skillUrls = {}
     || report.newSkills.length > 0
     || report.removedSkills.length > 0
     || report.renamedSkills.length > 0
+    || report.definitions.added.length > 0
+    || report.definitions.changed.length > 0
+    || report.definitions.removed.length > 0
     || report.educationLinksAdded.length > 0
     || report.orderChanged
     || JSON.stringify(nextJobs) !== JSON.stringify(currentJobs);
@@ -654,6 +684,12 @@ export function formatSyncReport(report, { verbose = false } = {}) {
   if (report.renamedSkills.length) {
     section('Skill cards renamed by a skillNames rule');
     for (const row of report.renamedSkills) lines.push(`${row.from} → ${row.to}`);
+  }
+  if (Object.values(report.definitions).some((names) => names.length)) {
+    section('Skill definitions (shown by the "?" on a skill card)');
+    for (const [what, names] of Object.entries(report.definitions)) {
+      if (names.length) lines.push(`${what === 'unmatched' ? 'no such skill' : what}: ${names.join(', ')}`);
+    }
   }
   if (report.linkMonths.length) {
     section('Skills counted for part of a job (linkMonths)');

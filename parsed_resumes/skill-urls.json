@@ -99,6 +99,10 @@
     "CATIA": {
       "url": "https://en.wikipedia.org/wiki/CATIA",
       "updatedAt": "2026-11-12T18:36:03.549Z"
+    },
+    "Z3": {
+      "url": "https://github.com/Z3Prover/z3#z3",
+      "updatedAt": "2026-12-30T02:09:33.000Z"
     }
   }
 }

@@ -1,8 +1,9 @@
 /**
  * skillInfoModal.mjs
  *
- * Shared utility: fetch a skill's LLM-generated definition from the server
- * and display it in a modal overlay.
+ * Shared utility: display a skill's definition in a modal overlay. The skill's own
+ * `definition` (skills.json, synced from jobs_skills_map.yaml) is shown when there is one;
+ * otherwise an LLM-generated one is fetched from the server.
  *
  * On static hosts (GitHub Pages) or when the LLM API is unavailable, the
  * modal still opens with a Wikipedia (or configured) link — without a
@@ -67,6 +68,18 @@ export function resolveSkillInfoSourceUrl(slug, displayName, skillsData = null) 
     const custom = data?.[slug]?.url;
     if (isAbsoluteHttpUrl(custom)) return String(custom).trim();
     return buildSkillInfoSourceUrl(slug, displayName);
+}
+
+/**
+ * The definition written by the résumé's owner, or '' when the skill has none.
+ * @param {string} slug
+ * @param {Record<string, { definition?: string }>|null} [skillsData]
+ * @returns {string}
+ */
+export function resolveSkillDefinition(slug, skillsData = null) {
+    const data = skillsData ?? getGlobalJobsDependency().getSkillsData?.() ?? {};
+    const definition = data?.[slug]?.definition;
+    return typeof definition === 'string' ? definition.trim() : '';
 }
 
 // Single global delegated listener — survives any innerHTML replacement on cards.
@@ -753,6 +766,13 @@ export async function openSkillInfoModal(slug, displayName, cardEl = null) {
 
     const sourceUrl = resolveSkillInfoSourceUrl(slug, displayName);
     const sourceLinkHtml = `<p class="skill-info-summary"><span>(<a class="skill-info-source-link" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(sourceUrl)}</a>)</span></p>`;
+
+    const definition = resolveSkillDefinition(slug);
+    if (definition) {
+        setModalContent(modal, displayName || slug,
+            `<p class="skill-info-summary">${escapeHtml(definition)}</p>${sourceLinkHtml}${bizLinksHtml}`);
+        return;
+    }
 
     if (!hasServer()) {
         // Static host: no OpenAI API — Wikipedia/source link + associated jobs only.

@@ -1199,9 +1199,11 @@
   },
   "Z3": {
     "name": "Z3",
+    "url": "https://github.com/Z3Prover/z3#z3",
     "jobIDs": [
       9
-    ]
+    ],
+    "definition": "Microsoft's open-source SMT (logic) solver. comms-migration uses it to detect email rules whose conditions can never match."
   },
   "Zsh": {
     "name": "Zsh",

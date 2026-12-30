@@ -782,7 +782,7 @@
       "<a href=\"#\">[JD evaluation]</a>",
       "<a href=\"#\">[résumé generation]</a>",
       "<a href=\"#\">[cover-letter generation]</a>",
-      "<a href=\"#\">[Z3]</a>"
+      "<a href=\"https://github.com/Z3Prover/z3#z3\">[Z3]</a>"
     ],
     "job-skills": {
       "launchd": "launchd",
