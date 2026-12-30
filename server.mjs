@@ -2096,10 +2096,14 @@ app.use('/static_content', express.static(path.resolve(PROJECT_ROOT, 'static_con
 // Requires ANTHROPIC_API_KEY in .env. Returns { slug, summary, cached }.
 // ---------------------------------------------------------------------------
 const skillInfoCache = new Map(); // in-memory; cleared on server restart
+// A skills.json key is a slug ("rest-api") or the card's own name ("Zsh", "C++", "TCP/IP").
+// No quotes or line breaks: the name goes into the prompt below.
+const SKILL_KEY_RE = /^[\p{L}\p{N}][\p{L}\p{M}\p{N} .+#&/_-]{0,79}$/u;
+const SLUG_RE = /^[a-z0-9][a-z0-9\-._]*$/;
 
 app.get('/api/skills/:slug/info', async (req, res) => {
     const { slug } = req.params;
-    if (!slug || !/^[a-z0-9][a-z0-9\-._]*$/.test(slug)) {
+    if (!slug || !SKILL_KEY_RE.test(slug)) {
         return res.status(400).json({ error: 'Invalid skill slug.' });
     }
     if (skillInfoCache.has(slug)) {
@@ -2113,7 +2117,7 @@ app.get('/api/skills/:slug/info', async (req, res) => {
             model: getSkillInfoModel(),
             maxTokens: 300,
             system: 'You are a concise technical reference. Answer in 2–4 sentences. No markdown, no bullet points, plain prose only.',
-            user: `What is "${slug.replace(/-/g, ' ')}" in the context of software engineering and data engineering? Give a brief, plain-English definition suitable for a resume portfolio.`,
+            user: `What is "${SLUG_RE.test(slug) ? slug.replace(/-/g, ' ') : slug}" in the context of software engineering and data engineering? Give a brief, plain-English definition suitable for a resume portfolio.`,
         });
         skillInfoCache.set(slug, summary);
         res.json({ slug, summary, cached: false });

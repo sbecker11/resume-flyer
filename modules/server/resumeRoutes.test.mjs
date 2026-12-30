@@ -769,8 +769,8 @@ describe('PATCH /api/resumes/:id/education and /categories (whole-file)', () => 
 });
 
 describe('GET /api/skills/:slug/info', () => {
-    it('rejects malformed slugs before touching the model', async () => {
-        const res = await request(app).get('/api/skills/Bad%20Slug/info');
+    it.each(['say "hi"', 'two\nlines', '-dash', 'x'.repeat(81)])('rejects the malformed name %j before touching the model', async (name) => {
+        const res = await request(app).get(`/api/skills/${encodeURIComponent(name)}/info`);
         expect(res.status).toBe(400);
         expect(anthropicLlm.callAnthropicMessages).not.toHaveBeenCalled();
     });
@@ -793,6 +793,17 @@ describe('GET /api/skills/:slug/info', () => {
         const second = await request(app).get('/api/skills/pgvector/info');
         expect(second.body).toEqual({ slug: 'pgvector', summary: 'A mocked summary.', cached: true });
         expect(anthropicLlm.callAnthropicMessages).toHaveBeenCalledTimes(1);
+    });
+
+    it.each([
+        ['Zsh', 'Zsh'], ['C++', 'C++'], ['TCP/IP', 'TCP/IP'], ['K-means', 'K-means'],
+        ['résumé generation', 'résumé generation'], ['rest-api', 'rest api'],
+    ])('accepts the skill key %s and asks about "%s"', async (key, asked) => {
+        anthropicEnv.getAnthropicApiKey.mockReturnValue('sk-test');
+        const res = await request(app).get(`/api/skills/${encodeURIComponent(key)}/info`);
+        expect(res.status).toBe(200);
+        expect(res.body.slug).toBe(key);
+        expect(anthropicLlm.callAnthropicMessages.mock.calls.at(-1)[0].user).toContain(`What is "${asked}" in`);
     });
 
     it('reports a model failure as 502', async () => {
