@@ -20,6 +20,7 @@ Vue 3 + TypeScript + Vite SPA with an Express.js backend that parses an uploaded
 - **palette-image-source-preview** — When the current palette has a source image, use the 🖼️ control next to the palette dropdown to open a modal and preview the source image that was sampled to create the color swatches.
 - **resume-details-editor** — Modal to edit resume-level and job-level data across tabs: **Meta**, **Other sections**, **Education**, **Resume jobs**, and **Job skills**.
 - **job-details-editor** — Edit each job’s employer, title, dates, and description from the resume-details-editor Jobs tab.
+- **job evidence** — On the **Job skills** tab, edit what was done on a job and with which tools. Saved in `jobs_skills_map.yaml`; only for the resume generated from that file.
 - **job-skills-selector** — Assign or change skills per job in the Resume Details editor; skills are merged with parser-extracted job-skills and shown on the resume list.
 - **resume-print** — Build a printable HTML resume from the current in-memory data and open it in a new tab (Print button in the resume header).
 
@@ -48,7 +49,7 @@ Additional capabilities you may use alongside the items above include:
   - **Chevrons** — `useSceneAutoScroll.mjs` keeps chevron visibility in sync with held arrows, active scroll motion, sticky edges, page scroll, and pointer bands (`syncAutoscrollChevronVisibility`).
   - **Cmd+↑/↓** — not a separate chord; treated like plain ↑/↓ when the event reaches the app.
   - Implementation: `modules/composables/useKeyboardNavigation.mjs`, `modules/composables/useSceneAutoScroll.mjs`, `modules/utils/panelKeyboardScroll.mjs`.
-- **skill definition source links** — Skill definition popups include an external source URL. Configure the source prefix with `VITE_SKILL_INFO_SOURCE_BASE_URL` (default in `.env.example` is Wikipedia-style `http://wikipedia.com/wiki/`).
+- **skill definitions** — The `?` on a skill card shows the skill's own definition (`skill_definitions` in `jobs_skills_map.yaml`) when it has one, otherwise one written by an LLM on the local server. The popup also links to a source page: the skill's own URL (pencil on a skill card in the resume list), or else a default prefix. Configure the prefix with `VITE_SKILL_INFO_SOURCE_BASE_URL` (default in `.env.example` is Wikipedia-style `http://wikipedia.com/wiki/`).
 
 ### Local dev vs static hosting (GitHub Pages)
 
@@ -58,14 +59,46 @@ Features differ when the app runs with backend APIs (local dev) versus static ho
 | ------------------------------------ | ---------------------------------------------------------- | --------------------------------------------------------------------------------- |
 | Resume upload + parse (`DOCX`/`PDF`) | ✅ Available (`/api/resumes/upload*`)                      | ❌ Unavailable                                                                    |
 | Resume reparse                       | ✅ Available (`/api/resumes/:id/reparse*`)                 | ❌ Unavailable                                                                    |
-| Skill definition `?` modal content   | ✅ Available (`/api/skills/:slug/info`)                    | ❌ Unavailable (`?` button hidden)                                                |
+| Skill definition `?` modal content   | ✅ Own definition, else LLM (`/api/skills/:slug/info`)     | ⚠️ Own definition if there is one, and the source link; no LLM text               |
+| Job evidence (**Job skills** tab)    | ✅ Edits `jobs_skills_map.yaml`                            | ❌ Hidden                                                                         |
 | Details editor save behavior         | ✅ Writes through backend APIs                             | ⚠️ Save is enabled, but changes are session-local only (not persisted to backend) |
 | `colorPalette` catalog refresh       | ✅ API manifest fallback and local backend paths available | ✅ Uses S3/static paths only (no local backend fallback)                          |
 | `resizeHandle` persistence           | ✅ Persists to server-backed app state (`/api/state`)      | ✅ Persists in static-mode local state behavior (no backend calls)                |
 
 ### Shawn's résumé: synced from the master, not parsed
 
-`parsed_resumes/shawn-becker-full-resume-indexed/` is **not** produced by uploading and parsing. `npm run sync:master -- --write` rebuilds it from the indexed master résumé and the evidence catalog in `~/workspace-spexture` (settings: `config/master-sync.json`). While it is synced, the app refuses in-app edits and re-parsing of what the sync owns (`modules/server/masterLock.mjs`). To change a job, edit `~/workspace-spexture/jobs_skills_map.yaml`, regenerate the master there, then run the sync here. The full map of sources and derived files is in `~/workspace-spexture/CLAUDE.md` → **Résumé file lineage**. Push only from HomeOffice.
+`parsed_resumes/shawn-becker-full-resume-indexed/` is **not** produced by uploading and parsing. `npm run sync:master -- --write` rebuilds it from the indexed master résumé and the evidence catalog in `~/workspace-spexture` (settings: `config/master-sync.json`). While it is synced, the app refuses in-app edits and re-parsing of what the sync owns (`modules/server/masterLock.mjs`). To change a job, edit [`jobs_skills_map.yaml`](jobs_skills_map.yaml) in this repository; see the next section. The full map of sources and derived files is in `~/workspace-spexture/CLAUDE.md` → **Résumé file lineage**. Push only from HomeOffice.
+
+### `jobs_skills_map.yaml`
+
+The source for Shawn's jobs. **Edit it only here, on HomeOffice.** `~/workspace-spexture` holds a copy and builds the master résumé, the generic résumés and the evidence catalog from it. This repository is public, so the file must not hold private notes.
+
+| Field on a job | What it is |
+| --- | --- |
+| `start`, `end` | The job's dates (`MM/YYYY`; `end` may be `CURRENT`). They must match the dates written in its `bullet`. |
+| `git-start-date`, `git-end-date` | First and last month with a commit: a suggestion for `start` and `end`. A snapshot from 2026-12-29; nothing reads them. Only own projects have them. |
+| `bullet` / `bullets` | The résumé text, with `[skill:X]` tags. |
+| `evidence` | What was done and with which tools. Not printed in any résumé. Edit it in the app (**Job skills** tab) or in the file. |
+
+`other_projects` holds evidence for projects that are not on the résumé, and `skill_definitions` the text for a skill's `?` popup.
+
+To publish a change:
+
+```bash
+# HomeOffice
+cd ~/workspace-resume/resume-flyer
+git add jobs_skills_map.yaml && git commit -m "Update jobs_skills_map.yaml" && git push origin master
+
+# mini1
+cd ~/workspace-resume/resume-flyer && git pull
+cd ~/workspace-spexture && npm run update-job-skills-mapping && npm run test
+git commit -am "Update job skills mapping" && git push origin main
+
+# HomeOffice: bring the result into the app
+cd ~/workspace-spexture && git pull
+cd ~/workspace-resume/resume-flyer && npm run sync:master -- --write
+git add parsed_resumes && git commit -m "Sync résumé data from the master" && npm run deploy
+```
 
 ### Pushing and branch rules
 

@@ -23,6 +23,7 @@
         </select>
       </section>
       <template v-if="selectedJob != null">
+        <JobEvidence v-if="!isEducationDerivedJob(selectedJob)" :resume-id="resumeId" :job-index="jobIndexLocal" />
         <section class="rde-section">
           <div class="rde-skills-add-row">
             <label for="rde-skills-new-skill" class="rde-sr-only">Add a new skill</label>
@@ -155,6 +156,7 @@
 <script setup>
 import { ref, shallowRef, computed, watch, nextTick } from 'vue';
 import { skillLabelText, skillDisplayName } from '@/modules/utils/skillLabel.mjs';
+import JobEvidence from './fields/JobEvidence.vue';
 import * as api from '../api.mjs';
 import { updateJobSkills, updateEducationJobSkills, renameSkill, mergeSkill } from '@/modules/api/resumeManagerApi.mjs';
 import { hasServer } from '@/modules/core/hasServer.mjs';

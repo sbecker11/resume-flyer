@@ -819,6 +819,36 @@ describe('GET /api/skills/:slug/info', () => {
     });
 });
 
+describe('job evidence', () => {
+    const url = (index, id = RESUME_ID) => `/api/resumes/${id}/jobs/${index}/evidence`;
+    const mapPath = () => path.join(tmpRoot, 'jobs_skills_map.yaml');
+    beforeEach(async () => {
+        await fs.writeFile(process.env.MASTER_SYNC_CONFIG, JSON.stringify({ resumeId: RESUME_ID, jobsMapPath: mapPath() }));
+        await fs.writeFile(mapPath(), 'jobs:\n  - key: acme\n    display: Acme\n    evidence: Kafka.\n');
+    });
+    afterEach(async () => {
+        await fs.rm(process.env.MASTER_SYNC_CONFIG, { force: true });
+        await fs.rm(mapPath(), { force: true });
+    });
+
+    it('reads and saves the evidence in the YAML', async () => {
+        expect((await request(app).get(url(0))).body).toEqual({ available: true, jobName: 'Acme', shared: false, rows: [{ row: '', text: 'Kafka.' }] });
+        const saved = await request(app).put(url(0)).send({ text: 'Airflow.', previous: 'Kafka.' });
+        expect(saved.status).toBe(200);
+        expect(await fs.readFile(mapPath(), 'utf-8')).toContain('evidence: >-\n      Airflow.');
+        expect((await request(app).put(url(0)).send({ text: 'x', previous: 'Kafka.' })).status).toBe(409);
+        expect((await request(app).put(url(0)).send({ text: 7 })).status).toBe(400);
+    });
+
+    it('is unavailable for other jobs, other résumés, and when the file is missing', async () => {
+        expect((await request(app).get(url(1))).body).toEqual({ available: false });
+        expect((await request(app).get(url(0, 'other'))).body).toEqual({ available: false });
+        expect((await request(app).put(url(0, 'other')).send({ text: 'x' })).status).toBe(404);
+        await fs.rm(mapPath());
+        expect((await request(app).get(url(0))).body).toEqual({ available: false });
+    });
+});
+
 describe('master lock (résumé kept in step with the master by scripts/sync-from-master.mjs)', () => {
     const HINT = 'Edit jobs_skills_map.yaml, then run npm run sync:master.';
     const SYNCED_AT = '2026-12-08T17:49:13.769Z';

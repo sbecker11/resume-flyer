@@ -1,0 +1,1012 @@
+# Canonical jobs → skills + prose map
+#
+# THIS FILE LIVES IN resume-flyer (HomeOffice), which is the only place to edit it.
+# workspace-spexture holds a copy: on mini1, `npm run update-job-skills-mapping`
+# there copies this file from the resume-flyer clone and rebuilds what is made
+# from it. This repository is public: no private notes in here.
+#
+# Build chain (in workspace-spexture; the update command runs it; never edit the
+# Experience section of the DOCX by hand — the next run overwrites it):
+#   This file  →  .venv/bin/python -m resume_builder.gen_master_docx
+#              →  SHAWN_BECKER_full_resume_indexed.docx   (Experience section)
+#   master     →  .venv/bin/python -m resume_builder --pdf-dir resumes
+#              →  resumes/Shawn_Becker_<Variant>.docx / .pdf
+#   master     →  resume-flyer: npm run sync:master
+#              →  resume-flyer/parsed_resumes/.../jobs.json + skills.json
+#   (gen_spreadsheet.py for Shawn_Becker_Skills_Matrix.xlsx is not written.)
+#
+# The DOCX still owns everything outside Experience: the header, Summary,
+# Education, Licenses & certifications and Key skills, and all formatting.
+#
+# The master keeps the [N.N] index numbers and [skill:X] tags, because
+# resume-flyer and resume-parser read them; the generator numbers the entries
+# in the order they appear here.
+#
+# bullet / bullets: prose with [skill:X] tags and optional **bold** markers
+#   (turned into bold runs). Portfolio, client and Sierra Vista sub-bullets
+#   must start with "Name (MM/YYYY – MM/YYYY) — ", and for portfolio/client
+#   entries those dates must equal start/end. Entries that get their own
+#   heading (fulltime, standalone, founder) may carry the same prefix; the
+#   generator drops it, since the heading already shows name and dates.
+# heading: the name printed in the master's heading when it differs from
+#   display (e.g. "ClipFile" for "ClipFile (co-founder)").
+# type: portfolio | client (both under the Spexture umbrella) |
+#   fulltime | standalone | founder (each its own heading, in file order;
+#   HomePortfolio must stay last).
+#
+# git-start-date / git-end-date: first and last month with a commit in the
+#   project's repositories, as a suggestion for start / end. Nothing uses them:
+#   start and end are the dates that count. Left out when there is no repository.
+# evidence: what was done there and with which tools, for the evidence catalog
+#   that job-tracker and resume-flyer read. Not printed in any résumé. Keep it to
+#   what CLAUDE.md §6-§9 or the repositories support. One text, or, when the
+#   catalog's row name differs or there are several rows, row name → text.
+# other_projects: the same, for own projects that are not on the résumé.
+#   After a change, in skills-experience-matrix/:
+#   ../.venv/bin/python export_catalog.py
+#
+# skill_definitions: skill name → a short plain-text definition, for skills a
+#   reader may not know. Not printed in any résumé. The name must be a key of
+#   skill_categories below. skills-experience-matrix/export_catalog.py copies
+#   the section into data/evidence_catalog.json ("skill_definitions"), which
+#   resume-flyer's sync reads. After a change, in skills-experience-matrix/:
+#   ../.venv/bin/python export_catalog.py
+
+meta:
+  candidate: Shawn Becker
+  entity: Spexture (Independent Consulting)
+  spexture_start: "11/2019"
+  spexture_role: "Independent Consultant — Senior Software Engineer / Data Engineer"
+  spexture_intro: >-
+    Hands-on technical consulting for enterprise and regulated clients across
+    [skill:AI], [skill:ML], [skill:full-stack], and [skill:data platform]s.
+
+skill_definitions:
+  Z3: >-
+    Microsoft's open-source SMT (logic) solver. comms-migration uses it to
+    detect email rules whose conditions can never match.
+
+jobs:
+
+  # ── Portfolio Projects (Spexture) ─────────────────────────────────────────
+  - key: resume-parser
+    display: "resume-parser (portfolio)"
+    type: portfolio
+    start: "07/2024"
+    end: "03/2026"
+    git-start-date: "07/2024"
+    git-end-date: "12/2026"
+    category: GenAI / Python
+    role: "Independent Consultant — Senior Software Engineer / Data Engineer"
+    skills:
+      - Python
+      - Agentic
+    bullet: >-
+      resume-parser (07/2024 – 03/2026) — [skill:Agentic] [skill:DOCX]/[skill:PDF]
+      → [skill:JSON] résumé parser with [skill:approval gate]s
+      (github.com/sbecker11/resume-parser)
+    evidence: >-
+      Own project on GitHub. Python agentic DOCX/PDF to JSON parser using
+      Anthropic and OpenAI APIs with manual approval gates; GitHub Actions;
+      pytest, unittest, coverage; documentation.
+
+  - key: color-palette-maker
+    display: "color-palette-maker (portfolio)"
+    type: portfolio
+    start: "04/2025"
+    end: "05/2026"
+    git-start-date: "04/2025"
+    git-end-date: "10/2026"
+    category: Full-Stack
+    role: "Independent Consultant — Senior Software Engineer / Data Engineer"
+    skills:
+      - React
+      - TypeScript
+      - Python
+    bullet: >-
+      color-palette-maker (04/2025 – 05/2026) — [skill:React] app generating
+      [skill:color palette]s via [skill:K-means clustering] with
+      [skill:CIEDE2000 color distance] (github.com/sbecker11/color-palette-maker)
+    evidence: >-
+      Own project on GitHub. React, Vite, Express, TypeScript utilities,
+      Python OpenCV, K-means, CIEDE2000; S3 objects through the AWS SDK;
+      GitHub Actions CI and Pages; Vitest, React Testing Library, 29 test
+      files.
+
+  - key: resume-flyer
+    display: "resume-flyer (portfolio)"
+    type: portfolio
+    start: "07/2025"
+    end: "08/2026"
+    git-start-date: "05/2023"
+    git-end-date: "12/2026"
+    category: Full-Stack
+    role: "Independent Consultant — Senior Software Engineer / Data Engineer"
+    skills:
+      - Vue 3
+      - TypeScript
+      - Vite
+      - Express.js
+      - Node.js
+    bullet: >-
+      resume-flyer (07/2025 – 08/2026) — [skill:Vue 3] + [skill:TypeScript] +
+      [skill:Vite] [skill:SPA] with an [skill:Express.js] [skill:backend] that
+      parses an uploaded résumé (via the resume-parser package) into an
+      interactive jobs × skills 3D card explorer
+      (github.com/sbecker11/resume-flyer)
+    evidence: >-
+      Own project on GitHub. Vue 3, TypeScript, Vite single-page application
+      with an Express back end written in JavaScript; GitHub Actions CI and
+      Pages; Vitest, Vue Test Utils, supertest, 115 test files; 37 documents.
+
+  - key: sushi-rag-mcp-server
+    display: "sushi-rag-mcp-server (portfolio)"
+    type: portfolio
+    start: "10/2025"
+    end: "03/2026"
+    git-start-date: "10/2025"
+    git-end-date: "10/2026"
+    category: GenAI
+    role: "Independent Consultant — Senior Software Engineer / Data Engineer"
+    skills:
+      - FastMCP
+      - LangChain
+      - ChromaDB
+      - PostgreSQL
+      - React
+      - Python
+    bullet: >-
+      sushi-rag-mcp-server (10/2025 – 03/2026) — [skill:FastMCP] + [skill:LangChain]
+      [skill:LCEL] [skill:RAG] [skill:mcp-server] with [skill:ChromaDB],
+      [skill:PostgreSQL], and a [skill:React] [skill:frontend] exposing 3
+      [skill:MCP] tools (github.com/sbecker11/sushi-rag-app)
+    evidence:
+      "sushi-rag-app, sushi-rag-mcp-server": >-
+        Own projects on GitHub. React, Vite, Tailwind; Express;
+        retrieval-augmented generation (RAG) with ChromaDB vector search;
+        Python MCP server (FastMCP) with LangChain LCEL; PostgreSQL; Docker
+        Compose; Vitest, React Testing Library, Jest, supertest, pytest; 23
+        documents.
+
+  - key: campaign-asset-automation
+    display: "campaign asset automation (portfolio)"
+    type: portfolio
+    start: "11/2025"
+    end: "11/2025"
+    git-start-date: "11/2025"
+    git-end-date: "11/2025"
+    category: GenAI / Python
+    role: "Independent Consultant — Senior Software Engineer / Data Engineer"
+    skills:
+      - DALL-E 3
+      - OpenCV
+      - Python
+    bullet: >-
+      campaign asset automation (11/2025 – 11/2025) — [skill:DALL·E 3] +
+      [skill:OpenCV] campaign asset automation with [skill:brand compliance]
+      (github.com/sbecker11/campaign-automation)
+    evidence: >-
+      Own project on GitHub. Python, DALL·E 3, OpenCV, brand-compliance
+      validation; GitHub Actions; pytest, pytest-cov, 39 test files;
+      documentation.
+
+  - key: spexture-com
+    display: "spexture-com (portfolio)"
+    type: portfolio
+    start: "12/2025"
+    end: "07/2026"
+    git-start-date: "01/2024"
+    git-end-date: "07/2026"
+    category: Full-Stack
+    role: "Independent Consultant — Senior Software Engineer / Data Engineer"
+    skills:
+      - React
+      - Express.js
+      - PostgreSQL
+      - Docker
+    bullet: >-
+      spexture-com (12/2025 – 07/2026) — [skill:React 18] + [skill:Express.js]
+      personal site with [skill:JWT]/[skill:bcrypt] [skill:auth], [skill:RBAC],
+      [skill:PostgreSQL], and [skill:Docker] (github.com/sbecker11/spexture-com)
+    evidence:
+      "spexture-com, react-super-app": >-
+        Own projects on GitHub. React 18, Express, JWT and bcrypt
+        authentication, role-based access control; PostgreSQL; Docker Compose;
+        Jest, React Testing Library, supertest, 32 test files; 24 documents.
+
+  - key: ecommerce-semantic-search
+    display: "ecommerce-semantic-search (portfolio)"
+    type: portfolio
+    start: "02/2026"
+    end: "07/2026"
+    git-start-date: "02/2026"
+    git-end-date: "10/2026"
+    category: GenAI / Java
+    role: "Independent Consultant — Senior Software Engineer / Data Engineer"
+    skills:
+      - Spring Boot
+      - pgvector
+      - ECS Fargate
+      - CloudFormation
+      - AWS CDK
+    bullet: >-
+      ecommerce-semantic-search (02/2026 – 07/2026) — [skill:Spring Boot] +
+      [skill:pgvector] + [skill:MiniLM] [skill:semantic search] deployed on
+      [skill:Fargate] (github.com/sbecker11/ecommerce-semantic-search)
+    evidence: >-
+      Own project on GitHub. Java 17, Spring Boot 3.2 (JPA, WebFlux); Python
+      Flask embedding service with HuggingFace MiniLM; PostgreSQL with
+      pgvector; ECS Fargate; three CloudFormation stacks; Docker Compose;
+      GitHub Actions; JUnit 5, Mockito, MockMvc, WireMock, JaCoCo, pytest; 15
+      documents.
+
+  - key: linkage-engine
+    display: "linkage-engine (portfolio)"
+    type: portfolio
+    start: "03/2026"
+    end: "07/2026"
+    git-start-date: "03/2026"
+    git-end-date: "10/2026"
+    category: GenAI / Java / AWS
+    role: "Independent Consultant — Senior Software Engineer / Data Engineer"
+    skills:
+      - Java 21
+      - Spring Boot
+      - Spring AI
+      - pgvector
+      - Aurora PostgreSQL Serverless v2
+      - AWS Bedrock
+      - ECS Fargate
+      - AWS Lambda
+      - Amazon Athena
+      - Terraform
+      - Python
+      - Virtual Threads
+      - S3
+    bullet: >-
+      linkage-engine (03/2026 – 07/2026) — [skill:Java 21] / [skill:Spring Boot] /
+      [skill:Spring AI] [skill:entity resolution] [skill:RAG] service using
+      [skill:pgvector] on [skill:Aurora PostgreSQL] + [skill:Bedrock]
+      [skill:Converse], [skill:Titan], deployed on [skill:Fargate] with
+      [skill:Virtual Thread]s; [skill:S3]-triggered [skill:Lambda] ingest pipeline
+      (3 [skill:Python] 3.12 functions); [skill:Athena] over S3 NDJSON archive;
+      [skill:Terraform] (10 modules, S3 remote state); 149 tests, 94.5%
+      [skill:test coverage] (github.com/sbecker11/linkage-engine)
+    evidence: >-
+      Own project on GitHub. Java 21, Spring Boot 3.2, Spring AI, AWS Bedrock
+      (Converse, Titan); one static HTML/JavaScript page; Aurora PostgreSQL
+      Serverless v2, pgvector, Flyway; four-stage resolve pipeline, virtual
+      threads; ECS Fargate; Terraform (ten modules, S3 remote state); three
+      S3-triggered Python Lambda functions; Athena tables over an S3 archive;
+      GitHub Actions verify and deploy; JUnit 5, Mockito, AssertJ, MockMvc,
+      Spring Boot Test, JaCoCo, 149 tests at 94.5% coverage; architecture and
+      operations documents.
+
+  - key: healthcare-agentic-snowflake-rag
+    display: "healthcare-agentic-snowflake-rag (portfolio)"
+    type: portfolio
+    start: "06/2026"
+    end: "07/2026"
+    git-start-date: "06/2026"
+    git-end-date: "10/2026"
+    category: GenAI / MLOps
+    role: "Independent Consultant — Senior Software Engineer / Data Engineer"
+    skills:
+      - LangGraph
+      - Snowflake Cortex Search
+      - MLflow
+      - Optuna
+      - Python
+      - Snowflake
+    bullet: >-
+      healthcare-agentic-snowflake-rag (06/2026 – 07/2026) — [skill:LangGraph]
+      [skill:corrective RAG] on [skill:Snowflake] [skill:Cortex Search] with
+      [skill:MLflow], [skill:Optuna] [skill:TPE HPO], and [skill:PSI]
+      [skill:drift monitoring]
+      (github.com/sbecker11/healthcare-agentic-snowflake-rag)
+    evidence: >-
+      Own project on GitHub. Python, LangGraph corrective RAG, Snowflake
+      Cortex Search, MLflow, Optuna, drift monitoring; claims and eligibility
+      records across data silos and partner feeds; Snowflake; pytest.
+
+  - key: recruiting-automation
+    display: "recruiting-automation (portfolio)"
+    type: portfolio
+    start: "07/2026"
+    end: "CURRENT"
+    git-start-date: "11/2025"
+    git-end-date: "12/2026"
+    category: Python / Automation
+    role: "Independent Consultant — Senior Software Engineer / Data Engineer"
+    skills:
+      - Python
+      - launchd
+      - Gmail API
+      - Z3
+    bullet: >-
+      recruiting-automation (07/2026 – Present) — [skill:launchd]-scheduled
+      [skill:data platform] orchestrating comms-migration [skill:inbox
+      classification] and job-tracker [skill:Gmail] [skill:triage], [skill:LLM]
+      [skill:JD evaluation], and tailored [skill:résumé generation],
+      [skill:cover-letter generation]; uses the [skill:Z3] SMT solver to detect
+      email rules whose conditions can never match
+      (github.com/sbecker11/recruiting-automation)
+    evidence:
+      job-tracker: >-
+        Own project on GitHub. Python pipeline with LLM calls; React and
+        TypeScript review UI; SQLite; GitHub Actions with a coverage gate in
+        CI; pytest, pytest-cov, Vitest, 208 test files; requirements document.
+      comms-migration: >-
+        Own project on GitHub. Python, FastAPI; Z3 SMT solver detects email
+        rules whose conditions can never match; pytest, pytest-cov.
+
+  - key: s3-file-intake
+    display: "s3-file-intake (portfolio)"
+    type: portfolio
+    start: "12/2026"
+    end: "CURRENT"
+    git-start-date: "12/2026"
+    git-end-date: "12/2026"
+    category: Python / AWS Serverless
+    role: "Independent Consultant — Senior Software Engineer / Data Engineer"
+    skills:
+      - AWS SAM
+      - AWS Lambda
+      - Python
+      - API Gateway
+      - S3
+      - S3 Lifecycle Policies
+      - Amazon EventBridge
+      - Amazon SQS
+      - Amazon SNS
+      - AWS Step Functions
+      - DynamoDB
+      - AWS KMS
+      - CloudWatch
+      - AWS X-Ray
+      - CloudFormation
+      - pytest
+      - GitHub Actions
+    bullet: >-
+      s3-file-intake (12/2026 – Present) — [skill:AWS SAM] serverless file-intake
+      pipeline in [skill:Python] 3.12 on [skill:Lambda]: [skill:API Gateway]
+      presigned uploads to a versioned, encrypted [skill:S3] bucket with
+      [skill:lifecycle rules]; [skill:EventBridge] → [skill:SQS] (with
+      dead-letter queue) → [skill:Step Functions] workflow that validates,
+      transforms or quarantines each file; [skill:DynamoDB] status tracking,
+      [skill:SNS] alerts on a [skill:KMS] key, [skill:CloudWatch] alarms and
+      dashboard, [skill:X-Ray] tracing; 167 [skill:pytest] tests, 97%
+      [skill:test coverage], [skill:GitHub Actions] CI; deployed and
+      smoke-tested on AWS (github.com/sbecker11/s3-file-intake)
+    evidence: >-
+      Own project on GitHub, deployed to AWS us-west-2. AWS SAM serverless
+      file-intake pipeline in Python 3.12 on arm64 Lambda: API Gateway (REST,
+      API key and usage plan) issuing SigV4 presigned PUT URLs; versioned,
+      encrypted, TLS-only S3 bucket with lifecycle rules; S3 to EventBridge to
+      Lambda to SQS (dead-letter queue) to a Step Functions Standard workflow
+      that validates CSV/JSON/JSONL/TXT files and transforms them to JSONL or
+      quarantines them; DynamoDB status table (GSI, point-in-time recovery);
+      SNS alerts on a customer-managed KMS key; EventBridge Scheduler daily
+      report; CloudWatch alarms and dashboard, X-Ray tracing; least-privilege
+      IAM; GitHub Actions CI with cfn-lint and ruff; pytest with moto, 167
+      tests at 97% branch coverage; README and documentation.
+
+  # ── Spexture Client Engagements ───────────────────────────────────────────
+  - key: adobe
+    display: "Adobe"
+    type: client
+    start: "03/2025"
+    end: "07/2025"
+    category: Python / Backend
+    role: "Independent Consultant — Senior Software Engineer / Data Engineer"
+    skills:
+      - Python
+      - REST APIs
+      - Jira
+      - Agile/Scrum
+    bullet: >-
+      Adobe (03/2025 – 07/2025) — Developed [skill:Python]-based [skill:admin]
+      with [skill:REST] [skill:endpoint]s for Adobe’s [skill:SEO]; contributed
+      to [skill:backend], [skill:cloud deployment], in [skill:Jira]-tracked
+      [skill:Agile sprint]s.
+    evidence: >-
+      Consulting engagement. Python admin tools with REST API endpoints for
+      Adobe's SEO platform; back-end and cloud deployment work on an existing
+      platform; Jira-tracked Agile sprints.
+
+  - key: fannie-mae
+    display: "Fannie Mae"
+    type: client
+    start: "02/2024"
+    end: "07/2024"
+    category: Data Engineering
+    role: "Independent Consultant — Senior Software Engineer / Data Engineer"
+    skills:
+      - dbt
+      - AWS Glue
+      - Glue Crawlers
+      - CodeCommit
+      - CodeBuild
+      - CodePipeline
+      - CodeDeploy
+      - CloudWatch
+      - DataDog
+      - Jira
+      - Agile/Scrum
+    bullet: >-
+      Fannie Mae (02/2024 – 07/2024) — Built [skill:dbt] [skill:model]s and
+      [skill:Glue]/[skill:Glue Crawler] [skill:data platform] with explicit
+      [skill:metadata lineage] and [skill:schema evolution] tracking for
+      regulated [skill:mortgage finance], deployed through
+      [skill:CodeCommit]/[skill:CodeBuild]/[skill:CodePipeline]/[skill:CodeDeploy]
+      with [skill:CloudWatch] and [skill:DataDog] [skill:monitoring], in
+      [skill:Jira]-tracked [skill:Agile sprint]s.
+    evidence: >-
+      Consulting engagement. Regulated mortgage-finance data infrastructure:
+      dbt; AWS Glue and Glue Crawlers (metadata lineage, schema evolution);
+      AWS CodeCommit, CodeBuild, CodePipeline and CodeDeploy for CI/CD;
+      CloudWatch; DataDog system monitoring; data accuracy, lineage and
+      auditability; Jira-tracked Agile sprints.
+
+  - key: cigna
+    display: "Cigna"
+    type: client
+    start: "05/2023"
+    end: "12/2023"
+    category: Data / Security
+    role: "Independent Consultant — Senior Software Engineer / Data Engineer"
+    skills:
+      - CyberArk PAM
+      - Kafka
+      - Airflow
+      - Xray
+      - Jira
+      - Agile/Scrum
+      - mTLS
+    bullet: >-
+      Cigna (05/2023 – 12/2023) — Automated [skill:CyberArk] [skill:PAM]
+      [skill:mTLS] [skill:credential]s and built [skill:Kafka] [skill:event
+      streaming] [skill:data platform] with [skill:Airflow] [skill:orchestration];
+      used [skill:Xray] ([skill:Jira] [skill:test management]) in [skill:CI/CD],
+      in [skill:Jira]-tracked [skill:Agile sprint]s.
+    evidence: >-
+      Consulting engagement. Kafka event streaming; Airflow; CyberArk PAM with
+      mutual TLS; Xray (Jira test management) in CI/CD; regulated,
+      security-sensitive healthcare data workflows; stakeholders were Product,
+      Data and Engineering; Jira-tracked Agile sprints.
+
+  - key: warner-bros-games
+    display: "Warner Bros. Games"
+    type: client
+    start: "09/2022"
+    end: "03/2023"
+    category: CDP / Analytics
+    role: "Independent Consultant — Senior Software Engineer / Data Engineer"
+    skills:
+      - Segment CDP
+      - Airflow
+      - GCP
+      - BigQuery
+      - FastAPI
+      - Tableau
+      - DataDog
+      - Jira
+      - Agile/Scrum
+    bullet: >-
+      Warner Bros. Games (09/2022 – 03/2023) — Engineered a [skill:Segment]
+      [skill:CDP] [skill:data platform] unifying [skill:Salesforce],
+      [skill:Shopify], [skill:Google Ads], and [skill:YouTube] data into
+      [skill:GCP]/[skill:BigQuery] via [skill:FastAPI], with [skill:Airflow]
+      [skill:orchestration], [skill:Tableau] BI on top and [skill:DataDog] system
+      monitoring, in [skill:Jira]-tracked [skill:Agile sprint]s.
+    evidence: >-
+      Consulting engagement. Segment CDP integrating Shopify, Google Ads,
+      YouTube and Salesforce; Airflow; GCP BigQuery through Python FastAPI
+      services and Segment, delivering marketing data from the Segment
+      platform to one of Warner Bros. Games' clients; Tableau BI on BigQuery;
+      DataDog system monitoring; Jira-tracked Agile sprints.
+
+  - key: angel-studios
+    display: "Angel Studios"
+    type: client
+    start: "11/2021"
+    end: "09/2022"
+    category: ML / BI
+    role: "Independent Consultant — Senior Software Engineer / Data Engineer"
+    skills:
+      - PyTorch
+      - SageMaker
+      - Looker
+      - Snowflake
+      - Jira
+      - Agile/Scrum
+    bullet: >-
+      Angel Studios (11/2021 – 09/2022) — Delivered [skill:PyTorch] [skill:CNN]
+      [skill:model]s on [skill:SageMaker] alongside a [skill:Looker] +
+      [skill:Snowflake] [skill:BI], in [skill:Jira]-tracked [skill:Agile sprint]s.
+    evidence: >-
+      Consulting engagement. Python; PyTorch CNN trained on AWS SageMaker;
+      Looker and Snowflake BI; five GitHub repositories; unittest;
+      Jira-tracked Agile sprints.
+
+  - key: greenseed
+    display: "Greenseed LLC"
+    type: client
+    start: "01/2020"
+    end: "11/2021"
+    category: Data / Full-Stack
+    role: "Independent Consultant — Senior Software Engineer / Data Engineer"
+    skills:
+      - PHP
+      - PostgreSQL
+      - Type-2 SCD
+      - Selenium
+    bullet: >-
+      Greenseed LLC (01/2020 – 11/2021) — Designed a [skill:data warehouse] in
+      [skill:PostgreSQL] using [skill:Type-2 SCD] to track real-estate
+      [skill:FSBO] [skill:property history]ies, building [skill:data model]s for
+      [skill:reporting], in [skill:Jira]-tracked [skill:Agile sprint]s; also
+      ~1 year [skill:PHP] building a front-end application servicing localized
+      for-sale-by-owner reports for independent real-estate agents, with
+      [skill:Selenium] regression tests.
+    evidence: >-
+      Consulting engagement. About one year of PHP front-end work on localized
+      FSBO (for sale by owner) reports for real-estate agents, with Selenium
+      regression tests; PostgreSQL dimensional data warehouse with Type-2
+      slowly changing dimensions; Jira-tracked Agile sprints.
+
+  - key: nuskin
+    display: "NuSkin"
+    type: client
+    start: "11/2019"
+    end: "11/2020"
+    category: Front-End
+    role: "Independent Consultant — Senior Software Engineer / Data Engineer"
+    skills:
+      - Vue 2.6
+      - Nuxt 2
+      - Node.js
+      - Vuetify 1.5
+      - Vuelidate
+      - Jest
+      - Vue Test Utils
+      - Storybook
+      - Selenium
+      - GitLab CI
+      - Jira
+      - Agile/Scrum
+      - Artifactory
+    bullet: >-
+      NuSkin (11/2019 – 11/2020) — Built registration, login, and profile pages
+      using [skill:Vue 2.6] + [skill:Nuxt 2] and [skill:Node.js] with
+      [skill:Vuetify 1.5] (front-end design) and [skill:Vuelidate] (front-end
+      validation); [skill:Jest] + [skill:Vue Test Utils] unit and snapshot tests,
+      [skill:Storybook] visual-regression tests; used [skill:Selenium] for
+      regression testing of UI/API functionality; in [skill:Jira]-tracked
+      [skill:Agile sprint]s; used [skill:Artifactory] as an
+      [skill:artifact registry], [skill:module registry].
+    evidence: >-
+      Consulting engagement on an existing codebase with 11 authors. Front-end
+      and full-stack UI development: Vue 2.6, Nuxt 2, Vuetify 1.5, Vuelidate
+      form validation, Node.js, Sass; registration, login and profile pages;
+      Jest and Vue Test Utils unit and snapshot tests; Storybook
+      visual-regression tests; Selenium UI/API regression tests; ESLint;
+      GitLab CI; Artifactory; Jira-tracked Agile sprints.
+
+  # ── Full-Time / Direct ────────────────────────────────────────────────────
+  - key: seniorlink
+    display: "SeniorLink (now Careforth)"
+    type: fulltime
+    start: "02/2017"
+    end: "11/2019"
+    category: Data Platform
+    role: "Senior Data Engineer"
+    skills:
+      - PySpark
+      - AWS EMR
+      - Kinesis
+      - AWS Lambda
+      - Python
+      - Avro
+      - S3
+      - Parquet
+      - Redshift
+      - Tableau
+      - Flyway
+      - FHIR
+      - AWS SimpleDB
+      - DynamoDB
+      - PostgreSQL
+      - RabbitMQ
+      - Jira
+      - Agile/Scrum
+      - Confluence
+      - Bitbucket
+      - Jenkins
+      - Docker
+    bullet: >-
+      3 yrs [skill:PySpark] on [skill:EMR]; [skill:Kinesis] [skill:stream
+      ingestion] feeding a [skill:JSON] [skill:event pipeline] → [skill:Lambda]
+      aggregating those shards into [skill:date partition]s [skill:Parquet] in
+      [skill:S3] → [skill:Redshift] [skill:OLAP] → [skill:Tableau] [skill:BI]
+      (filter by date, region, department, revenue, expenses); built this
+      [skill:ETL] pipeline to process results from questionnaire web apps, with
+      nightly reports on care delivered by each home-care professional to each
+      patient against agreed service requirements, emailed to the business with
+      instructions for custom Tableau reports; [skill:Flyway]
+      [skill:schema evolution], [skill:migration]s; [skill:FHIR] healthcare data.
+      First engagement with legitimate [skill:Agile], [skill:Scrum] practice, [skill:Jira]-tracked
+      [skill:sprint]s.
+    evidence: >-
+      Senior data engineer on a healthcare-adjacent operations data platform,
+      new and existing services. Built the ETL pipeline that processed results
+      from questionnaire web apps; nightly reports built with Redshift and
+      Tableau showed the care each home-care professional gave each patient
+      against agreed service requirements, delivered to the business as BI by
+      email with instructions for custom Tableau reports. PySpark on AWS EMR;
+      Kinesis stream ingestion; Avro/JSON schema-governed event pipeline;
+      date-partitioned Parquet in S3; Redshift OLAP; Tableau self-service BI;
+      AWS Lambda throughout the engagement (Python, boto3; Kinesis-to-S3
+      aggregator); AWS SimpleDB and DynamoDB; PostgreSQL metastore; Flyway
+      schema migrations; FHIR healthcare data; Python services and a Django
+      REST schema service; RabbitMQ-to-Kinesis adapter on EC2; Docker,
+      Jenkins, Bitbucket; unittest under nose with coverage, flake8; READMEs
+      and a Confluence wiki; Jira tickets with scope and acceptance criteria;
+      first engagement with Agile/Scrum practice.
+
+  # ── Standalone Engagements (pre-Spexture) ────────────────────────────────
+  - key: bigrio
+    display: "BigR.io"
+    type: standalone
+    start: "09/2016"
+    end: "02/2017"
+    category: Java / AWS / Voice
+    role: "Senior Software Engineer"
+    skills:
+      - Java
+      - Spring Framework
+      - AWS Lambda
+      - Voice-to-text
+      - REST APIs
+      - AWS
+    bullet: >-
+      BigR.io (09/2016 – 02/2017) — Designed and implemented a [skill:Java] /
+      [skill:Spring] [skill:RESTful] service running [skill:serverless] on
+      [skill:AWS]; client apps recorded a digital voice sequence and POSTed it
+      to the service; [skill:Lambda] invoked a [skill:voice-to-text]
+      service and returned the transcribed text as the REST response.
+    evidence: >-
+      Senior software engineer. Designed and implemented a RESTful
+      voice-to-text service: a Java / Spring REST API running serverless on
+      AWS; client apps recorded a digital voice sequence and POSTed it to the
+      service; AWS Lambda invoked a voice-to-text service and returned the
+      transcribed text as the REST response.
+
+  # ── Co-founded Companies ──────────────────────────────────────────────────
+  - key: clipfile
+    display: "ClipFile (co-founder)"
+    heading: "ClipFile"
+    type: founder
+    start: "01/2011"
+    end: "02/2017"
+    category: Java / NLP
+    role: "Co-founder — AI/NLP Senior Full-Stack Engineer"
+    skills:
+      - Java 7
+      - Spring Framework
+      - Jersey REST
+      - JSP
+      - JavaScript
+      - AWS SimpleDB
+      - DynamoDB
+      - S3
+      - CloudWatch
+      - Maven
+      - JUnit
+      - NLP / Patents
+      - GitHub
+    bullet: >-
+      Built a [skill:content curation] ([skill:Java], [skill:Spring],
+      [skill:SimpleDB], [skill:DynamoDB], [skill:S3]) with large-scale [skill:content pipeline]s,
+      [skill:data pipeline]s. Co-invented 3 [skill:NLP] [skill:patent]s in
+      [skill:vector embedding]s, [skill:recommendation system]s.
+    evidence: >-
+      Co-founded start-up. Full-stack Java and JavaScript development: Java 7,
+      Spring Framework (not Spring Boot), Jersey REST services on the back
+      end, JSP with JavaScript and CSS on the front end; AWS SimpleDB,
+      DynamoDB, S3 and CloudWatch through the AWS Java SDK; Jetty, Maven,
+      GitHub; JUnit, Spring Test, Jersey Test Framework; three NLP patents
+      (co-inventor), vector-embedding recommendation systems; large-scale
+      content and data pipelines.
+
+  - key: sierra-vista
+    display: "Sierra Vista Group (co-founder)"
+    heading: "Sierra Vista Group"
+    type: founder
+    start: "12/2002"
+    end: "12/2011"
+    category: Consulting / Security
+    role: "Co-founder and Technical Lead"
+    skills:
+      - Network Security
+      - Encryption (at rest & in transit)
+      - SQL Anywhere
+      - NServiceBus
+      - Java
+      - C++
+      - PostgreSQL
+      - Technical Leadership
+    intro: >-
+      Founded from start-up mode in Boston; technical lead for 5–7 independent
+      consultants across a sequence of enterprise client engagements spanning
+      [skill:Java]/[skill:JSP] systems, [skill:C++] [skill:network security],
+      and [skill:PostgreSQL]/[skill:SQL Anywhere] [skill:data platform]s.
+    bullets:
+      - >-
+        Rowe International (12/2002 – 12/2003) — Lead Engineer, System Architect:
+        digital jukebox system with digital music selection, digital downloads,
+        [skill:two-way encryption], on-site [skill:credit card] and
+        [skill:cash payment]s, and [skill:cash bagging]; [skill:Java],
+        [skill:JSP], [skill:PostgreSQL].
+      - >-
+        Intrusic (12/2003 – 06/2004) — System Architect: Architected and
+        built a real-time [skill:network security monitoring] system in
+        [skill:C++] on [skill:OpenBSD] that gathered and processed raw
+        [skill:TCP/IP] packets ([skill:packet analysis], [skill:intrusion detection]), looking for
+        patterns indicating illegal data sharing.
+      - >-
+        AMI Entertainment (06/2004 – 06/2005) — Data Architect and Technical Lead:
+        designed a monthly [skill:music royalty] payout system fed by the Rowe
+        jukebox data — tracking [skill:digital download] revenue from onsite
+        devices and distributing royalties to music owners; [skill:Java],
+        [skill:JSP], [skill:FileMaker].
+      - >-
+        Coca-Cola Corp (05/2005 – 12/2006) — Technical Lead, Project Manager:
+        [skill:enterprise system]s integrated with legacy [skill:ERP] systems,
+        using [skill:SQL Anywhere] and [skill:NServiceBus]; reviewed [skill:C++]
+        code.
+      - >-
+        MSC / One Call (06/2007 – 06/2010) — Senior Software Engineer:
+        service provider to insurance companies; [skill:EDI]
+        ([skill:X12 837] medical bills, [skill:X12 835] remittances) tracking of
+        medical billings coded with [skill:ICD] and [skill:CPT] for
+        [skill:workers-comp claim]s
+        ([skill:WindowsNT], [skill:DB design]), Jacksonville, FL; team built the
+        vendor-selection software, which applied each state's allowable billing
+        rules as updated by the Legal department, and parsed state-specific
+        allowable billing limits for medical equipment and treatments, delivered
+        to client insurers as per-client [skill:Excel] reports; worked directly
+        with [skill:network security] and [skill:encryption] of vital-records
+        claims at rest and in transit.
+    evidence: >-
+      Co-founded consulting company; technical lead for 5 to 7 independent
+      consultants. Client-facing consulting on new and existing systems.
+      Clients: Coca-Cola Corp (about 20 months): enterprise systems integrated
+      with legacy ERP systems, SQL Anywhere and NServiceBus. MSC/One Call
+      ICD/CPT Workers Compensation claims (about 3 years), a service provider
+      to insurance companies: EDI tracking of ICD/CPT-coded medical billings,
+      X12 837 medical bills received, parsed and generated, X12 835
+      remittances; parsed each state's allowable billing limits for medical
+      equipment and treatments for a period, applied them to coded bill lines
+      and delivered proprietary flat-file reports (Excel spreadsheets)
+      customized for each client insurer; vendor-selection software applying
+      each state's billing rules; network security and encryption of
+      vital-records claims at rest and in transit. Rowe International: lead
+      engineer and system architect of a digital jukebox system (digital music
+      selection, digital downloads, two-way encryption, on-site credit card
+      and cash payments, cash bagging); Java, JSP, PostgreSQL. AMI
+      Entertainment: data architect and technical lead of a monthly music
+      royalty payout system fed by the Rowe jukebox data; Java, JSP,
+      FileMaker. Intrusic, Inc. Test tools are not recorded.
+
+  - key: homeportfolio
+    display: "HomePortfolio (co-founder & CTO)"
+    heading: "HomePortfolio"
+    type: founder
+    start: "02/1997"
+    end: "12/2002"
+    category: Java / Oracle
+    role: "Co-founder & CTO"
+    skills:
+      - Java
+      - Oracle
+      - JSP
+      - Semantic Ontology
+      - Technical Leadership
+    bullet: >-
+      Founded from start-up mode in Boston.
+      Built a [skill:product ontology] and [skill:product catalog]
+      ([skill:Java], [skill:JSP], [skill:Oracle]) spanning 700K+ products
+      across 200+ categories; served as architect and technical lead for
+      7 database, full-stack, and network engineers.
+    evidence:
+      HomePortfolio (co-founder and CTO): >-
+        Co-founded start-up; CTO, architect and technical lead for 7 database,
+        full-stack and network engineers. About 6 years of Java with Oracle;
+        semantic product ontology for 700K+ products across 200+ categories.
+
+# ── Own projects that are not on the résumé ───────────────────────────────
+# Evidence only: rows of data/evidence_catalog.json. Nothing here is printed.
+other_projects:
+  "react-webapp-plus, react-webapp-basic": >-
+    Own projects on GitHub. React 19, TypeScript, Vite, an Express 5 server
+    written in TypeScript, plain custom CSS with light and dark themes;
+    PostgreSQL; Docker Compose, nginx image; Vitest, React Testing Library,
+    supertest, V8 coverage; README and project documentation.
+  youtube-search-app: >-
+    Own project on GitHub. Python, FastAPI and Flask; DynamoDB through boto3;
+    LocalStack; Docker Compose; pytest, pytest-cov, moto.
+  sms-ripper: >-
+    Own project on GitHub. Python; SQLite; pytest, pytest-cov, 20 test files;
+    documentation.
+  kafka-streaming-pipeline: >-
+    Own project on GitHub. Python, Confluent Kafka; Docker Compose; Python
+    tests in two services.
+  spa-spring: >-
+    Small own demo (4 commits). Java, Spring Boot, Thymeleaf templates, Spring
+    Security, JPA, Gradle; H2; one JUnit context test.
+  spa-monorepo: >-
+    Small own demo (7 commits). React front end with a Spring Boot 3.3 back
+    end on Java 17; H2; Jest and React Testing Library.
+  notesapp: >-
+    Tutorial-scale own project (6 commits). React, Vite, AWS Amplify (auth,
+    data, storage).
+  "ml-app-cdk, mlops-cdk": >-
+    Own projects on GitHub. AWS CDK in TypeScript: IAM groups, users, managed
+    policies and a permissions boundary; Jest with CDK assertions.
+  terraform-diagram: >-
+    Own project on GitHub. Terraform for AWS (VPC, EC2, RDS MySQL, NLB),
+    single environment.
+  fastapi-vue-vuelidate: >-
+    Own project on GitHub. FastAPI; Vue with Vuelidate and Bootstrap;
+    PostgreSQL; Docker Compose.
+  "kaggle-movies-processor, kaggle-movies": >-
+    Own projects on GitHub. Python, SQLAlchemy, dbt; PostgreSQL; unittest, 10
+    test files.
+  the-tokenator: >-
+    Own project on GitHub. Python, FastAPI, Streamlit, LangChain; unittest,
+    pytest.
+  JavaScript visualization projects: >-
+    Own projects on GitHub. Plain JavaScript, HTML and custom CSS, Three.js,
+    Vite; GitHub Pages for some; Jest in one.
+  webgl-point-cloud: >-
+    Own project on GitHub. Go, with Go's testing package.
+  langgraph-mlops-app: >-
+    LangGraph agentic RAG app with an MLOps lifecycle; no repository
+    available, so no months are counted.
+
+# ── Skill categories (for spreadsheet column grouping) ────────────────────
+categories:
+  - Languages & Runtimes
+  - Front-End
+  - Back-End & APIs
+  - Data & Streaming
+  - Cloud & Infra
+  - ML & GenAI
+  - Testing & QA
+  - Practices & Tooling
+
+skill_categories:
+  Java 21: Languages & Runtimes
+  Java 7: Languages & Runtimes
+  Java: Languages & Runtimes
+  Python: Languages & Runtimes
+  PySpark: Languages & Runtimes
+  TypeScript: Languages & Runtimes
+  JavaScript: Languages & Runtimes
+  PHP: Languages & Runtimes
+  SQL: Languages & Runtimes
+  C++: Languages & Runtimes
+  Node.js: Back-End & APIs
+  Agentic: ML & GenAI
+  launchd: Practices & Tooling
+  Gmail API: Practices & Tooling
+  Z3: Practices & Tooling
+
+  Vue 3: Front-End
+  Vue 2.6: Front-End
+  Nuxt 2: Front-End
+  React: Front-End
+  Vuetify 1.5: Front-End
+  Vuelidate: Front-End
+  JSP: Front-End
+  Vite: Front-End
+
+  Spring Boot: Back-End & APIs
+  Spring Framework: Back-End & APIs
+  Spring AI: Back-End & APIs
+  Virtual Threads: Back-End & APIs
+  Jersey REST: Back-End & APIs
+  FastAPI: Back-End & APIs
+  Express.js: Back-End & APIs
+  REST APIs: Back-End & APIs
+  FastMCP: Back-End & APIs
+
+  Kinesis: Data & Streaming
+  Kafka: Data & Streaming
+  RabbitMQ: Data & Streaming
+  Airflow: Data & Streaming
+  dbt: Data & Streaming
+  AWS Glue: Data & Streaming
+  Glue Crawlers: Data & Streaming
+  AWS EMR: Data & Streaming
+  Redshift: Data & Streaming
+  BigQuery: Data & Streaming
+  Snowflake: Data & Streaming
+  PostgreSQL: Data & Streaming
+  Aurora PostgreSQL Serverless v2: Data & Streaming
+  pgvector: Data & Streaming
+  Oracle: Data & Streaming
+  AWS SimpleDB: Data & Streaming
+  DynamoDB: Data & Streaming
+  Amazon SQS: Data & Streaming
+  Amazon SNS: Data & Streaming
+  S3: Data & Streaming
+  Parquet: Data & Streaming
+  Avro: Data & Streaming
+  ChromaDB: Data & Streaming
+  Snowflake Cortex Search: Data & Streaming
+  Type-2 SCD: Data & Streaming
+  SQL Anywhere: Data & Streaming
+  Semantic Ontology: Data & Streaming
+  Segment CDP: Data & Streaming
+
+  AWS Lambda: Cloud & Infra
+  Amazon Athena: Cloud & Infra
+  AWS SAM: Cloud & Infra
+  AWS Step Functions: Cloud & Infra
+  Amazon EventBridge: Cloud & Infra
+  API Gateway: Cloud & Infra
+  AWS KMS: Cloud & Infra
+  AWS X-Ray: Cloud & Infra
+  S3 Lifecycle Policies: Cloud & Infra
+  GitHub Actions: Cloud & Infra
+  ECS Fargate: Cloud & Infra
+  Terraform: Cloud & Infra
+  CloudFormation: Cloud & Infra
+  AWS CDK: Cloud & Infra
+  CodeCommit: Cloud & Infra
+  CodeBuild: Cloud & Infra
+  CodePipeline: Cloud & Infra
+  CodeDeploy: Cloud & Infra
+  CloudWatch: Cloud & Infra
+  GCP: Cloud & Infra
+  Docker: Cloud & Infra
+  Jenkins: Cloud & Infra
+  Bitbucket: Cloud & Infra
+  GitHub: Cloud & Infra
+  GitLab CI: Cloud & Infra
+  Artifactory: Cloud & Infra
+  NServiceBus: Cloud & Infra
+  AWS Bedrock: Cloud & Infra
+  SageMaker: Cloud & Infra
+  Flyway: Cloud & Infra
+  Maven: Cloud & Infra
+  Encryption (at rest & in transit): Cloud & Infra
+  Network Security: Cloud & Infra
+  CyberArk PAM: Cloud & Infra
+  mTLS: Cloud & Infra
+
+  LangGraph: ML & GenAI
+  LangChain: ML & GenAI
+  PyTorch: ML & GenAI
+  DALL-E 3: ML & GenAI
+  OpenCV: ML & GenAI
+  MLflow: ML & GenAI
+  Optuna: ML & GenAI
+  NLP / Patents: ML & GenAI
+
+  Jest: Testing & QA
+  Vue Test Utils: Testing & QA
+  Storybook: Testing & QA
+  Selenium: Testing & QA
+  Xray: Testing & QA
+  JUnit: Testing & QA
+  pytest: Testing & QA
+
+  Agile/Scrum: Practices & Tooling
+  Jira: Practices & Tooling
+  Confluence: Practices & Tooling
+  Technical Leadership: Practices & Tooling
+  Tableau: Practices & Tooling
+  Looker: Practices & Tooling

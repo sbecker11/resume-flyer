@@ -554,6 +554,28 @@ export async function updateJobSkills(resumeId, jobIndex, skillIDs, newSkills = 
 }
 
 /**
+ * A job's evidence in jobs_skills_map.yaml. { available: false } on static hosting and for
+ * résumés that are not generated from that file.
+ * @returns {Promise<{ available: boolean, jobName?: string, shared?: boolean, rows?: Array<{ row: string, text: string }> }>}
+ */
+export async function getJobEvidence(resumeId, jobIndex) {
+    if (!hasServer()) return { available: false };
+    const response = await fetch(basePathJoin(`api/resumes/${encodeURIComponent(resumeId)}/jobs/${jobIndex}/evidence`), { cache: 'no-store' });
+    if (!response.ok) throw await writeResponseError(response);
+    return response.json();
+}
+
+/** Save one evidence text; `previous` is the text the edit started from. Resolves like getJobEvidence. */
+export async function saveJobEvidence(resumeId, jobIndex, { row, text, previous }) {
+    const response = await fetch(
+        basePathJoin(`api/resumes/${encodeURIComponent(resumeId)}/jobs/${jobIndex}/evidence`),
+        { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ row, text, previous }) }
+    );
+    if (!response.ok) throw await writeResponseError(response);
+    return response.json();
+}
+
+/**
  * Update skillIDs for one education entry (education.json), syncing skills.json jobIDs using merged job index.
  * @param {string} resumeId
  * @param {string} educationKey - key in education.json

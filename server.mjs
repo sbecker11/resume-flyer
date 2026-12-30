@@ -60,6 +60,7 @@ import {
     getLastPaletteCatalogSourceUrl,
 } from './modules/utils/paletteCatalogServerCache.mjs';
 import { getAnthropicApiKey, getParserSpawnEnv, getSkillInfoModel } from './modules/utils/anthropicEnv.mjs';
+import { JobEvidenceError, readJobEvidence, readJobsMapSettings, writeJobEvidence } from './modules/server/jobEvidence.mjs';
 import { callAnthropicMessages } from './modules/utils/anthropicLlm.mjs';
 import {
     RESUME_PARSER_PYTHON_MODULE_UNSET_ENV,
@@ -520,6 +521,50 @@ app.patch('/api/resumes/:id/jobs/:jobIndex/skills', async (req, res) => {
         res.json({ ok: true, skillIDs: saved.jobs[idx].skillIDs });
     } catch (err) {
         sendRouteError(res, err, 'PATCH jobs skills', { notFoundMessage: RESUME_NOT_FOUND });
+    }
+});
+
+// GET/PUT /api/resumes/:id/jobs/:jobIndex/evidence: the job's evidence text in jobs_skills_map.yaml (see
+// modules/server/jobEvidence.mjs). Only for the résumé generated from that file; others answer available: false.
+async function evidenceTarget(id, jobIndex) {
+    const settings = await readJobsMapSettings(MASTER_SYNC_CONFIG_PATH, PROJECT_ROOT);
+    if (!settings || settings.resumeId !== id) return null;
+    const { jobs } = await loadResume(PARSED_RESUMES_DIR, id);
+    const employer = jobs[String(jobIndex)]?.employer;
+    return employer ? { filePath: settings.filePath, employer } : null;
+}
+
+function sendEvidenceError(res, err, label) {
+    if (!(err instanceof JobEvidenceError) || err.statusCode >= 500) return sendRouteError(res, err, label, { remedy: 'Responding 500; jobs_skills_map.yaml not changed' });
+    console.log(`[${label}] Refused (${err.statusCode}): ${err.message}`);
+    return res.status(err.statusCode).json({ error: err.message });
+}
+
+app.get('/api/resumes/:id/jobs/:jobIndex/evidence', async (req, res) => {
+    try {
+        const target = await evidenceTarget(req.params.id, req.params.jobIndex);
+        const found = target && await readJobEvidence(target.filePath, target.employer).catch((err) => {
+            if (err.code === 'ENOENT') return null; // no jobs_skills_map.yaml here
+            throw err;
+        });
+        res.set('Cache-Control', 'no-store');
+        res.json(found ? { available: true, ...found } : { available: false });
+    } catch (err) {
+        sendEvidenceError(res, err, 'GET job evidence');
+    }
+});
+
+app.put('/api/resumes/:id/jobs/:jobIndex/evidence', async (req, res) => {
+    const { row = '', text, previous = '' } = req.body ?? {};
+    if ([row, text, previous].some((value) => typeof value !== 'string')) {
+        return res.status(400).json({ error: 'row, text and previous must be text.' });
+    }
+    try {
+        const target = await evidenceTarget(req.params.id, req.params.jobIndex);
+        if (!target) return res.status(404).json({ error: 'This job has no evidence in jobs_skills_map.yaml.' });
+        res.json({ available: true, ...await writeJobEvidence(target.filePath, { employer: target.employer, row, text, previous }) });
+    } catch (err) {
+        sendEvidenceError(res, err, 'PUT job evidence');
     }
 });
 
