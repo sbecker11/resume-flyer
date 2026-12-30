@@ -742,7 +742,7 @@
     "start": "11/2025",
     "end": "CURRENT_DATE",
     "durationMonths": 8,
-    "Description": "• [launchd]-scheduled [data platform] orchestrating comms-migration [inbox classification] and job-tracker [GMail API] triage, [LLM] [JD evaluation], and tailored [résumé generation], [cover-letter generation]",
+    "Description": "• [launchd]-scheduled [data platform] orchestrating comms-migration [inbox classification] and job-tracker [GMail API] triage, [LLM] [JD evaluation], and tailored [résumé generation], [cover-letter generation]; uses the [Z3] SMT solver to detect email rules whose conditions can never match",
     "educationKey": null,
     "skillIDs": [
       "launchd",
@@ -753,12 +753,12 @@
       "JD evaluation",
       "résumé generation",
       "cover-letter generation",
+      "Z3",
       "Anthropic API",
       "Bash",
       "python",
       "react",
       "typescript",
-      "Z3",
       "Zsh",
       "ai-ml",
       "genai",
@@ -781,7 +781,8 @@
       "<a href=\"https://en.wikipedia.org/wiki/Large_language_model\">[llm]</a>",
       "<a href=\"#\">[JD evaluation]</a>",
       "<a href=\"#\">[résumé generation]</a>",
-      "<a href=\"#\">[cover-letter generation]</a>"
+      "<a href=\"#\">[cover-letter generation]</a>",
+      "<a href=\"#\">[Z3]</a>"
     ],
     "job-skills": {
       "launchd": "launchd",
@@ -792,12 +793,12 @@
       "JD evaluation": "JD evaluation",
       "résumé generation": "résumé generation",
       "cover-letter generation": "cover-letter generation",
+      "Z3": "Z3",
       "Anthropic API": "Anthropic API",
       "Bash": "Bash",
       "python": "python",
       "react": "react",
       "typescript": "typescript",
-      "Z3": "Z3",
       "Zsh": "Zsh",
       "ai-ml": "ai-ml",
       "genai": "genai",
@@ -1522,7 +1523,7 @@
     "start": "09/2016",
     "end": "02/2017",
     "durationMonths": 6,
-    "Description": "• Designed and implemented a [Java] / [Spring] [REST API] service running [serverless] on [AWS]; client apps recorded a digital voice sequence and POSTed it to the service; [Lambda] invoked [Amazon Transcribe] (voice-to-text) and returned the transcribed text as the REST response.",
+    "Description": "• Designed and implemented a [Java] / [Spring] [REST API] service running [serverless] on [AWS]; client apps recorded a digital voice sequence and POSTed it to the service; [Lambda] invoked a [voice-to-text] service and returned the transcribed text as the REST response.",
     "educationKey": null,
     "skillIDs": [
       "java",
@@ -1531,6 +1532,7 @@
       "serverless",
       "AWS",
       "Lambda",
+      "voice-to-text",
       "Amazon Transcribe",
       "jsp",
       "PostgreSQL"
@@ -1542,7 +1544,7 @@
       "<a href=\"#\">[serverless]</a>",
       "<a href=\"#\">[AWS]</a>",
       "<a href=\"#\">[Lambda]</a>",
-      "<a href=\"#\">[Amazon Transcribe]</a>"
+      "<a href=\"#\">[voice-to-text]</a>"
     ],
     "job-skills": {
       "java": "java",
@@ -1551,6 +1553,7 @@
       "serverless": "serverless",
       "AWS": "AWS",
       "Lambda": "Lambda",
+      "voice-to-text": "voice-to-text",
       "Amazon Transcribe": "Amazon Transcribe",
       "jsp": "jsp",
       "PostgreSQL": "PostgreSQL"
@@ -1702,23 +1705,29 @@
     "start": "12/2003",
     "end": "06/2004",
     "durationMonths": 7,
-    "Description": "• Architected a [network security monitoring] platform in [C++] for [packet analysis] and [intrusion detection].",
+    "Description": "• Architected and built a real-time [network security monitoring] system in [C++] on [OpenBSD] that gathered and processed raw [TCP/IP] packets ([packet analysis], [intrusion detection]), looking for patterns indicating illegal data sharing.",
     "educationKey": null,
     "skillIDs": [
       "network security monitoring",
       "C++",
+      "OpenBSD",
+      "TCP/IP",
       "packet analysis",
       "intrusion detection"
     ],
     "references": [
       "<a href=\"#\">[network security monitoring]</a>",
       "<a href=\"https://isocpp.org/\">[C++]</a>",
+      "<a href=\"#\">[OpenBSD]</a>",
+      "<a href=\"#\">[TCP/IP]</a>",
       "<a href=\"#\">[packet analysis]</a>",
       "<a href=\"#\">[intrusion detection]</a>"
     ],
     "job-skills": {
       "network security monitoring": "network security monitoring",
       "C++": "C++",
+      "OpenBSD": "OpenBSD",
+      "TCP/IP": "TCP/IP",
       "packet analysis": "packet analysis",
       "intrusion detection": "intrusion detection",
       "network security": "network security"
@@ -1783,29 +1792,32 @@
     "employer": "Coca-Cola Corp",
     "title": "",
     "role": "Technical Lead, Project Manager",
-    "start": "06/2005",
-    "end": "06/2007",
-    "durationMonths": 25,
-    "Description": "• [enterprise system]s integrated with legacy [ERP] systems, using [SQL Anywhere] and [NServiceBus].",
+    "start": "05/2005",
+    "end": "12/2006",
+    "durationMonths": 20,
+    "Description": "• [enterprise system]s integrated with legacy [ERP] systems, using [SQL Anywhere] and [NServiceBus]; reviewed [C++] code.",
     "educationKey": null,
     "skillIDs": [
       "enterprise system",
       "ERP",
       "sql-anywhere",
       "nservicebus",
+      "C++",
       "ms-mobile-5"
     ],
     "references": [
       "<a href=\"#\">[enterprise system]</a>",
       "<a href=\"#\">[ERP]</a>",
       "<a href=\"https://www.sap.com/products/technology-platform/sql-anywhere.html\">[sql-anywhere]</a>",
-      "<a href=\"https://particular.net/nservicebus\">[nservicebus]</a>"
+      "<a href=\"https://particular.net/nservicebus\">[nservicebus]</a>",
+      "<a href=\"https://isocpp.org/\">[C++]</a>"
     ],
     "job-skills": {
       "enterprise system": "enterprise system",
       "ERP": "ERP",
       "sql-anywhere": "sql-anywhere",
       "nservicebus": "nservicebus",
+      "C++": "C++",
       "ms-mobile-5": "ms-mobile-5"
     },
     "outlineIndex": "5.4",
@@ -1889,7 +1901,7 @@
     "start": "02/1997",
     "end": "12/2002",
     "durationMonths": 71,
-    "Description": "• Founded from start-up mode in Boston; successfully acquired in 2001. Built a [product ontology] and [product catalog] ([Java], [JSP], [Oracle]) spanning 700K+ products across 200+ categories; served as architect and technical lead for 7 database, full-stack, and network engineers.",
+    "Description": "• Founded from start-up mode in Boston. Built a [product ontology] and [product catalog] ([Java], [JSP], [Oracle]) spanning 700K+ products across 200+ categories; served as architect and technical lead for 7 database, full-stack, and network engineers.",
     "educationKey": null,
     "skillIDs": [
       "product ontology",

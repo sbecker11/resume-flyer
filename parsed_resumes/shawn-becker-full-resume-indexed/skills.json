@@ -1427,7 +1427,8 @@
   "C++": {
     "name": "C++",
     "jobIDs": [
-      22
+      22,
+      24
     ],
     "url": "https://isocpp.org/",
     "categoryIDs": [
@@ -2549,6 +2550,33 @@
     "categoryIDs": [],
     "jobIDs": [
       25
+    ]
+  },
+  "voice-to-text": {
+    "name": "voice-to-text",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      19
+    ]
+  },
+  "OpenBSD": {
+    "name": "OpenBSD",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      22
+    ]
+  },
+  "TCP/IP": {
+    "name": "TCP/IP",
+    "url": "",
+    "img": "",
+    "categoryIDs": [],
+    "jobIDs": [
+      22
     ]
   }
 }
